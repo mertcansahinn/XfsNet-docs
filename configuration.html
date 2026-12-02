@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting &amp; Dependency Injection | XfsNet</title>
+<meta name="description" content="Configure XfsNet with AddXfsNet, discover logical services, inject devices and observe their connection state.">
+<meta property="og:title" content="Hosting &amp; Dependency Injection | XfsNet">
+<meta property="og:description" content="Configure XfsNet with AddXfsNet, discover logical services, inject devices and observe their connection state.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/configuration.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/configuration.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html" class="active">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Configuration</div>
+<h1>Hosting &amp; Dependency Injection</h1>
+<p class="lead">XfsNet.Hosting turns the XFS configuration of the machine into ready-to-use, dependency-injected device singletons that are opened when your application starts.</p>
+<h2 id="registering-xfsnet">Registering XfsNet<a class="headerlink" href="#registering-xfsnet" title="Link to this section">#</a></h2>
+<p><code>AddXfsNet</code> has two overloads: bind options from configuration, or configure them in code. Both can be combined.</p>
+<div class="code-tabs" data-tabs="From configuration|In code|Both">
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">"Xfs"</span><span class="p">));</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">Defaults</span><span class="p">.</span><span class="nc">AppId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"MyAtmApp"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">Defaults</span><span class="p">.</span><span class="nc">OpenTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="n">_000</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">OpenRetryDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">IncludeClasses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">PIN</span><span class="p">,</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">IDC</span><span class="p">,</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">CDM</span><span class="p">];</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Values are bound from configuration first, then the delegate runs.</span>
+<span class="c1">// Use it for settings that cannot come from JSON (delegates, simulators).</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">"Xfs"</span><span class="p">),</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">Filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">service</span><span class="p">.</span><span class="nc">LogicalName</span><span class="p">.</span><span class="nf">StartsWith</span><span class="p">(</span><span class="s">"Test"</span><span class="p">,</span><span class="w"> </span><span class="nc">StringComparison</span><span class="p">.</span><span class="nc">OrdinalIgnoreCase</span><span class="p">);</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">ConfigureDevice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">descriptor</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">descriptor</span><span class="p">.</span><span class="nc">ServiceClass</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">CDM</span><span class="p">)</span>
+<span class="w">            </span><span class="n">options</span><span class="p">.</span><span class="nc">ExecuteTimeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="n">_000</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">});</span>
+</code></pre></div>
+
+</div>
+<h2 id="what-happens-at-startup">What happens at startup<a class="headerlink" href="#what-happens-at-startup" title="Link to this section">#</a></h2>
+<div class="diagram">
+<svg viewBox="0 0 760 120" role="img" aria-label="Startup pipeline">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="d-box" x="10" y="30" width="160" height="60" rx="10"/><text class="t-head" x="90" y="56" text-anchor="middle">Discovery</text><text class="t-mute" x="90" y="75" text-anchor="middle">LOGICAL_SERVICES</text>
+  <path class="d-arrow ack" d="M172 60H200" marker-end="url(#ah2)"/>
+  <rect class="d-box" x="202" y="30" width="160" height="60" rx="10"/><text class="t-head" x="282" y="56" text-anchor="middle">Registration</text><text class="t-mute" x="282" y="75" text-anchor="middle">keyed singletons</text>
+  <path class="d-arrow ack" d="M364 60H392" marker-end="url(#ah2)"/>
+  <rect class="d-box" x="394" y="30" width="160" height="60" rx="10"/><text class="t-head" x="474" y="56" text-anchor="middle">Create</text><text class="t-mute" x="474" y="75" text-anchor="middle">StartingAsync</text>
+  <path class="d-arrow ack" d="M556 60H584" marker-end="url(#ah2)"/>
+  <rect class="d-box2" x="586" y="30" width="164" height="60" rx="10"/><text class="t-head" x="668" y="56" text-anchor="middle">Open (parallel)</text><text class="t-mute" x="668" y="75" text-anchor="middle">StartAsync + retries</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Discovery.</strong> <code>XfsConfig.GetLogicalServices()</code> enumerates <code>LOGICAL_SERVICES</code> through <code>xfs_conf.dll</code> (the registry is never read directly). The <code>class</code> value of each service (<code>"CDM"</code>, <code>"cdm"</code>, …) is parsed into <code>XfsServiceClass</code>.</li>
+<li><strong>Mapping.</strong> Each class with an implementation is mapped to its interface. Classes without an implementation (CHK, DEP, …) are skipped and logged. Several logical services of the same class become several devices.</li>
+<li><strong>Registration.</strong> Every device is registered as a singleton — keyed by logical name, as its plain interface, in <code>IEnumerable&lt;T&gt;</code>, and additionally as <code>IXfsDevice</code>.</li>
+<li><strong>Lifecycle.</strong> A hosted lifecycle service creates the device objects in <code>StartingAsync</code>, opens them in parallel in <code>StartAsync</code> (retrying failed opens), and closes them on shutdown.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Discovery runs during registration</p>
+<p>Keyed services must be known when the container is built, so discovery happens <strong>inside</strong> the <code>AddXfsNet(...)</code> call. Configure everything that affects discovery (filters, classes, manual devices, mappings) in the <code>AddXfsNet</code> delegate — a later <code>services.Configure&lt;XfsHostingOptions&gt;(...)</code> is too late. <code>AddXfsNet</code> can only be called once.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Development machines</p>
+<p>If the XFS configuration cannot be read (no XFS installed), discovery logs the problem and the application still starts with zero devices.</p>
+</div>
+<h2 id="hosting-options">Hosting options<a class="headerlink" href="#hosting-options" title="Link to this section">#</a></h2>
+<p>These are the properties of <code>XfsHostingOptions</code> (section <code>"Xfs"</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DiscoverFromXfsConfig</code></td>
+<td><code>true</code></td>
+<td>Enumerate <code>LOGICAL_SERVICES</code>. Set to <code>false</code> to use only <code>Devices</code> entries with a <code>Class</code>.</td>
+</tr>
+<tr>
+<td><code>IncludeClasses</code></td>
+<td><code>null</code> (all)</td>
+<td>Only register these service classes.</td>
+</tr>
+<tr>
+<td><code>Filter</code></td>
+<td><code>null</code></td>
+<td><code>Func&lt;XfsLogicalService, bool&gt;</code> to accept or reject discovered services (code only; <code>XfsLogicalService</code> has <code>LogicalName</code>, <code>Class</code>, <code>Provider</code>, <code>Type</code>, <code>Values</code>).</td>
+</tr>
+<tr>
+<td><code>Devices</code></td>
+<td>empty</td>
+<td>Per-logical-name overrides, or manual devices (see below). Case-insensitive.</td>
+</tr>
+<tr>
+<td><code>Defaults</code></td>
+<td><code>new()</code></td>
+<td><code>XfsDeviceOptions</code> applied to every device — see <a href="device-options.html">Device Options</a>.</td>
+</tr>
+<tr>
+<td><code>ConfigureDevice</code></td>
+<td><code>null</code></td>
+<td><code>Action&lt;XfsDeviceDescriptor, XfsDeviceOptions&gt;</code> for per-device code configuration.</td>
+</tr>
+<tr>
+<td><code>OpenOnStartup</code></td>
+<td><code>true</code></td>
+<td>Open devices when the host starts.</td>
+</tr>
+<tr>
+<td><code>WaitForDevicesOnStartup</code></td>
+<td><code>true</code></td>
+<td>Let host startup wait for the first open attempts.</td>
+</tr>
+<tr>
+<td><code>StartupTimeout</code></td>
+<td><code>00:02:00</code></td>
+<td>Maximum time to wait for devices during startup.</td>
+</tr>
+<tr>
+<td><code>ThrowOnStartupFailure</code></td>
+<td><code>false</code></td>
+<td>Fail host startup when a device cannot be opened.</td>
+</tr>
+<tr>
+<td><code>OpenRetryDelay</code></td>
+<td><code>00:00:30</code></td>
+<td>Delay between open attempts for devices that failed to open.</td>
+</tr>
+<tr>
+<td><code>MaxOpenAttempts</code></td>
+<td><code>0</code> (unlimited)</td>
+<td>Stop retrying after this many attempts.</td>
+</tr>
+<tr>
+<td><code>ShutdownTimeout</code></td>
+<td><code>00:00:30</code></td>
+<td>Maximum time to close devices on shutdown.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="per-device-entries">Per-device entries<a class="headerlink" href="#per-device-entries" title="Link to this section">#</a></h3>
+<p><code>Devices</code> is keyed by <strong>logical service name</strong>. An entry either tweaks a discovered service or, with <code>Class</code>, adds a service that is not in <code>LOGICAL_SERVICES</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Enabled</code></td>
+<td><code>false</code> excludes the service entirely.</td>
+</tr>
+<tr>
+<td><code>Class</code></td>
+<td>Service class (<code>"CDM"</code>, <code>"PIN"</code>, …) for manually added devices.</td>
+</tr>
+<tr>
+<td><code>OpenOnStartup</code></td>
+<td>Override the global <code>OpenOnStartup</code>.</td>
+</tr>
+<tr>
+<td><code>AppId</code>, <code>TraceLevel</code></td>
+<td>Override <code>WFSOpen</code> application id and trace level.</td>
+</tr>
+<tr>
+<td><code>OpenTimeout</code>, <code>InfoTimeout</code>, <code>ExecuteTimeout</code>, <code>LockTimeout</code></td>
+<td>Override default timeouts (milliseconds).</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Xfs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"AppId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyAtmApp"</span><span class="p">,</span><span class="w"> </span><span class="nt">"OpenTimeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60000</span><span class="p">,</span><span class="w"> </span><span class="nt">"TraceLevel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"OpenRetryDelay"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:00:30"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"StartupTimeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:02:00"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"MaxOpenAttempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Devices"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"cdm002"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nt">"ExecuteTimeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">180000</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"PinPad2"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"Coin1"</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"OpenOnStartup"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"MyDevice"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Class"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CDM"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="injecting-devices">Injecting devices<a class="headerlink" href="#injecting-devices" title="Link to this section">#</a></h2>
+<p>Each logical service is <strong>one singleton</strong>. Pick the injection style that fits:</p>
+<div class="code-tabs" data-tabs="By logical name|Single device|All devices|Registry">
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Two dispenser towers on the same machine</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">DispenseService</span><span class="p">(</span>
+<span class="w">    </span><span class="na">[FromKeyedServices("cdm001")]</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="n">tower1</span><span class="p">,</span>
+<span class="w">    </span><span class="na">[FromKeyedServices("cdm002")]</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="n">tower2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Only one PIN pad configured: the plain interface resolves it.</span>
+<span class="c1">// (With several devices of a class the last registered one wins – use keyed services.)</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">PinService</span><span class="p">(</span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="n">pin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Every dispenser (bills + coins), and every device of any class</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CashService</span><span class="p">(</span><span class="nf">IEnumerable</span><span class="o">&lt;</span><span class="nc">ICashDispenserDevice</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dispensers</span><span class="p">,</span><span class="w"> </span><span class="nf">IEnumerable</span><span class="o">&lt;</span><span class="nc">IXfsDevice</span><span class="o">&gt;</span><span class="w"> </span><span class="n">all</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">DeviceLookup</span><span class="p">(</span><span class="nc">IXfsDeviceRegistry</span><span class="w"> </span><span class="n">xfs</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="nf">Tower</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">xfs</span><span class="p">.</span><span class="nf">GetDevice</span><span class="o">&lt;</span><span class="nc">ICashDispenserDevice</span><span class="o">&gt;</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="nf">Pin</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">xfs</span><span class="p">.</span><span class="nf">GetSingle</span><span class="o">&lt;</span><span class="nc">IPinPadDevice</span><span class="o">&gt;</span><span class="p">();</span><span class="w">      </span><span class="c1">// exactly one expected</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">TryCamera</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="nc">ICameraDevice</span><span class="o">?</span><span class="w"> </span><span class="n">cam</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">xfs</span><span class="p">.</span><span class="nf">TryGetDevice</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">cam</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">IReadOnlyList</span><span class="o">&lt;</span><span class="nc">IXfsDevice</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">Printers</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">xfs</span><span class="p">.</span><span class="nf">GetDevices</span><span class="p">(</span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">PTR</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Do not dispose injected devices</p>
+<p>Devices are shared singletons owned by the host. Short-lived objects that subscribe to device events must <strong>unsubscribe</strong> in their own <code>Dispose</code>, otherwise the device keeps them alive.</p>
+</div>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ReceiptWatcher</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">IDisposable</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nc">IPrinterDevice</span><span class="w"> </span><span class="n">_ptr</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">ReceiptWatcher</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">"ReceiptPrinter1"</span><span class="p">)]</span><span class="w"> </span><span class="nc">IPrinterDevice</span><span class="w"> </span><span class="n">ptr</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_ptr</span><span class="p">.</span><span class="nc">MediaTaken</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nc">OnMediaTaken</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnMediaTaken</span><span class="p">(</span><span class="kt">object?</span><span class="w"> </span><span class="n">sender</span><span class="p">,</span><span class="w"> </span><span class="nc">XfsEventArgs</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Receipt taken"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Dispose</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_ptr</span><span class="p">.</span><span class="nc">MediaTaken</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nc">OnMediaTaken</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="connection-state-and-health">Connection state and health<a class="headerlink" href="#connection-state-and-health" title="Link to this section">#</a></h2>
+<p><code>IXfsDeviceRegistry</code> tracks the connection state of every device as an <code>XfsDeviceStatus</code> record (<code>Descriptor</code>, <code>State</code>, <code>OpenAttempts</code>, <code>LastError</code>, <code>ChangedAt</code>). <code>State</code> is an <code>XfsConnectionState</code>:</p>
+<p><code>NotCreated</code> → <code>Created</code> → <code>Opening</code> → <code>Open</code> · <code>Failed</code> · <code>Closing</code> → <code>Closed</code></p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// A health endpoint</span>
+<span class="n">app</span><span class="p">.</span><span class="nf">MapGet</span><span class="p">(</span><span class="s">"/health/devices"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nc">IXfsDeviceRegistry</span><span class="w"> </span><span class="n">xfs</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">xfs</span><span class="p">.</span><span class="nf">GetStatuses</span><span class="p">().</span><span class="nf">Select</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nc">LogicalName</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nc">State</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nc">OpenAttempts</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nc">LastError</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="nc">ChangedAt</span><span class="w"> </span><span class="p">}));</span>
+
+<span class="c1">// React to state changes</span>
+<span class="n">registry</span><span class="p">.</span><span class="nc">StatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">logger</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"{Device}: {Old} -&gt; {New}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Current</span><span class="p">.</span><span class="nc">LogicalName</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Previous</span><span class="p">.</span><span class="nc">State</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Current</span><span class="p">.</span><span class="nc">State</span><span class="p">);</span>
+</code></pre></div>
+
+<p>When a device's message loop stops unexpectedly, its state becomes <code>Failed</code> (see <a href="threading.html#message-loop-safety-net">Threading &amp; Logging</a>).</p>
+<div class="admonition info">
+<p class="admonition-title">Liveness after startup</p>
+<p>The hosted service opens devices and retries failed opens during startup. It does not reopen a session that is lost later — that recovery decision belongs to your application.</p>
+</div>
+<h2 id="simulators-and-custom-mappings">Simulators and custom mappings<a class="headerlink" href="#simulators-and-custom-mappings" title="Link to this section">#</a></h2>
+<p>The mapping between a service class and an implementation is public. Replace a class with a simulator — useful for kiosks under development or for integration tests:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">DiscoverFromXfsConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nc">Devices</span><span class="p">[</span><span class="s">"PinPad1"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceEntry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">PIN</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// SimulatedPinPad implements IPinPadDevice</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="nf">MapDevice</span><span class="o">&lt;</span><span class="nc">IPinPadDevice</span><span class="o">&gt;</span><span class="p">(</span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">PIN</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">SimulatedPinPad</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">));</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><code>UnmapDevice(XfsServiceClass)</code> removes a mapping so that class is skipped during discovery.</p>
+<h3 id="testing-your-application">Testing your application<a class="headerlink" href="#testing-your-application" title="Link to this section">#</a></h3>
+<p>Because applications only see interfaces, the simplest seam for unit tests is your own HAL interface. Keep the device-facing code in a thin class and test the business logic against a fake:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">interface</span><span class="w"> </span><span class="nc">ICardService</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nf">Task</span><span class="o">&lt;</span><span class="kt">string?</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">    </span><span class="nc">Task</span><span class="w"> </span><span class="nf">EjectAsync</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// Production implementation wraps ICardReaderDevice; tests use a fake.</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FakeCardService</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ICardService</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string?</span><span class="w"> </span><span class="nc">NextTrack2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"4111111111111111=2812"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="kt">string?</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">FromResult</span><span class="p">(</span><span class="nc">NextTrack2</span><span class="p">);</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">EjectAsync</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nc">CompletedTask</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>For integration tests without hardware, map the device class to a simulator as shown above.</p>
+<h2 id="using-xfsconfig-directly">Using XfsConfig directly<a class="headerlink" href="#using-xfsconfig-directly" title="Link to this section">#</a></h2>
+<p>The configuration API is public if you need to inspect logical services yourself:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">service</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nc">XfsConfig</span><span class="p">.</span><span class="nf">GetLogicalServices</span><span class="p">())</span>
+<span class="w">    </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"{service.LogicalName,-24} {service.Class,-5} {service.Provider}"</span><span class="p">);</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="architecture.html"><span>Previous</span><b>Architecture</b></a><a class="pager next" href="device-options.html"><span>Next</span><b>Device Options</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#registering-xfsnet">Registering XfsNet</a></li><li><a href="#what-happens-at-startup">What happens at startup</a></li><li><a href="#hosting-options">Hosting options</a></li><li class="l3"><a href="#per-device-entries">Per-device entries</a></li><li><a href="#injecting-devices">Injecting devices</a></li><li><a href="#connection-state-and-health">Connection state and health</a></li><li><a href="#simulators-and-custom-mappings">Simulators and custom mappings</a></li><li class="l3"><a href="#testing-your-application">Testing your application</a></li><li><a href="#using-xfsconfig-directly">Using XfsConfig directly</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

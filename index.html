@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XfsNet — CEN/XFS for .NET</title>
+<meta name="description" content="XfsNet is a .NET native CEN/XFS 3.x library. Talk to ATM devices – PIN pads, dispensers, card readers, printers – through C# objects, async commands and typed events instead of pointers and window messages.">
+<meta property="og:title" content="XfsNet — CEN/XFS for .NET">
+<meta property="og:description" content="XfsNet is a .NET native CEN/XFS 3.x library. Talk to ATM devices – PIN pads, dispensers, card readers, printers – through C# objects, async commands and typed events instead of pointers and window messages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="home-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<main class="home"><section class="hero">
+  <div class="pill"><b>●</b> .NET 10 · CEN/XFS 3.00 – 3.40 · 11 device classes</div>
+  <h1>CEN/XFS for .NET, <em>without the pointers</em></h1>
+  <p class="sub">XfsNet is a native .NET library for CEN/XFS. Open an ATM device, send commands and receive events using records, enums, <code>async</code>/<code>await</code> and C# events — the window messages, <code>WFSRESULT</code> buffers and struct layouts stay inside the library.</p>
+  <div class="btns">
+    <a class="btn primary" href="getting-started.html">Get started →</a>
+    <a class="btn" href="introduction.html">Read the introduction</a>
+  </div>
+  <div class="install">builder.Services.AddXfsNet(builder.Configuration.GetSection("Xfs"));</div>
+</section>
+
+<section class="section">
+<div class="split">
+<div>
+<h2 id="one-command-one-xfs-request-one-await">One command. One XFS request. One <code>await</code>.<a class="headerlink" href="#one-command-one-xfs-request-one-await" title="Link to this section">#</a></h2>
+<p>Every device method maps one-to-one to an XFS <code>WFS_INF_*</code> or <code>WFS_CMD_*</code> request and returns an <code>XfsCommand&lt;T&gt;</code>. Await it to get the completion, or observe the acknowledgement and the request ID separately when your journal needs them.</p>
+<ul>
+<li>Typed models for status, capabilities and command data</li>
+<li>Ack and completion as two observable phases</li>
+<li>Cancellation with <code>CancellationToken</code> or per request</li>
+<li>Errors that tell you whether the command ever reached the service provider</li>
+</ul>
+</div>
+<div>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cdm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"CurrencyDispenser1"</span><span class="p">);</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">ItemsTaken</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Taken at {e.Position}"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDispenseRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nc">Denomination</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDenomination</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">CurrencyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"USD"</span><span class="p">,</span><span class="w"> </span><span class="nc">Amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nc">Present</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="kt">uint</span><span class="w"> </span><span class="n">requestId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span><span class="w">   </span><span class="c1">// ack: the SP accepted the request</span>
+<span class="n">journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"Dispense started, request {requestId}"</span><span class="p">);</span>
+
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">dispensed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w">          </span><span class="c1">// completion: the notes are out</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// The SP executed (part of) the command – never retry blindly.</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div>
+</div>
+</section>
+<section class="section">
+  <h2 class="section-title">Built for real ATM software</h2>
+  <p class="section-sub">A thin, faithful wrapper around <code>msxfs.dll</code> — so the business logic above it can be clean, testable .NET.</p>
+  <div class="features">
+    <div class="feature"><div class="ic">⚙</div><h3>Pure XFS wrapper</h3><p>No hidden retries, caches or policies. A method sends exactly one XFS request; decisions belong to your application or hardware abstraction layer.</p></div>
+    <div class="feature"><div class="ic">⇄</div><h3>Async all the way</h3><p>Every request is asynchronous. Completions and events are matched by request ID and surfaced as tasks and C# events — no UI thread required.</p></div>
+    <div class="feature"><div class="ic">🧩</div><h3>Hosting & DI</h3><p><code>AddXfsNet()</code> discovers logical services from the XFS configuration, registers every device as a keyed singleton and opens them at startup.</p></div>
+    <div class="feature"><div class="ic">⧉</div><h3>Version aware</h3><p>Service versions 3.00 – 3.40 are negotiated per device. Structures that grew between versions are read according to the negotiated version.</p></div>
+    <div class="feature"><div class="ic">⚠</div><h3>Errors with context</h3><p><code>XfsException</code> carries the XFS error code, the device-specific error name, the phase, the request ID and the completion time.</p></div>
+    <div class="feature"><div class="ic">🛠</div><h3>Hardware test tool</h3><p>A minimal REST API with Swagger and live SSE / WebSocket event streams lets you exercise every device on a real ATM.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Supported device classes</h2>
+  <p class="section-sub">Each XFS service class is its own library, exposed through a single public interface.</p>
+  <div class="devices-grid">
+    <a class="dev" href="device-pinpad.html"><b>PIN</b><span>PIN pad / EPP</span></a>
+    <a class="dev" href="device-cash.html"><b>CDM</b><span>Cash dispenser</span></a>
+    <a class="dev" href="device-cash.html#cash-in-cim"><b>CIM</b><span>Cash-in / recycler</span></a>
+    <a class="dev" href="device-card-reader.html"><b>IDC</b><span>Card reader, EMV</span></a>
+    <a class="dev" href="device-sensors.html"><b>SIU</b><span>Sensors & indicators</span></a>
+    <a class="dev" href="device-printer.html"><b>PTR</b><span>Printers & scanners</span></a>
+    <a class="dev" href="device-barcode-text.html"><b>BCR</b><span>Barcode reader</span></a>
+    <a class="dev" href="device-barcode-text.html#text-terminal-ttu"><b>TTU</b><span>Text terminal</span></a>
+    <a class="dev" href="device-vdm.html"><b>VDM</b><span>Vendor dependent mode</span></a>
+    <a class="dev" href="device-biometric-camera.html"><b>BIO</b><span>Biometrics</span></a>
+    <a class="dev" href="device-biometric-camera.html#camera-cam"><b>CAM</b><span>Security camera</span></a>
+  </div>
+</section>
+
+<section class="section">
+<div class="split">
+<div>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Program.cs</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">"Xfs"</span><span class="p">));</span>
+
+<span class="c1">// Anywhere in your application</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">PinService</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">"PinPad1"</span><span class="p">)]</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="n">pin</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="kt">byte</span><span class="p">[]</span><span class="o">?&gt;</span><span class="w"> </span><span class="nf">ReadPinBlockAsync</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">pan12</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MinLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="nc">Completion</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="p">(</span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Enter</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Auto</span><span class="p">))</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinBlockAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinBlockRequest</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nc">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PINKEY"</span><span class="p">,</span><span class="w"> </span><span class="nc">CustomerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pan12</span><span class="p">,</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">PinFormat</span><span class="p">.</span><span class="nc">Iso0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</div>
+<div>
+<h2 id="plays-well-with-the-net-ecosystem">Plays well with the .NET ecosystem<a class="headerlink" href="#plays-well-with-the-net-ecosystem" title="Link to this section">#</a></h2>
+<p>XfsNet uses the standard building blocks you already know: <code>Microsoft.Extensions.Hosting</code>, dependency injection, <code>IConfiguration</code> and <code>ILogger</code>.</p>
+<ul>
+<li>Keyed services by logical name, or <code>IEnumerable&lt;T&gt;</code> for every device of a class</li>
+<li><code>IXfsDeviceRegistry</code> for connection state and health checks</li>
+<li>Structured logs with <code>[LoggerMessage]</code> — PIN blocks, keys and card data are never logged</li>
+</ul>
+<p><a class="btn" href="configuration.html">Hosting &amp; DI guide →</a></p>
+</div>
+</div>
+</section>
+<section class="cta">
+  <h2>Ready to talk to your ATM in C#?</h2>
+  <p>Start with the quick start, then dive into commands, events and error handling.</p>
+  <div class="btns"><a class="btn primary" href="getting-started.html">Quick start</a><a class="btn" href="commands.html">XFS commands</a></div>
+</section></main>
+<footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer><div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

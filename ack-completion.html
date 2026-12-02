@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ack &amp; Completion | XfsNet</title>
+<meta name="description" content="The two phases of every asynchronous XFS request, how XfsNet exposes them, and why the difference decides whether a command may be retried.">
+<meta property="og:title" content="Ack &amp; Completion | XfsNet">
+<meta property="og:description" content="The two phases of every asynchronous XFS request, how XfsNet exposes them, and why the difference decides whether a command may be retried.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/ack-completion.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/ack-completion.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html" class="active">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Core Concepts</div>
+<h1>Ack &amp; Completion</h1>
+<p class="lead">An asynchronous XFS request can fail in two very different places. Before it reaches the service provider — or after. XfsNet keeps the two apart so your application can make the right decision.</p>
+<h2 id="the-two-phases">The two phases<a class="headerlink" href="#the-two-phases" title="Link to this section">#</a></h2>
+<p>When you call <code>WFSAsyncExecute</code> (or any <code>WFSAsyncXxx</code> function), two things happen at different times:</p>
+<div class="diagram">
+<svg viewBox="0 0 760 300" role="img" aria-label="Ack and completion sequence">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill ok" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill mu" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill ev" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <text class="t-head" x="110" y="22" text-anchor="middle">Application</text>
+  <text class="t-head" x="400" y="22" text-anchor="middle">XFS Manager</text>
+  <text class="t-head" x="660" y="22" text-anchor="middle">Service provider / device</text>
+  <line class="d-life" x1="110" y1="34" x2="110" y2="292"/>
+  <line class="d-life" x1="400" y1="34" x2="400" y2="292"/>
+  <line class="d-life" x1="660" y1="34" x2="660" y2="292"/>
+
+  <path class="d-arrow" d="M110 58H396" marker-end="url(#a3)"/>
+  <text x="122" y="51" class="t-mono">WFSAsyncExecute(…)</text>
+  <path class="d-arrow ack" d="M396 88H114" marker-end="url(#a1)"/>
+  <text x="140" y="81" class="t-mono">return hResult, RequestID</text>
+  <rect x="122" y="98" width="230" height="40" rx="8" class="d-box"/>
+  <text x="134" y="116" class="t-head">① Ack</text>
+  <text x="134" y="131" class="t-mute">accepted (or rejected) – synchronous</text>
+
+  <path class="d-arrow" d="M400 112H656" marker-end="url(#a3)"/>
+  <text x="430" y="105" class="t-mono">WFPExecute → device works…</text>
+  <path class="d-arrow evt" d="M656 168H114" marker-end="url(#a4)"/>
+  <text x="430" y="161" class="t-mono">WFS_EXECUTE_EVENT (0..n)</text>
+
+  <path class="d-arrow done" d="M656 228H114" marker-end="url(#a2)"/>
+  <text x="380" y="221" class="t-mono">WFS_EXECUTE_COMPLETE (WFSRESULT)</text>
+  <rect x="122" y="238" width="270" height="44" rx="8" class="d-box2"/>
+  <text x="134" y="257" class="t-head">② Completion</text>
+  <text x="134" y="273" class="t-mute">result or error – seconds or minutes later</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Ack (acknowledgement).</strong> The <code>WFSAsyncXxx</code> call returns immediately. A success code plus a <strong>request ID</strong> means the XFS Manager accepted the request and passed it on. An error code means the request was <strong>never created</strong>.</li>
+<li><strong>Completion.</strong> Later — milliseconds for a status query, minutes for a PIN entry — the XFS Manager posts a <code>WFS_xxx_COMPLETE</code> message with a <code>WFSRESULT</code>. Its <code>hResult</code> tells whether the command succeeded.</li>
+</ol>
+<h2 id="how-xfsnet-exposes-them">How XfsNet exposes them<a class="headerlink" href="#how-xfsnet-exposes-them" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Ack</th>
+<th>Completion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe it</td>
+<td><code>await cmd.Accepted</code> → request ID</td>
+<td><code>await cmd</code> / <code>await cmd.Completion</code> → result</td>
+</tr>
+<tr>
+<td>Request ID</td>
+<td>becomes available (<code>cmd.RequestId</code>)</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Failure</td>
+<td><code>XfsException</code> with <code>Phase = XfsRequestPhase.Start</code></td>
+<td><code>XfsException</code> with <code>Phase = XfsRequestPhase.Completion</code></td>
+</tr>
+<tr>
+<td>Did the command reach the SP?</td>
+<td><strong>No</strong></td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Device state may have changed?</td>
+<td>No</td>
+<td>Possibly — fully or partially executed</td>
+</tr>
+<tr>
+<td>Safe to retry blindly?</td>
+<td>Yes</td>
+<td><strong>No</strong> for anything that moves media or money</td>
+</tr>
+</tbody>
+</table>
+<p><code>await cmd</code> reports <strong>both</strong> kinds of failure, so a single <code>try/catch</code> is enough; the phase tells you which one happened.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Start</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Never reached the dispenser: e.g. invalid service handle, connection lost,</span>
+<span class="w">    </span><span class="c1">// XFS Manager out of memory. Nothing moved. Fixing the cause and retrying is safe.</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// The dispenser received the command. ex.RequestId identifies it.</span>
+<span class="w">    </span><span class="c1">// Notes may have been picked, moved or even presented. Check status/cash units</span>
+<span class="w">    </span><span class="c1">// and follow your reconciliation procedure – do NOT dispense again automatically.</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition danger">
+<p class="admonition-title">Never retry a completed money command blindly</p>
+<p>A <code>HardwareError</code> on a dispense completion can mean "nothing happened" or "notes are stuck in the transport". Only the device state, cash unit counters and your journal can tell. Treat <code>Phase = Completion</code> on CDM/CIM/IDC retain/PTR print as <em>"outcome unknown until verified"</em>.</p>
+</div>
+<h2 id="observing-the-ack-explicitly">Observing the ack explicitly<a class="headerlink" href="#observing-the-ack-explicitly" title="Link to this section">#</a></h2>
+<p>Most code just awaits the completion. Observe the ack when you need the request ID <strong>before</strong> the command completes — for journaling, for correlating execute events, or to show the customer that the device accepted the request:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MinLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kt">uint</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span>
+<span class="n">journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"PIN entry started (request {id})"</span><span class="p">);</span>
+<span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"EnterPin"</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span>
+<span class="n">journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"PIN entry finished: {entry.Completion}"</span><span class="p">);</span>
+</code></pre></div>
+
+<p>If the ack failed, <code>await cmd.Accepted</code> throws the same <code>XfsException</code> (<code>Phase = Start</code>) that <code>await cmd</code> would throw.</p>
+<h2 id="ack-and-cancellation">Ack and cancellation<a class="headerlink" href="#ack-and-cancellation" title="Link to this section">#</a></h2>
+<p>Cancellation interacts with both phases:</p>
+<ul>
+<li><strong>Canceled before the ack</strong> — the request is sent, and canceled as soon as the request ID is known.</li>
+<li><strong>Canceled before it was even sent</strong> (token already canceled) — <code>Accepted</code> and <code>Completion</code> end as canceled; <code>XfsCanceledException.SentToService</code> is <code>false</code>.</li>
+<li><strong>Canceled after the ack</strong> — <code>WFSCancelAsyncRequest</code> is called; the result still comes from the completion (<code>WFS_ERR_CANCELED</code> → <code>XfsCanceledException</code>), or the normal result if the SP finished first.</li>
+</ul>
+<p>Details in <a href="cancellation.html">Cancellation</a>.</p>
+<h2 id="when-the-completion-never-comes">When the completion never comes<a class="headerlink" href="#when-the-completion-never-comes" title="Link to this section">#</a></h2>
+<p>If a device's message loop stops unexpectedly, pending commands can no longer receive their completions. XfsNet then fails them with an <code>XfsException</code> in <code>Phase = Completion</code> whose message states that the <strong>result is unknown</strong>, and rejects new requests with <code>Phase = Start</code>. The <code>MessageLoopStopped</code> event is raised. See <a href="threading.html#message-loop-safety-net">Threading &amp; Logging</a>.</p>
+<h2 id="timestamps">Timestamps<a class="headerlink" href="#timestamps" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completion time from the SP (<code>WFSRESULT.tsTimestamp</code>)</td>
+<td><code>cmd.CompletedAt</code>, <code>XfsException.CompletedAt</code>, <code>XfsCanceledException.CompletedAt</code></td>
+</tr>
+<tr>
+<td>Event time from the SP</td>
+<td><code>XfsEventArgs.Timestamp</code> (<code>DateTime.MinValue</code> when empty)</td>
+</tr>
+</tbody>
+</table>
+<p>Both are the SP's <strong>local time</strong>; <code>null</code> (or <code>MinValue</code>) when the SP leaves the field empty.</p>
+<h2 id="session-operations">Session operations<a class="headerlink" href="#session-operations" title="Link to this section">#</a></h2>
+<p><code>OpenAsync</code>, <code>CloseAsync</code>, <code>LockAsync</code>, <code>UnlockAsync</code>, <code>RegisterAsync</code> and <code>DeregisterAsync</code> also have an ack and a completion internally, and their errors carry the same <code>Phase</code>. They return a plain <code>Task</code> because they are session management rather than device commands.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">LockAsync</span><span class="p">(</span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="n">_000</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">GenericError</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">Timeout</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// another application held the lock for longer than 10 s</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="commands.html"><span>Previous</span><b>XFS Commands</b></a><a class="pager next" href="events.html"><span>Next</span><b>Events</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#the-two-phases">The two phases</a></li><li><a href="#how-xfsnet-exposes-them">How XfsNet exposes them</a></li><li><a href="#observing-the-ack-explicitly">Observing the ack explicitly</a></li><li><a href="#ack-and-cancellation">Ack and cancellation</a></li><li><a href="#when-the-completion-never-comes">When the completion never comes</a></li><li><a href="#timestamps">Timestamps</a></li><li><a href="#session-operations">Session operations</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

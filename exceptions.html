@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception Handling | XfsNet</title>
+<meta name="description" content="XfsException and XfsCanceledException – error codes, device-specific error names, phases and safe handling patterns.">
+<meta property="og:title" content="Exception Handling | XfsNet">
+<meta property="og:description" content="XfsException and XfsCanceledException – error codes, device-specific error names, phases and safe handling patterns.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/exceptions.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/exceptions.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html" class="active">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Core Concepts</div>
+<h1>Exception Handling</h1>
+<p class="lead">Every XFS error becomes an XfsException that tells you what failed, with which XFS error, in which phase and for which request.</p>
+<h2 id="exception-types">Exception types<a class="headerlink" href="#exception-types" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Thrown when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XfsException</code></td>
+<td>An XFS function or request returned an error (<code>hResult &lt; 0</code>).</td>
+</tr>
+<tr>
+<td><code>XfsCanceledException</code></td>
+<td>A request was canceled (<code>WFS_ERR_CANCELED</code>, a token, <code>RequestCancel()</code>, <code>CancelAll()</code>). Derives from <code>TaskCanceledException</code>. See <a href="cancellation.html">Cancellation</a>.</td>
+</tr>
+<tr>
+<td><code>ArgumentException</code> &amp; co.</td>
+<td>Invalid arguments — thrown synchronously when the method is called.</td>
+</tr>
+<tr>
+<td><code>InvalidOperationException</code></td>
+<td>The device is not open, or is disposed — thrown synchronously.</td>
+</tr>
+<tr>
+<td><code>NotSupportedException</code></td>
+<td>The command does not exist in the negotiated version (e.g. SIU <code>SetGuidLightExAsync</code> before 3.40).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="xfsexception">XfsException<a class="headerlink" href="#xfsexception" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">XfsException</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Exception</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nc">ErrorCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">              </span><span class="c1">// raw hResult, e.g. -14 or a device-specific code</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="w"> </span><span class="nc">GenericError</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// ErrorCode as the generic enum</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nc">ErrorName</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">           </span><span class="c1">// "WFS_ERR_HARDWARE_ERROR", "WFS_ERR_CDM_CASHUNITERROR", …</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string?</span><span class="w"> </span><span class="nc">Function</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">           </span><span class="c1">// "WFSAsyncExecute", "WFSAsyncOpen", …</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint?</span><span class="w"> </span><span class="nc">CommandCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// WFS_CMD_* / WFS_INF_* code</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="o">?</span><span class="w"> </span><span class="nc">Phase</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="c1">// Start, Completion – null for blocking calls</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint?</span><span class="w"> </span><span class="nc">RequestId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">            </span><span class="c1">// set when the request was accepted</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">DateTime</span><span class="o">?</span><span class="w"> </span><span class="nc">CompletedAt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">      </span><span class="c1">// SP completion timestamp</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="generic-vs-device-specific-errors">Generic vs. device-specific errors<a class="headerlink" href="#generic-vs-device-specific-errors" title="Link to this section">#</a></h3>
+<p><code>ErrorCode</code> is the raw XFS <code>hResult</code>. Generic XFS errors (<code>-1</code> … <code>-59</code>) map to <code>XfsErrorCode</code>:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">GenericError</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">Timeout</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">GenericError</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">DevNotReady</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">HardwareError</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Device classes define their own error codes as <code>-(serviceClass * 100 + n)</code> — for example CDM errors (<code>WFS_ERR_CDM_*</code>) start at <code>-300</code>. For those, <code>GenericError</code> is not a named enum value, but <code>ErrorName</code> contains the device-specific name and every device library exposes its codes:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">CdmConstants</span><span class="p">.</span><span class="nc">WFS_ERR_CDM_NOTDISPENSABLE</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"AmountNotAvailable"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"Dispense failed: {Error} ({Code})"</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorName</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorCode</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition tip">
+<p class="admonition-title">Use ErrorName in logs</p>
+<p><code>ErrorName</code> resolves both generic and device-specific codes to their <code>WFS_ERR_*</code> names, which is what vendors' documentation and SP traces use.</p>
+</div>
+<h3 id="common-generic-errors">Common generic errors<a class="headerlink" href="#common-generic-errors" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>XfsErrorCode</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Canceled</code></td>
+<td>Request canceled — surfaces as <code>XfsCanceledException</code>.</td>
+</tr>
+<tr>
+<td><code>DevNotReady</code></td>
+<td>The device is not ready (e.g. in maintenance).</td>
+</tr>
+<tr>
+<td><code>HardwareError</code></td>
+<td>A hardware error occurred during the command.</td>
+</tr>
+<tr>
+<td><code>SoftwareError</code></td>
+<td>Internal SP software error.</td>
+</tr>
+<tr>
+<td><code>InvalidData</code> / <code>UnsupportedData</code></td>
+<td>Input data is invalid / not supported by this SP or version.</td>
+</tr>
+<tr>
+<td><code>UnsupportedCommand</code> / <code>UnsupportedCategory</code></td>
+<td>The SP does not implement this command / info category.</td>
+</tr>
+<tr>
+<td><code>Locked</code> / <code>NotLocked</code></td>
+<td>Another application holds the lock / unlock without lock.</td>
+</tr>
+<tr>
+<td><code>Timeout</code></td>
+<td>The request timed out (<code>ExecuteTimeout</code>, <code>InfoTimeout</code> or the <code>timeout</code> argument).</td>
+</tr>
+<tr>
+<td><code>ConnectionLost</code></td>
+<td>The connection to the SP was lost.</td>
+</tr>
+<tr>
+<td><code>InvalidHService</code></td>
+<td>Session handle is invalid (session closed by the SP or the XFS Manager).</td>
+</tr>
+<tr>
+<td><code>ServiceVersionTooLow</code> / <code>ServiceVersionTooHigh</code></td>
+<td>No common service version — see <a href="versions.html">Version Definition</a>.</td>
+</tr>
+<tr>
+<td><code>SequenceError</code></td>
+<td>Command not allowed in the current state (e.g. CIM <code>CashInAsync</code> without <code>CashInStartAsync</code>).</td>
+</tr>
+<tr>
+<td><code>UserError</code> / <code>FraudAttempt</code></td>
+<td>Reported by the SP for user mistakes or detected fraud.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-phase-decides-what-you-may-do">The phase decides what you may do<a class="headerlink" href="#the-phase-decides-what-you-may-do" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">PresentAsync</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Start</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Not sent. Safe to retry after fixing the cause (e.g. reopen the session).</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Reached the SP – state may have changed. Re-read status before deciding.</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// …</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th><code>Phase</code></th>
+<th>Meaning</th>
+<th>Retry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Start</code></td>
+<td>The <code>WFSAsyncXxx</code> call itself failed. No request was created.</td>
+<td>Safe</td>
+</tr>
+<tr>
+<td><code>Completion</code></td>
+<td>The request reached the SP and completed with an error.</td>
+<td>Only for idempotent queries (status, capabilities); never blindly for media/money commands</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>A blocking (synchronous) call failed.</td>
+<td>Depends on the call</td>
+</tr>
+</tbody>
+</table>
+<p>Read <a href="ack-completion.html">Ack &amp; Completion</a> for the full explanation.</p>
+<h2 id="extra-error-information">Extra error information<a class="headerlink" href="#extra-error-information" title="Link to this section">#</a></h2>
+<p>Some SPs send <code>WFS_EXEE_API_ERROR_INFO</code> right <strong>before</strong> an error completion, with human-readable details. Subscribe to <code>ErrorInfo</code> and correlate by request ID:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">details</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ConcurrentDictionary</span><span class="o">&lt;</span><span class="kt">uint</span><span class="p">,</span><span class="w"> </span><span class="nf">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;&gt;</span><span class="p">();</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">ErrorInfo</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">details</span><span class="p">[</span><span class="n">e</span><span class="p">.</span><span class="nc">RequestId</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Entries</span><span class="p">;</span>
+
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">RequestId</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">details</span><span class="p">.</span><span class="nf">TryRemove</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">info</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="s">"Dispense failed: {Error}. SP says: {Details}"</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorName</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="nf">Join</span><span class="p">(</span><span class="s">"; "</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Device errors outside commands arrive as system events: <code>HardwareError</code>, <code>SoftwareError</code>, <code>UserError</code>, <code>FraudAttempt</code> (<code>XfsErrorEventArgs</code> with the recommended <code>Action</code>).</p>
+<h2 id="patterns">Patterns<a class="headerlink" href="#patterns" title="Link to this section">#</a></h2>
+<h3 id="translate-errors-at-the-hal-boundary">Translate errors at the HAL boundary<a class="headerlink" href="#translate-errors-at-the-hal-boundary" title="Link to this section">#</a></h3>
+<p>Keep XFS details out of business code by mapping them to your own result type:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Ok</span><span class="p">,</span><span class="w"> </span><span class="nc">NotSent</span><span class="p">,</span><span class="w"> </span><span class="nc">AmountNotAvailable</span><span class="p">,</span><span class="w"> </span><span class="nc">UnknownNeedsReconciliation</span><span class="p">,</span><span class="w"> </span><span class="nc">Canceled</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">DispenseOutcome</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">_cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDispenseRequest</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nc">Denomination</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDenomination</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">CurrencyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"USD"</span><span class="p">,</span><span class="w"> </span><span class="nc">Amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nc">Present</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">Ok</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ex</span><span class="p">.</span><span class="nc">SentToService</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">NotSent</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">Canceled</span><span class="p">;</span><span class="w">   </span><span class="c1">// SP confirmed cancellation</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Start</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">NotSent</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorCode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">CdmConstants</span><span class="p">.</span><span class="nc">WFS_ERR_CDM_NOTDISPENSABLE</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">AmountNotAvailable</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"Dispense completion error {Error} for request {RequestId}"</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorName</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">RequestId</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nc">DispenseOutcome</span><span class="p">.</span><span class="nc">UnknownNeedsReconciliation</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Catch order</p>
+<p><code>XfsCanceledException</code> does <strong>not</strong> derive from <code>XfsException</code> (it derives from <code>TaskCanceledException</code>), so the two can be caught independently. A generic <code>catch (OperationCanceledException)</code> also catches XFS cancellations.</p>
+</div>
+<h3 id="retrying-idempotent-queries">Retrying idempotent queries<a class="headerlink" href="#retrying-idempotent-queries" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">RetryQueryAsync</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">Func</span><span class="o">&lt;</span><span class="nf">XfsCommand</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">attempts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">query</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">attempts</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="p">.</span><span class="nc">Start</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">GenericError</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">Timeout</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">DevNotReady</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">Delay</span><span class="p">(</span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromMilliseconds</span><span class="p">(</span><span class="mi">500</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">RetryQueryAsync</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">());</span>
+</code></pre></div>
+
+<p>Only use this for queries (<code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, …) — never wrap execute commands that move media.</p>
+<h3 id="handling-errors-in-the-http-layer">Handling errors in the HTTP layer<a class="headerlink" href="#handling-errors-in-the-http-layer" title="Link to this section">#</a></h3>
+<p>The test tool maps exceptions to RFC 7807 problem details; you can do the same in your own API with <code>IExceptionHandler</code>:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">XfsProblemHandler</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">IExceptionHandler</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">ValueTask</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">TryHandleAsync</span><span class="p">(</span><span class="nc">HttpContext</span><span class="w"> </span><span class="n">http</span><span class="p">,</span><span class="w"> </span><span class="nc">Exception</span><span class="w"> </span><span class="n">exception</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">exception</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">http</span><span class="p">.</span><span class="nc">Response</span><span class="p">.</span><span class="nc">StatusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">StatusCodes</span><span class="p">.</span><span class="nc">Status502BadGateway</span><span class="p">;</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="nc">Response</span><span class="p">.</span><span class="nf">WriteAsJsonAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">ProblemDetails</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nc">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">502</span><span class="p">,</span>
+<span class="w">            </span><span class="nc">Title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorName</span><span class="p">,</span>
+<span class="w">            </span><span class="nc">Detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">Message</span><span class="p">,</span>
+<span class="w">            </span><span class="nc">Extensions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="s">"phase"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">Phase</span><span class="o">?.</span><span class="nf">ToString</span><span class="p">(),</span><span class="w"> </span><span class="p">[</span><span class="s">"requestId"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">RequestId</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"errorCode"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">ErrorCode</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="when-the-device-itself-is-gone">When the device itself is gone<a class="headerlink" href="#when-the-device-itself-is-gone" title="Link to this section">#</a></h2>
+<p>If a device's message thread stops unexpectedly, the device object becomes unusable:</p>
+<ul>
+<li>pending requests fail with <code>XfsException</code> (<code>Phase = Completion</code>, <em>result unknown</em>),</li>
+<li>new requests fail immediately with <code>Phase = Start</code>,</li>
+<li><code>IsMessageLoopRunning</code> becomes <code>false</code> and <code>MessageLoopStopped</code> is raised,</li>
+<li>hosting marks the device as <code>Failed</code> in the registry.</li>
+</ul>
+<p>Create a new device object to continue. See <a href="threading.html#message-loop-safety-net">Threading &amp; Logging</a>.</p>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="events.html"><span>Previous</span><b>Events</b></a><a class="pager next" href="cancellation.html"><span>Next</span><b>Cancellation</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#exception-types">Exception types</a></li><li><a href="#xfsexception">XfsException</a></li><li class="l3"><a href="#generic-vs-device-specific-errors">Generic vs. device-specific errors</a></li><li class="l3"><a href="#common-generic-errors">Common generic errors</a></li><li><a href="#the-phase-decides-what-you-may-do">The phase decides what you may do</a></li><li><a href="#extra-error-information">Extra error information</a></li><li><a href="#patterns">Patterns</a></li><li class="l3"><a href="#translate-errors-at-the-hal-boundary">Translate errors at the HAL boundary</a></li><li class="l3"><a href="#retrying-idempotent-queries">Retrying idempotent queries</a></li><li class="l3"><a href="#handling-errors-in-the-http-layer">Handling errors in the HTTP layer</a></li><li><a href="#when-the-device-itself-is-gone">When the device itself is gone</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

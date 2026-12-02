@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | XfsNet</title>
+<meta name="description" content="XfsNet packages, the public surface, and how a command travels from your code to the service provider and back.">
+<meta property="og:title" content="Architecture | XfsNet">
+<meta property="og:description" content="XfsNet packages, the public surface, and how a command travels from your code to the service provider and back.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/architecture.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/architecture.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html" class="active">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Getting Started</div>
+<h1>Architecture</h1>
+<p class="lead">A look at the building blocks — which packages exist, what your application sees, and what happens between calling a method and receiving its completion.</p>
+<h2 id="the-layers">The layers<a class="headerlink" href="#the-layers" title="Link to this section">#</a></h2>
+<div class="diagram">
+<svg viewBox="0 0 760 290" role="img" aria-label="XfsNet layers">
+  <rect class="layer" x="20" y="10" width="720" height="56" rx="10"/>
+  <text class="t-head" x="40" y="35">Your application / HAL</text>
+  <text class="t-mute" x="40" y="54">transaction flow, retries, recovery, VDM acknowledgement, journaling</text>
+
+  <rect class="layer hl" x="20" y="80" width="720" height="56" rx="10"/>
+  <text class="t-head" x="40" y="105">XfsNet.Hosting</text>
+  <text class="t-mute" x="40" y="124">AddXfsNet(): discovery, keyed singletons, IXfsDeviceRegistry, open on startup / close on shutdown</text>
+
+  <rect class="layer hl" x="20" y="150" width="720" height="62" rx="10"/>
+  <text class="t-head" x="40" y="174">Device libraries</text>
+  <text class="t-mono" x="40" y="196">XfsNet.PinPad · CashDispenser · CashIn · CardReader · SensorsIndicators · Printer · …</text>
+
+  <rect class="layer hl" x="20" y="226" width="720" height="56" rx="10"/>
+  <text class="t-head" x="40" y="251">XfsNet.Core</text>
+  <text class="t-mute" x="40" y="270">IXfsDevice, XfsCommand, XfsException, versions, device options, XFS configuration API</text>
+</svg>
+</div>
+
+<p>Below <code>XfsNet.Core</code> sit the XFS Manager (<code>msxfs.dll</code>) and the vendor's service providers.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XfsNet.Core</code></td>
+<td><code>IXfsDevice</code>, <code>XfsCommand</code>, <code>XfsException</code>, <code>XfsVersion</code>, <code>XfsDeviceOptions</code>, the XFS configuration API (<code>XfsConfig</code>) and common XFS constants</td>
+</tr>
+<tr>
+<td><code>XfsNet.PinPad</code></td>
+<td>PIN (CWA 16926-6) — <code>IPinPadDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.CashDispenser</code></td>
+<td>CDM (CWA 16926-5) — <code>ICashDispenserDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.CashIn</code></td>
+<td>CIM (CWA 16926-15) — <code>ICashInDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.CardReader</code></td>
+<td>IDC (CWA 16926-4), chip and EMV contactless — <code>ICardReaderDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.SensorsIndicators</code></td>
+<td>SIU (CWA 16926-10) — <code>ISensorsIndicatorsDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.Printer</code></td>
+<td>PTR (CWA 16926-3) — <code>IPrinterDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.BarcodeReader</code></td>
+<td>BCR (CWA 16926-76) — <code>IBarcodeReaderDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.TextTerminal</code></td>
+<td>TTU (CWA 16926-9) — <code>ITextTerminalDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.VendorDependentMode</code></td>
+<td>VDM (CWA 16926-11) — <code>IVendorDependentModeDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.Biometric</code></td>
+<td>BIO (CWA 16926-19) — <code>IBiometricDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.Camera</code></td>
+<td>CAM (CWA 16926-71) — <code>ICameraDevice</code></td>
+</tr>
+<tr>
+<td><code>XfsNet.Hosting</code></td>
+<td><code>AddXfsNet()</code>, discovery, registry, hosted lifecycle service</td>
+</tr>
+<tr>
+<td><code>XfsNet.TestApi</code></td>
+<td>ASP.NET Core minimal API for hardware testing (not a library)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-surface">Public surface<a class="headerlink" href="#public-surface" title="Link to this section">#</a></h2>
+<p>Applications use XfsNet <strong>only through interfaces</strong>. Implementations are not public, so your code cannot depend on them by accident — and every device is easy to replace with a simulator or a fake.</p>
+<p>What you work with:</p>
+<ul>
+<li><code>IXfsDevice</code> — the common surface: open/close, lock, register, service info, transaction state, cancellation and system events.</li>
+<li>One interface per device class (<code>IPinPadDevice</code>, <code>ICashDispenserDevice</code>, …), deriving from <code>IXfsDevice</code>.</li>
+<li>Models (records), request/response types, enums, <code>*Constants</code> classes with the original <code>WFS_*</code> names, event args.</li>
+<li><code>XfsCommand</code> / <code>XfsCommand&lt;T&gt;</code>, <code>XfsException</code>, <code>XfsCanceledException</code>, <code>XfsRequestPhase</code>.</li>
+<li><code>XfsDeviceOptions</code>, <code>XfsVersion</code>, <code>XfsVersionRange</code>, <code>XfsVersionInfo</code>, <code>XfsConfig</code>.</li>
+<li>Hosting types: <code>XfsHostingOptions</code>, <code>IXfsDeviceRegistry</code>, <code>XfsDeviceDescriptor</code>, <code>XfsDeviceStatus</code>, …</li>
+</ul>
+<p>Native structures and memory handling never appear in the public API. A command that would need them is exposed with a typed model, or not at all.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// ✅ the public way</span>
+<span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="n">cdm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="nf">GetDevice</span><span class="o">&lt;</span><span class="nc">ICashDispenserDevice</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"cdm001"</span><span class="p">);</span>
+
+<span class="c1">// ✅ without hosting</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"PinPad1"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">AppId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"MyAtmApp"</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<h2 id="how-a-command-flows">How a command flows<a class="headerlink" href="#how-a-command-flows" title="Link to this section">#</a></h2>
+<div class="diagram">
+<svg viewBox="0 0 760 330" role="img" aria-label="Command flow">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head-fill mu" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <text class="t-head" x="70" y="24" text-anchor="middle">Your code</text>
+  <text class="t-head" x="290" y="24" text-anchor="middle">XfsNet device</text>
+  <text class="t-head" x="510" y="24" text-anchor="middle">XFS Manager</text>
+  <text class="t-head" x="690" y="24" text-anchor="middle">Service provider</text>
+  <line class="d-life" x1="70" y1="36" x2="70" y2="320"/>
+  <line class="d-life" x1="290" y1="36" x2="290" y2="320"/>
+  <line class="d-life" x1="510" y1="36" x2="510" y2="320"/>
+  <line class="d-life" x1="690" y1="36" x2="690" y2="320"/>
+
+  <path class="d-arrow" d="M70 62H286" marker-end="url(#ah)"/>
+  <text x="80" y="55" class="t-mono">cdm.DispenseAsync(req)</text>
+  <path class="d-arrow" d="M290 92H506" marker-end="url(#ah)"/>
+  <text x="300" y="85" class="t-mono">WFS_CMD_CDM_DISPENSE</text>
+  <path class="d-arrow" d="M510 112H686" marker-end="url(#ah)"/>
+  <text x="520" y="105" class="t-mono">execute</text>
+  <path class="d-arrow ack" d="M506 140H294" marker-end="url(#ah)"/>
+  <text x="318" y="133" class="t-mono">accepted + RequestID (ack)</text>
+  <path class="d-arrow ack" d="M286 160H74" marker-end="url(#ah)"/>
+  <text x="96" y="153" class="t-mono">cmd.Accepted ✓</text>
+
+  <path class="d-arrow evt" d="M686 200H294" marker-end="url(#ah)"/>
+  <text x="318" y="193" class="t-mono">execute event</text>
+  <path class="d-arrow evt" d="M286 220H74" marker-end="url(#ah)"/>
+  <text x="96" y="213" class="t-mono">StartDispense event</text>
+
+  <path class="d-arrow done" d="M686 270H294" marker-end="url(#ah)"/>
+  <text x="318" y="263" class="t-mono">completion (result / error)</text>
+  <path class="d-arrow done" d="M286 300H74" marker-end="url(#ah)"/>
+  <text x="96" y="293" class="t-mono">await cmd ✓ (CdmDenomination)</text>
+</svg>
+</div>
+
+<ol>
+<li><strong>Start.</strong> The method validates its arguments and sends exactly one XFS request. Invalid arguments or a closed session throw immediately.</li>
+<li><strong>Acknowledgement.</strong> The XFS Manager accepts the request and assigns a request ID — <code>cmd.Accepted</code> completes. If the request is rejected, the command fails with <code>Phase = Start</code> and nothing reached the device.</li>
+<li><strong>Events.</strong> While the command runs, execute events arrive as C# events; their <code>RequestId</code> matches <code>cmd.RequestId</code>.</li>
+<li><strong>Completion.</strong> The service provider finishes the command. The result is converted into a typed model and <code>await cmd</code> returns it — or throws <code>XfsException</code> with <code>Phase = Completion</code>.</li>
+</ol>
+<p>Details: <a href="commands.html">XFS Commands</a>, <a href="ack-completion.html">Ack &amp; Completion</a>, <a href="events.html">Events</a>.</p>
+<h2 id="session-operations">Session operations<a class="headerlink" href="#session-operations" title="Link to this section">#</a></h2>
+<p>Session operations are not single device commands, so they return plain <code>Task</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>XFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenAsync()</code></td>
+<td>Start-up (shared by all devices) + open + optional event registration</td>
+</tr>
+<tr>
+<td><code>CloseAsync()</code></td>
+<td>Close the session</td>
+</tr>
+<tr>
+<td><code>LockAsync()</code> / <code>UnlockAsync()</code></td>
+<td>Exclusive access to the service</td>
+</tr>
+<tr>
+<td><code>RegisterAsync()</code> / <code>DeregisterAsync()</code></td>
+<td>Event class registration</td>
+</tr>
+</tbody>
+</table>
+<p>Every async method also has a blocking counterpart (<code>Open()</code>, <code>GetStatus()</code>, <code>GetCapabilities()</code>, …) for scripts and tools.</p>
+<h2 id="responsibility-split-xfsnet-vs-hal">Responsibility split: XfsNet vs. HAL<a class="headerlink" href="#responsibility-split-xfsnet-vs-hal" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th style="text-align: center;">XfsNet</th>
+<th style="text-align: center;">Your HAL / application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Talking to the XFS Manager, request matching, memory</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Structure layouts and version-dependent reading</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Mapping errors to <code>XfsException</code></td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Discovering and opening logical services</td>
+<td style="text-align: center;">✓ (Hosting)</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td>Serializing commands to the same device</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Retry / recovery / reset policy</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Reading capabilities to decide what to call</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>VDM enter/exit acknowledgement</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Caching status, business validation</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✓</td>
+</tr>
+</tbody>
+</table>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="getting-started.html"><span>Previous</span><b>Quick Start</b></a><a class="pager next" href="configuration.html"><span>Next</span><b>Hosting &amp; Dependency Injection</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#the-layers">The layers</a></li><li><a href="#public-surface">Public surface</a></li><li><a href="#how-a-command-flows">How a command flows</a></li><li><a href="#session-operations">Session operations</a></li><li><a href="#responsibility-split-xfsnet-vs-hal">Responsibility split: XfsNet vs. HAL</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

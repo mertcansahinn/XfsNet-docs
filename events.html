@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | XfsNet</title>
+<meta name="description" content="How XFS execute, service, user, system and timer events become typed C# events, and how to handle them safely.">
+<meta property="og:title" content="Events | XfsNet">
+<meta property="og:description" content="How XFS execute, service, user, system and timer events become typed C# events, and how to handle them safely.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/events.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/events.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html" class="active">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Core Concepts</div>
+<h1>Events</h1>
+<p class="lead">XFS reports what happens on a device through window messages. XfsNet turns every one of them into a typed C# event with the XFS header attached.</p>
+<h2 id="event-classes">Event classes<a class="headerlink" href="#event-classes" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>XFS event class</th>
+<th>Typical use</th>
+<th>In XfsNet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WFS_EXECUTE_EVENT</code></td>
+<td>Progress of a running command (key pressed, note error, insert card)</td>
+<td>Device events such as <code>KeyPressed</code>, <code>NoteError</code>, <code>InsertCard</code> — <code>RequestId</code> = the command's request ID</td>
+</tr>
+<tr>
+<td><code>WFS_SERVICE_EVENT</code></td>
+<td>Things that happen outside a command (items taken, threshold reached)</td>
+<td>Device events such as <code>ItemsTaken</code>, <code>CashUnitThreshold</code>, <code>MediaRemoved</code></td>
+</tr>
+<tr>
+<td><code>WFS_USER_EVENT</code></td>
+<td>Operator attention needed (thresholds in some classes)</td>
+<td>Device events</td>
+</tr>
+<tr>
+<td><code>WFS_SYSTEM_EVENT</code></td>
+<td>Device status, hardware/software errors, version errors, lock requests</td>
+<td>Common events on <code>IXfsDevice</code></td>
+</tr>
+<tr>
+<td><code>WFS_TIMER_EVENT</code></td>
+<td><code>WFMSetTimer</code> elapsed</td>
+<td><code>TimerElapsed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Events are delivered only for the classes the device is registered for. By default <code>AutoRegisterEvents = true</code> and <code>EventClasses = All</code>, so you receive everything after <code>OpenAsync</code>.</p>
+<h2 id="subscribing">Subscribing<a class="headerlink" href="#subscribing" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cdm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"CurrencyDispenser1"</span><span class="p">);</span>
+
+<span class="n">cdm</span><span class="p">.</span><span class="nc">ItemsPresented</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"TakeYourCash"</span><span class="p">);</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">ItemsTaken</span><span class="w">     </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"Cash taken at {Position}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Position</span><span class="p">);</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">CashUnitThreshold</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">maintenance</span><span class="p">.</span><span class="nf">Notify</span><span class="p">(</span><span class="n">e</span><span class="p">);</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">DeviceStatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"CDM state: {State}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">State</span><span class="p">);</span>
+<span class="n">cdm</span><span class="p">.</span><span class="nc">HardwareError</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="s">"CDM hardware error, action {Action}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Action</span><span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+</code></pre></div>
+
+<p>Every typed event args class derives from <code>XfsEventArgs</code>, which carries the XFS header:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EventId</code></td>
+<td>XFS event code (<code>WFS_EXEE_*</code>, <code>WFS_SRVE_*</code>, …)</td>
+</tr>
+<tr>
+<td><code>HService</code></td>
+<td>Service handle of the session</td>
+</tr>
+<tr>
+<td><code>RequestId</code></td>
+<td>For execute events: the request ID of the command that raised it</td>
+</tr>
+<tr>
+<td><code>HResult</code></td>
+<td>Result code carried by the event</td>
+</tr>
+<tr>
+<td><code>Timestamp</code></td>
+<td>Time set by the SP (<code>DateTime.MinValue</code> if empty)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-system-events-ixfsdevice">Common system events (<code>IXfsDevice</code>)<a class="headerlink" href="#common-system-events-ixfsdevice" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>XFS</th>
+<th>Args</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DeviceStatusChanged</code></td>
+<td><code>WFS_SYSE_DEVICE_STATUS</code></td>
+<td><code>XfsDeviceStatusEventArgs</code> — <code>State</code> (new state only), <code>PhysicalName</code>, <code>WorkstationName</code></td>
+</tr>
+<tr>
+<td><code>HardwareError</code>, <code>SoftwareError</code>, <code>UserError</code>, <code>FraudAttempt</code></td>
+<td><code>WFS_SYSE_*_ERROR</code>, <code>WFS_SYSE_FRAUD_ATTEMPT</code></td>
+<td><code>XfsErrorEventArgs</code> — <code>LogicalName</code>, <code>PhysicalName</code>, <code>AppId</code>, <code>Action</code>, <code>Description</code></td>
+</tr>
+<tr>
+<td><code>UndeliverableMessage</code></td>
+<td><code>WFS_SYSE_UNDELIVERABLE_MSG</code></td>
+<td><code>XfsUndeliverableMessageEventArgs</code></td>
+</tr>
+<tr>
+<td><code>AppDisconnected</code></td>
+<td><code>WFS_SYSE_APP_DISCONNECT</code></td>
+<td><code>XfsAppDisconnectEventArgs</code></td>
+</tr>
+<tr>
+<td><code>VersionError</code></td>
+<td><code>WFS_SYSE_VERSION_ERROR</code></td>
+<td><code>XfsVersionErrorEventArgs</code> — <code>Version</code></td>
+</tr>
+<tr>
+<td><code>LockRequested</code></td>
+<td><code>WFS_SYSE_LOCK_REQUESTED</code></td>
+<td>another application asks for the lock</td>
+</tr>
+<tr>
+<td><code>ErrorInfo</code></td>
+<td><code>WFS_EXEE_API_ERROR_INFO</code></td>
+<td><code>XfsErrorInfoEventArgs</code> — <code>Entries</code> (extra description before an error completion)</td>
+</tr>
+<tr>
+<td><code>TimerElapsed</code></td>
+<td><code>WFS_TIMER_EVENT</code></td>
+<td><code>XfsTimerEventArgs</code> — <code>TimerId</code>, <code>Context</code></td>
+</tr>
+<tr>
+<td><code>Opened</code>, <code>Closed</code></td>
+<td>—</td>
+<td>session opened / closed</td>
+</tr>
+<tr>
+<td><code>CallbackException</code></td>
+<td>—</td>
+<td>an exception thrown by <strong>your</strong> handler or while processing a message</td>
+</tr>
+<tr>
+<td><code>MessageLoopStopped</code></td>
+<td>—</td>
+<td>the device's message thread stopped unexpectedly</td>
+</tr>
+<tr>
+<td><code>RawEventReceived</code></td>
+<td>any</td>
+<td><code>XfsRawEventArgs</code> — every event, before the typed one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="status-changed-events-old-and-new">Status changed events (old and new)<a class="headerlink" href="#status-changed-events-old-and-new" title="Link to this section">#</a></h2>
+<p>XFS 3.40 adds <code>WFS_SRVE_API_STATUS_CHANGED</code>, a service event that carries the <strong>old and the new</strong> status structure. When an SP sends it, each device raises its <code>StatusChanged</code> event with <code>XfsStatusChangedEventArgs&lt;TStatus&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">cdm</span><span class="p">.</span><span class="nc">StatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">OldStatus</span><span class="o">?.</span><span class="nc">SafeDoor</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">NewStatus</span><span class="o">?.</span><span class="nc">SafeDoor</span><span class="p">)</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"Safe door: {Old} -&gt; {New}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">OldStatus</span><span class="o">?.</span><span class="nc">SafeDoor</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">NewStatus</span><span class="o">?.</span><span class="nc">SafeDoor</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Both statuses are exactly what the SP sent — XfsNet does not compute differences or keep a cache. The event is optional in the standard; older SPs simply never raise it, so keep using <code>DeviceStatusChanged</code> and status queries as well.</p>
+<h2 id="execute-events-belong-to-a-command">Execute events belong to a command<a class="headerlink" href="#execute-events-belong-to-a-command" title="Link to this section">#</a></h2>
+<p>Execute events carry the <code>RequestId</code> of the command that produced them. Match it against <code>cmd.RequestId</code> when several commands may run on different devices or when you need to attribute progress precisely:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetDataAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinGetDataRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">});</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span>
+
+<span class="k">void</span><span class="w"> </span><span class="nf">OnKey</span><span class="p">(</span><span class="kt">object?</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="nc">PinKeyEventArgs</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">RequestId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">screen</span><span class="p">.</span><span class="nf">AppendMask</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Completion</span><span class="p">);</span><span class="w">   </span><span class="c1">// never log or display the actual digit</span>
+<span class="p">}</span>
+
+<span class="n">pin</span><span class="p">.</span><span class="nc">KeyPressed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nc">OnKey</span><span class="p">;</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nc">KeyPressed</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nc">OnKey</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Events that arrive as both execute and service events</p>
+<p>Some XFS classes define the same event as an execute event and as a service event with different IDs. XfsNet keeps them apart — for example PTR raises <code>MediaPresented</code> during a command and <code>MediaPresentedOutsideCommand</code> otherwise. Where a specification and its header disagree on the class of an event (BIO <code>Orientation</code>), both are routed to the same C# event.</p>
+</div>
+<h2 id="where-handlers-run">Where handlers run<a class="headerlink" href="#where-handlers-run" title="Link to this section">#</a></h2>
+<p>By default, typed events are raised <strong>synchronously on the device's message thread</strong> — the same thread that receives the completions of that device. <code>RawEventReceived</code> is always raised there.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not do long work in event handlers</p>
+<p>While your handler runs, that device cannot process anything else — no other events and <strong>no completions</strong>. A handler that blocks for two seconds delays every command of that device by two seconds; a handler that waits for another command of the same device never returns.</p>
+<p>Keep handlers short: copy what you need and return. If your handlers have to do longer work, <strong>route them to your own <code>SynchronizationContext</code></strong> with <code>XfsDeviceOptions.EventContext</code>, or hand the event to a queue (below).</p>
+</div>
+<p>When <code>EventContext</code> is set, every typed event is posted to that context and the message thread continues immediately. Exceptions thrown by handlers are still caught and reported through <code>CallbackException</code>, on whichever context the handler ran.</p>
+<table>
+<thead>
+<tr>
+<th><code>EventContext</code></th>
+<th>Handlers run on</th>
+<th style="text-align: center;">Order kept</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>null</code> (default)</td>
+<td>The device's message thread</td>
+<td style="text-align: center;">✓</td>
+<td>Short handlers: set a flag, write to a channel, update a counter</td>
+</tr>
+<tr>
+<td><code>SynchronizationContext.Current</code> in WinForms/WPF</td>
+<td>The UI thread</td>
+<td style="text-align: center;">✓</td>
+<td>Updating controls directly</td>
+</tr>
+<tr>
+<td><code>new SynchronizationContext()</code></td>
+<td>Thread pool</td>
+<td style="text-align: center;">✗</td>
+<td>Independent, longer reactions where order does not matter</td>
+</tr>
+<tr>
+<td>Your own serial context (below)</td>
+<td>One worker of your own</td>
+<td style="text-align: center;">✓</td>
+<td>Longer work that must keep event order</td>
+</tr>
+</tbody>
+</table>
+<h3 id="route-events-to-your-own-synchronizationcontext">Route events to your own SynchronizationContext<a class="headerlink" href="#route-events-to-your-own-synchronizationcontext" title="Link to this section">#</a></h3>
+<div class="code-tabs" data-tabs="UI thread|Thread pool|Serial worker">
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// WinForms / WPF: handlers can touch controls directly</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">EventContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">SynchronizationContext</span><span class="p">.</span><span class="nc">Current</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// The base SynchronizationContext posts to the thread pool.</span>
+<span class="c1">// Handlers no longer delay the device – but they may run concurrently and out of order.</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">EventContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">SynchronizationContext</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// One background worker per context: off the message thread, events still in order.</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">SerialEventContext</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">SynchronizationContext</span><span class="p">,</span><span class="w"> </span><span class="nc">IDisposable</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nf">Channel</span><span class="o">&lt;</span><span class="p">(</span><span class="nc">SendOrPostCallback</span><span class="w"> </span><span class="nc">Callback</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="w"> </span><span class="nc">State</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_queue</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="nc">Channel</span><span class="p">.</span><span class="nf">CreateUnbounded</span><span class="o">&lt;</span><span class="p">(</span><span class="nc">SendOrPostCallback</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">UnboundedChannelOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">SingleReader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="n">_worker</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">SerialEventContext</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">Run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="nf">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">callback</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">_queue</span><span class="p">.</span><span class="nc">Reader</span><span class="p">.</span><span class="nf">ReadAllAsync</span><span class="p">())</span>
+<span class="w">                </span><span class="n">callback</span><span class="p">(</span><span class="n">state</span><span class="p">);</span><span class="w">   </span><span class="c1">// XfsNet already catches handler exceptions (CallbackException)</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Post</span><span class="p">(</span><span class="nc">SendOrPostCallback</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="w"> </span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_queue</span><span class="p">.</span><span class="nc">Writer</span><span class="p">.</span><span class="nf">TryWrite</span><span class="p">((</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">));</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Send</span><span class="p">(</span><span class="nc">SendOrPostCallback</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">object?</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
+<span class="w">        </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">NotSupportedException</span><span class="p">(</span><span class="s">"XfsNet only posts events."</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Dispose</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_queue</span><span class="p">.</span><span class="nc">Writer</span><span class="p">.</span><span class="nf">TryComplete</span><span class="p">();</span>
+<span class="w">        </span><span class="n">_worker</span><span class="p">.</span><span class="nf">Wait</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Hosting: one context shared by all devices (or one per device in ConfigureDevice)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">SerialEventContext</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddSingleton</span><span class="p">(</span><span class="n">events</span><span class="p">);</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">"Xfs"</span><span class="p">),</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="nc">Defaults</span><span class="p">.</span><span class="nc">EventContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">events</span><span class="p">);</span>
+</code></pre></div>
+
+</div>
+<div class="admonition note">
+<p class="admonition-title">Long work still delays your context</p>
+<p><code>EventContext</code> moves the work off the device's message thread, so completions are no longer blocked. Long handlers will still queue up on your context — on the UI thread that means a frozen screen. For heavy processing prefer the channel pattern below.</p>
+</div>
+<h3 id="hand-events-to-a-channel">Hand events to a channel<a class="headerlink" href="#hand-events-to-a-channel" title="Link to this section">#</a></h3>
+<p>The recommended pattern for a HAL: copy what you need and push it to a <code>Channel&lt;T&gt;</code> processed by your own worker.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CdmEventPump</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">BackgroundService</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="n">_cdm</span><span class="p">;</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nf">Channel</span><span class="o">&lt;</span><span class="kt">object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Channel</span><span class="p">.</span><span class="nf">CreateBounded</span><span class="o">&lt;</span><span class="kt">object</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="nf">BoundedChannelOptions</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">FullMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">BoundedChannelFullMode</span><span class="p">.</span><span class="nc">DropOldest</span><span class="w"> </span><span class="p">});</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">CdmEventPump</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">"CurrencyDispenser1"</span><span class="p">)]</span><span class="w"> </span><span class="nc">ICashDispenserDevice</span><span class="w"> </span><span class="n">cdm</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_cdm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_cdm</span><span class="p">.</span><span class="nc">ItemsTaken</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_events</span><span class="p">.</span><span class="nc">Writer</span><span class="p">.</span><span class="nf">TryWrite</span><span class="p">(</span><span class="n">e</span><span class="p">);</span><span class="w">          </span><span class="c1">// O(1), never blocks</span>
+<span class="w">        </span><span class="n">_cdm</span><span class="p">.</span><span class="nc">CashUnitThreshold</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_events</span><span class="p">.</span><span class="nc">Writer</span><span class="p">.</span><span class="nf">TryWrite</span><span class="p">(</span><span class="n">e</span><span class="p">);</span>
+<span class="w">        </span><span class="n">_cdm</span><span class="p">.</span><span class="nc">DeviceStatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_events</span><span class="p">.</span><span class="nc">Writer</span><span class="p">.</span><span class="nf">TryWrite</span><span class="p">(</span><span class="n">e</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">protected</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">ExecuteAsync</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="nf">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">evt</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">_events</span><span class="p">.</span><span class="nc">Reader</span><span class="p">.</span><span class="nf">ReadAllAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">evt</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="nc">CdmItemsTakenEventArgs</span><span class="w"> </span><span class="n">taken</span><span class="p">:</span>
+<span class="w">                    </span><span class="k">await</span><span class="w"> </span><span class="nf">OnCashTakenAsync</span><span class="p">(</span><span class="n">taken</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="nc">CdmCashUnitEventArgs</span><span class="w"> </span><span class="n">threshold</span><span class="p">:</span>
+<span class="w">                    </span><span class="k">await</span><span class="w"> </span><span class="nf">OnThresholdAsync</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="nc">XfsDeviceStatusEventArgs</span><span class="w"> </span><span class="n">status</span><span class="p">:</span>
+<span class="w">                    </span><span class="k">await</span><span class="w"> </span><span class="nf">OnStatusAsync</span><span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// …</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="async-handlers">Async handlers<a class="headerlink" href="#async-handlers" title="Link to this section">#</a></h3>
+<p><code>async void</code> lambdas are fine for fire-and-forget reactions, but exceptions thrown <strong>after the first <code>await</code></strong> do not reach XfsNet — catch them yourself:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">vdm</span><span class="p">.</span><span class="nc">ExitModeRequested</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">ExitModeAcknowledgeAsync</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"VDM exit acknowledge failed"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<h2 id="handler-exceptions-never-break-the-device">Handler exceptions never break the device<a class="headerlink" href="#handler-exceptions-never-break-the-device" title="Link to this section">#</a></h2>
+<p>If a handler throws synchronously, XfsNet catches the exception, logs it and raises <code>CallbackException</code>. The message loop keeps running and the next events are delivered normally.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">device</span><span class="p">.</span><span class="nc">CallbackException</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Exception</span><span class="p">,</span><span class="w"> </span><span class="s">"Event handler failed while processing message {Message}"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">Message</span><span class="p">);</span>
+</code></pre></div>
+
+<h2 id="raw-events">Raw events<a class="headerlink" href="#raw-events" title="Link to this section">#</a></h2>
+<p><code>RawEventReceived</code> sees every execute, service, user and system event <strong>before</strong> the typed event — useful for vendor-specific event codes that have no typed counterpart, or for diagnostics.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">device</span><span class="p">.</span><span class="nc">RawEventReceived</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogDebug</span><span class="p">(</span><span class="s">"{Class} event 0x{Id:X4} (request {RequestId})"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">EventClass</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">EventId</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">RequestId</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Raw buffers</p>
+<p>The event's native buffer is only valid while the handler runs, which is why the raw buffer is not part of the public surface. If you need data from a vendor event, it belongs in the library as a typed event.</p>
+</div>
+<h2 id="timers">Timers<a class="headerlink" href="#timers" title="Link to this section">#</a></h2>
+<p><code>WFMSetTimer</code> / <code>WFMKillTimer</code> are available on every device and complete through the same message loop:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">ushort</span><span class="w"> </span><span class="n">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="nf">SetTimer</span><span class="p">(</span><span class="mi">5</span><span class="n">_000</span><span class="p">);</span>
+<span class="n">device</span><span class="p">.</span><span class="nc">TimerElapsed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">TimerId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">timer</span><span class="p">)</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"5 seconds elapsed"</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="c1">// device.KillTimer(timer);</span>
+</code></pre></div>
+
+<h2 id="unsubscribe">Unsubscribe<a class="headerlink" href="#unsubscribe" title="Link to this section">#</a></h2>
+<p>Device objects are long-lived singletons. Any shorter-lived object that subscribes must unsubscribe — otherwise it is kept alive by the device and keeps receiving events.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CardSession</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">IDisposable</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">_idc</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">CardSession</span><span class="p">(</span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">idc</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_idc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idc</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_idc</span><span class="p">.</span><span class="nc">MediaRemoved</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nc">OnRemoved</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnRemoved</span><span class="p">(</span><span class="kt">object?</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="nc">XfsEventArgs</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Dispose</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_idc</span><span class="p">.</span><span class="nc">MediaRemoved</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nc">OnRemoved</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="ack-completion.html"><span>Previous</span><b>Ack &amp; Completion</b></a><a class="pager next" href="exceptions.html"><span>Next</span><b>Exception Handling</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#event-classes">Event classes</a></li><li><a href="#subscribing">Subscribing</a></li><li><a href="#common-system-events-ixfsdevice">Common system events (IXfsDevice)</a></li><li><a href="#status-changed-events-old-and-new">Status changed events (old and new)</a></li><li><a href="#execute-events-belong-to-a-command">Execute events belong to a command</a></li><li><a href="#where-handlers-run">Where handlers run</a></li><li class="l3"><a href="#route-events-to-your-own-synchronizationcontext">Route events to your own SynchronizationContext</a></li><li class="l3"><a href="#hand-events-to-a-channel">Hand events to a channel</a></li><li class="l3"><a href="#async-handlers">Async handlers</a></li><li><a href="#handler-exceptions-never-break-the-device">Handler exceptions never break the device</a></li><li><a href="#raw-events">Raw events</a></li><li><a href="#timers">Timers</a></li><li><a href="#unsubscribe">Unsubscribe</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

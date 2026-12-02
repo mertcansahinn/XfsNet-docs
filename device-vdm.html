@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor Dependent Mode (VDM) | XfsNet</title>
+<meta name="description" content="Using IVendorDependentModeDevice – the protocol for entering and leaving vendor maintenance mode, acknowledgements and the active interface.">
+<meta property="og:title" content="Vendor Dependent Mode (VDM) | XfsNet">
+<meta property="og:description" content="Using IVendorDependentModeDevice – the protocol for entering and leaving vendor maintenance mode, acknowledgements and the active interface.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/device-vdm.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/device-vdm.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html" class="active">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>Vendor Dependent Mode (VDM)</h1>
+<p class="lead">VDM is the &quot;traffic police&quot; of an XFS system. When an engineer enters vendor maintenance, every XFS application must step aside — and come back afterwards. XfsNet gives you the requests, events and acknowledgements; the protocol is yours to implement.</p>
+<h2 id="the-protocol-cwa-16926-11-2">The protocol (CWA 16926-11 §2)<a class="headerlink" href="#the-protocol-cwa-16926-11-2" title="Link to this section">#</a></h2>
+<p>Every XFS application on the machine is expected to:</p>
+<ol>
+<li>open a VDM session and register for its events,</li>
+<li>check that VDM is <code>Inactive</code> before opening other services,</li>
+<li>on an <strong>enter-mode request</strong>: close its other sessions, then acknowledge,</li>
+<li>on an <strong>exit-mode request</strong>: acknowledge immediately,</li>
+<li>on <strong>mode exited</strong>: reopen its sessions.</li>
+</ol>
+<div class="diagram">
+<svg viewBox="0 0 760 120" role="img" aria-label="VDM states">
+  <defs><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="d-box2" x="10" y="35" width="150" height="50" rx="10"/><text class="t-head" x="85" y="65" text-anchor="middle">Inactive</text>
+  <path class="d-arrow ack" d="M162 60H200" marker-end="url(#av)"/>
+  <rect class="d-box" x="202" y="35" width="160" height="50" rx="10"/><text class="t-head" x="282" y="58" text-anchor="middle">EnterPending</text><text class="t-mute" x="282" y="75" text-anchor="middle">apps close + ack</text>
+  <path class="d-arrow ack" d="M364 60H400" marker-end="url(#av)"/>
+  <rect class="d-box" x="402" y="35" width="150" height="50" rx="10"/><text class="t-head" x="477" y="58" text-anchor="middle">Active</text><text class="t-mute" x="477" y="75" text-anchor="middle">vendor mode</text>
+  <path class="d-arrow ack" d="M554 60H590" marker-end="url(#av)"/>
+  <rect class="d-box" x="592" y="35" width="158" height="50" rx="10"/><text class="t-head" x="671" y="58" text-anchor="middle">ExitPending</text><text class="t-mute" x="671" y="75" text-anchor="middle">apps ack</text>
+  <path class="d-arrow done" d="M671 87 V105 H85 V89" marker-end="url(#av)"/>
+</svg>
+</div>
+
+<div class="admonition warning">
+<p class="admonition-title">XfsNet never acknowledges on its own</p>
+<p>Acknowledging is a business decision (are transactions finished? are sessions closed?). The library only exposes <code>EnterModeAcknowledgeAsync</code> / <code>ExitModeAcknowledgeAsync</code>. If no one acknowledges, the system cannot enter or leave the mode.</p>
+</div>
+<h2 id="implementation">Implementation<a class="headerlink" href="#implementation" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.VendorDependentMode</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">VdmCoordinator</span><span class="p">(</span>
+<span class="w">    </span><span class="na">[FromKeyedServices("VDM1")]</span><span class="w"> </span><span class="nc">IVendorDependentModeDevice</span><span class="w"> </span><span class="n">vdm</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">IXfsDeviceRegistry</span><span class="w"> </span><span class="n">registry</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ITransactionGate</span><span class="w"> </span><span class="n">transactions</span><span class="p">,</span><span class="w">          </span><span class="c1">// your own service: stop/resume customer transactions</span>
+<span class="w">    </span><span class="nf">ILogger</span><span class="o">&lt;</span><span class="nc">VdmCoordinator</span><span class="o">&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">IHostedService</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">StartAsync</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vdm</span><span class="p">.</span><span class="nc">EnterModeRequested</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="k">await</span><span class="w"> </span><span class="n">transactions</span><span class="p">.</span><span class="nf">StopAcceptingAsync</span><span class="p">();</span>
+<span class="w">                </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="nf">GetAll</span><span class="p">().</span><span class="nf">Where</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">ServiceClass</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">VDM</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">IsOpen</span><span class="p">))</span>
+<span class="w">                    </span><span class="k">await</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nf">CloseAsync</span><span class="p">();</span>
+
+<span class="w">                </span><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">EnterModeAcknowledgeAsync</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"VDM enter acknowledge failed"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">vdm</span><span class="p">.</span><span class="nc">ExitModeRequested</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">ExitModeAcknowledgeAsync</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"VDM exit acknowledge failed"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">vdm</span><span class="p">.</span><span class="nc">ModeEntered</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"System is in vendor dependent mode"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vdm</span><span class="p">.</span><span class="nc">ModeExited</span><span class="w">  </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ReopenAsync</span><span class="p">();</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">.</span><span class="nc">Service</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nc">VdmServiceState</span><span class="p">.</span><span class="nc">Inactive</span><span class="p">)</span>
+<span class="w">            </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"VDM is {State} at startup – waiting before opening devices"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="nc">Service</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">ReopenAsync</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="nf">GetAll</span><span class="p">().</span><span class="nf">Where</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">ServiceClass</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">VDM</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">d</span><span class="p">.</span><span class="nc">IsOpen</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogError</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"Reopen of {Device} failed"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">LogicalName</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">transactions</span><span class="p">.</span><span class="nf">ResumeAsync</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">StopAsync</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nc">CompletedTask</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">ModeEntered / ModeExited are system events</p>
+<p>Make sure <code>System</code> is part of <code>EventClasses</code> (the default <code>All</code> includes it).</p>
+</div>
+<h2 id="requesting-the-mode-yourself">Requesting the mode yourself<a class="headerlink" href="#requesting-the-mode-yourself" title="Link to this section">#</a></h2>
+<p>An operator application can request vendor mode. The request completes only after <strong>all</strong> registered applications — including this one — have acknowledged:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">SetActiveInterfaceAsync</span><span class="p">(</span><span class="nc">VdmInterface</span><span class="p">.</span><span class="nc">Operator</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">EnterModeRequestAsync</span><span class="p">();</span><span class="w">   </span><span class="c1">// completes when everyone acknowledged</span>
+<span class="c1">// our own EnterModeRequested handler must acknowledge too!</span>
+<span class="k">await</span><span class="w"> </span><span class="n">request</span><span class="p">;</span>
+
+<span class="c1">// … vendor maintenance …</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">ExitModeRequestAsync</span><span class="p">();</span>
+</code></pre></div>
+
+<p><code>EnterModeRequestAsync</code> accepts an optional <code>VdmAccessLevel</code> (<code>Basic</code>, <code>Intermediate</code>, <code>Full</code>), available from XFS 3.40.</p>
+<h2 id="status">Status<a class="headerlink" href="#status" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">VdmStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">vdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Service state: {status.Service}"</span><span class="p">);</span><span class="w">   </span><span class="c1">// Inactive / EnterPending / Active / ExitPending</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="nc">Applications</span><span class="p">)</span><span class="w">                  </span><span class="c1">// applications that still have to acknowledge</span>
+<span class="w">    </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">app</span><span class="p">);</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, <code>GetActiveInterfaceAsync</code></td>
+<td>Information</td>
+</tr>
+<tr>
+<td><code>EnterModeRequestAsync</code>, <code>ExitModeRequestAsync</code></td>
+<td>Ask for the mode change</td>
+</tr>
+<tr>
+<td><code>EnterModeAcknowledgeAsync</code>, <code>ExitModeAcknowledgeAsync</code></td>
+<td>Acknowledge a request</td>
+</tr>
+<tr>
+<td><code>SetActiveInterfaceAsync</code></td>
+<td><code>Operator</code> or <code>Consumer</code> interface</td>
+</tr>
+<tr>
+<td><code>EnterModeRequested</code>, <code>ExitModeRequested</code>, <code>ModeEntered</code>, <code>ModeExited</code>, <code>InterfaceChanged</code>, <code>StatusChanged</code></td>
+<td>Events</td>
+</tr>
+</tbody>
+</table>
+<p><code>wAccessLevel</code> / <code>fwSupportedAccessLevels</code> exist from XFS 3.40 only (they are not in the 3.30 header).</p>
+<div class="admonition info">
+<p class="admonition-title">The test tool is a VDM application too</p>
+<p>While the <a href="test-tool.html">test tool</a> is running it is a registered application. Enter/exit requests then wait until you call <code>/api/vdm/{name}/enter-mode/ack</code> or <code>/exit-mode/ack</code>.</p>
+</div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-barcode-text.html"><span>Previous</span><b>Barcode &amp; Text Terminal</b></a><a class="pager next" href="device-biometric-camera.html"><span>Next</span><b>Biometric &amp; Camera</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#the-protocol-cwa-16926-11-2">The protocol (CWA 16926-11 §2)</a></li><li><a href="#implementation">Implementation</a></li><li><a href="#requesting-the-mode-yourself">Requesting the mode yourself</a></li><li><a href="#status">Status</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

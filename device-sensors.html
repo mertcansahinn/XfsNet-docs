@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensors &amp; Indicators (SIU) | XfsNet</title>
+<meta name="description" content="Using ISensorsIndicatorsDevice – door and safe sensors, operator switch, UPS, indicators and guidance lights.">
+<meta property="og:title" content="Sensors &amp; Indicators (SIU) | XfsNet">
+<meta property="og:description" content="Using ISensorsIndicatorsDevice – door and safe sensors, operator switch, UPS, indicators and guidance lights.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/device-sensors.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/device-sensors.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html" class="active">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>Sensors &amp; Indicators (SIU)</h1>
+<p class="lead">ISensorsIndicatorsDevice wraps the SIU service class (CWA 16926-10): cabinet and safe doors, the operator switch, proximity and tamper sensors, UPS, audio, indicators and the guidance lights next to every slot.</p>
+<h2 id="enabling-port-events">Enabling port events<a class="headerlink" href="#enabling-port-events" title="Link to this section">#</a></h2>
+<p>SIU port events are <strong>off by default</strong> in XFS: the application must enable the ports it wants to hear about. <code>SiuEnableEventsRequest.ForAll(capabilities)</code> enables everything the device supports.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.SensorsIndicators</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.SensorsIndicators.Models</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">siu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ISensorsIndicatorsDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"SIU1"</span><span class="p">);</span>
+
+<span class="n">siu</span><span class="p">.</span><span class="nc">PortStatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Door</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">door</span><span class="p">)</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"Door {Door}: {State}"</span><span class="p">,</span><span class="w"> </span><span class="n">door</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">DoorState</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Sensor</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">sensor</span><span class="p">)</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"Sensor {Sensor}: 0x{Status:X}"</span><span class="p">,</span><span class="w"> </span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">PortStatus</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="n">siu</span><span class="p">.</span><span class="nc">PortError</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"SIU port error"</span><span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">EnableEventsAsync</span><span class="p">(</span><span class="nc">SiuEnableEventsRequest</span><span class="p">.</span><span class="nf">ForAll</span><span class="p">(</span><span class="n">caps</span><span class="p">));</span>
+</code></pre></div>
+
+<p><code>SiuPortEventArgs</code> gives you the raw <code>PortType</code>, <code>PortIndex</code> and <code>PortStatus</code>, plus typed helpers: <code>Door</code> / <code>DoorState</code>, <code>Sensor</code>, <code>Indicator</code>, <code>Auxiliary</code>, <code>GuidLight</code>.</p>
+<h2 id="reading-status">Reading status<a class="headerlink" href="#reading-status" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">SiuStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">ports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">status</span><span class="p">.</span><span class="nc">Ports</span><span class="p">;</span><span class="w">   </span><span class="c1">// Safe, OperatorSwitch, Ups, … as typed properties</span>
+</code></pre></div>
+
+<h2 id="guidance-lights">Guidance lights<a class="headerlink" href="#guidance-lights" title="Link to this section">#</a></h2>
+<p>Guidance lights show the customer where to act. Light the slot of the next step and switch it off afterwards:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetGuidLightAsync</span><span class="p">(</span><span class="nc">SiuGuidLight</span><span class="p">.</span><span class="nc">CardUnit</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">MediumFlash</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetGuidLightAsync</span><span class="p">(</span><span class="nc">SiuGuidLight</span><span class="p">.</span><span class="nc">CardUnit</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">Off</span><span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetGuidLightAsync</span><span class="p">(</span><span class="nc">SiuGuidLight</span><span class="p">.</span><span class="nc">NotesDispenser</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">QuickFlash</span><span class="p">);</span>
+</code></pre></div>
+
+<p>From XFS 3.40, <code>SetGuidLightExAsync</code> supports colours and direction flags. It throws <code>NotSupportedException</code> in sessions below 3.40:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">siu</span><span class="p">.</span><span class="nc">NegotiatedVersion</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nc">XfsVersion</span><span class="p">.</span><span class="nc">V3_40</span><span class="p">)</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetGuidLightExAsync</span><span class="p">(</span><span class="nc">SiuGuidLight</span><span class="p">.</span><span class="nc">CardUnit</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">MediumFlash</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">Green</span><span class="p">);</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetGuidLightAsync</span><span class="p">(</span><span class="nc">SiuGuidLight</span><span class="p">.</span><span class="nc">CardUnit</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuGuidanceLight</span><span class="p">.</span><span class="nc">MediumFlash</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Command code of SET_GUIDLIGHT_EX</p>
+<p>The <code>xfssiu.h</code> printed in the specification has no <code>#define</code> for <code>WFS_CMD_SIU_SET_GUIDLIGHT_EX</code>; XfsNet uses <code>SIU_SERVICE_OFFSET + 11</code>. Verify it against your SP's header.</p>
+</div>
+<h2 id="doors-indicators-and-the-rest">Doors, indicators and the rest<a class="headerlink" href="#doors-indicators-and-the-rest" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetDoorAsync</span><span class="p">(</span><span class="nc">SiuDoor</span><span class="p">.</span><span class="nc">VandalShield</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuDoorCommand</span><span class="p">.</span><span class="nc">Unbolt</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetIndicatorAsync</span><span class="p">(</span><span class="nc">SiuIndicator</span><span class="p">.</span><span class="nc">OpenClose</span><span class="p">,</span><span class="w"> </span><span class="nc">SiuSwitchState</span><span class="p">.</span><span class="nc">On</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetVolumeAsync</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">SetUpsAsync</span><span class="p">(</span><span class="nc">SiuUpsCommand</span><span class="p">.</span><span class="nc">Engage</span><span class="p">);</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EnableEventsAsync</code></td>
+<td>Choose which ports raise events</td>
+</tr>
+<tr>
+<td><code>SetPortsAsync</code></td>
+<td>Set several output ports at once</td>
+</tr>
+<tr>
+<td><code>SetDoorAsync</code></td>
+<td>Bolt / unbolt doors</td>
+</tr>
+<tr>
+<td><code>SetIndicatorAsync</code></td>
+<td>Indicators (open/close, fascia light, audio, heating…)</td>
+</tr>
+<tr>
+<td><code>SetAuxiliaryAsync</code></td>
+<td>Auxiliary ports</td>
+</tr>
+<tr>
+<td><code>SetGuidLightAsync</code>, <code>SetGuidLightExAsync</code></td>
+<td>Guidance lights</td>
+</tr>
+<tr>
+<td><code>SetAudioAsync</code>, <code>SetVolumeAsync</code></td>
+<td>Audio indicator and volume</td>
+</tr>
+<tr>
+<td><code>SetUpsAsync</code></td>
+<td>UPS control</td>
+</tr>
+<tr>
+<td><code>GetAutoStartupTimeAsync</code>, <code>SetAutoStartupTimeAsync</code></td>
+<td>Automatic start-up time</td>
+</tr>
+<tr>
+<td><code>PowerSaveControlAsync</code>, <code>ResetAsync</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="example-alarm-on-safe-door">Example: alarm on safe door<a class="headerlink" href="#example-alarm-on-safe-door" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">siu</span><span class="p">.</span><span class="nc">PortStatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Door</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">SiuDoor</span><span class="p">.</span><span class="nc">Safe</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="nc">DoorState</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">SiuDoorState</span><span class="p">.</span><span class="nc">Open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">maintenance</span><span class="p">.</span><span class="nc">IsActive</span><span class="p">)</span>
+<span class="w">        </span><span class="n">alarms</span><span class="p">.</span><span class="nf">Raise</span><span class="p">(</span><span class="s">"Safe door opened outside maintenance"</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-cash.html"><span>Previous</span><b>Cash Dispenser &amp; Cash-In</b></a><a class="pager next" href="device-printer.html"><span>Next</span><b>Printer (PTR)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#enabling-port-events">Enabling port events</a></li><li><a href="#reading-status">Reading status</a></li><li><a href="#guidance-lights">Guidance lights</a></li><li><a href="#doors-indicators-and-the-rest">Doors, indicators and the rest</a></li><li><a href="#example-alarm-on-safe-door">Example: alarm on safe door</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

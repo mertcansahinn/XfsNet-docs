@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode &amp; Text Terminal | XfsNet</title>
+<meta name="description" content="Using IBarcodeReaderDevice and ITextTerminalDevice – reading barcodes with symbology filters, writing to text terminals and reading keyboard input.">
+<meta property="og:title" content="Barcode &amp; Text Terminal | XfsNet">
+<meta property="og:description" content="Using IBarcodeReaderDevice and ITextTerminalDevice – reading barcodes with symbology filters, writing to text terminals and reading keyboard input.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/device-barcode-text.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/device-barcode-text.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html" class="active">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>Barcode &amp; Text Terminal</h1>
+<p class="lead">Two smaller device classes: BCR (CWA 16926-76) for barcode scanners and TTU (CWA 16926-9) for text terminals with a display and keyboard.</p>
+<h2 id="barcode-reader-bcr">Barcode reader (BCR)<a class="headerlink" href="#barcode-reader-bcr" title="Link to this section">#</a></h2>
+<p><code>ReadAsync</code> waits until a barcode is scanned. Pass the symbologies you accept, or <code>null</code> / an empty list for all.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.BarcodeReader</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">bcr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">IBarcodeReaderDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"BarcodeReader1"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">([</span><span class="nc">BcrSymbology</span><span class="p">.</span><span class="nc">QrCode</span><span class="p">,</span><span class="w"> </span><span class="nc">BcrSymbology</span><span class="p">.</span><span class="nc">Code128</span><span class="p">],</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="n">_000</span><span class="p">);</span>
+
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">codes</span><span class="p">)</span>
+<span class="w">    </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"{code.Symbology}: {code.Text}"</span><span class="p">);</span><span class="w">   </span><span class="c1">// Data = raw bytes, Text = Latin-1</span>
+</code></pre></div>
+
+<h3 id="cancel-when-the-customer-leaves">Cancel when the customer leaves<a class="headerlink" href="#cancel-when-the-customer-leaves" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">([</span><span class="nc">BcrSymbology</span><span class="p">.</span><span class="nc">QrCode</span><span class="p">]);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">SetGuidanceLightAsync</span><span class="p">(</span><span class="nc">BcrGuidanceLight</span><span class="p">.</span><span class="nc">MediumFlash</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">finished</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">WhenAny</span><span class="p">(</span><span class="n">read</span><span class="p">.</span><span class="nc">Completion</span><span class="p">,</span><span class="w"> </span><span class="n">customerLeft</span><span class="p">.</span><span class="nc">Task</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">finished</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">read</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="w">    </span><span class="n">read</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">SetGuidanceLightAsync</span><span class="p">(</span><span class="nc">BcrGuidanceLight</span><span class="p">.</span><span class="nc">Off</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Versions</p>
+<p>The BCR class was introduced in XFS 3.10, so its default version range is 3.10 – 3.40.</p>
+</div>
+<p>Other members: <code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, <code>ResetAsync</code>, <code>PowerSaveControlAsync</code>; events <code>DevicePositionChanged</code>, <code>PowerSaveChanged</code>, <code>StatusChanged</code>.</p>
+<h2 id="text-terminal-ttu">Text terminal (TTU)<a class="headerlink" href="#text-terminal-ttu" title="Link to this section">#</a></h2>
+<h3 id="writing-and-reading">Writing and reading<a class="headerlink" href="#writing-and-reading" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.TextTerminal</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.TextTerminal.Models</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">ttu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ITextTerminalDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"TextTerminal1"</span><span class="p">);</span>
+<span class="n">ttu</span><span class="p">.</span><span class="nc">KeyPressed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">CommandKey</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nc">TtuCommandKey</span><span class="p">.</span><span class="nc">NoKey</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">$"{e.CommandKey}"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">$"{e.Key}"</span><span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">ClearScreenAsync</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">WriteAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">TtuWriteRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Enter operator code:"</span><span class="p">,</span><span class="w"> </span><span class="nc">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">TtuPositionMode</span><span class="p">.</span><span class="nc">Absolute</span><span class="w"> </span><span class="p">});</span>
+
+<span class="kt">string?</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">TtuReadRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nc">NumberOfChars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">EchoMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">TtuEchoMode</span><span class="p">.</span><span class="nc">Password</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ActiveKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"0123456789"</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ActiveCommandKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nc">TtuCommandKey</span><span class="p">.</span><span class="nc">Backspace</span><span class="p">],</span>
+<span class="w">    </span><span class="nc">TerminateCommandKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nc">TtuCommandKey</span><span class="p">.</span><span class="nc">Enter</span><span class="p">,</span><span class="w"> </span><span class="nc">TtuCommandKey</span><span class="p">.</span><span class="nc">Cancel</span><span class="p">],</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<h3 id="forms">Forms<a class="headerlink" href="#forms" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">forms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">GetFormListAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">ReadFormAsync</span><span class="p">(</span><span class="s">"LOGIN"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"USER"</span><span class="p">,</span><span class="w"> </span><span class="s">"CODE"</span><span class="p">]);</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="s">"USER"</span><span class="p">]);</span>
+</code></pre></div>
+
+<h3 id="leds-and-beeper">LEDs and beeper<a class="headerlink" href="#leds-and-beeper" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ttu</span><span class="p">.</span><span class="nc">NegotiatedVersion</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nc">XfsVersion</span><span class="p">.</span><span class="nc">V3_30</span><span class="p">)</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">SetLedExAsync</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nc">TtuLed</span><span class="p">.</span><span class="nc">Continuous</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">TtuLed</span><span class="p">.</span><span class="nc">Green</span><span class="p">);</span><span class="w">   </span><span class="c1">// colours: 3.30+</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">ttu</span><span class="p">.</span><span class="nf">SetLedAsync</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nc">TtuLed</span><span class="p">.</span><span class="nc">Continuous</span><span class="p">);</span><span class="w">                    </span><span class="c1">// flash rate only; colour flags are rejected</span>
+</code></pre></div>
+
+<div class="admonition info">
+<p class="admonition-title">Unicode</p>
+<p>TTU Unicode fields (<code>lpszUNICODEFields</code>, <code>lpsUNICODEText</code>, …) are selected with <code>Unicode = true</code> on request models; in responses, whichever field the SP filled is read.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display</td>
+<td><code>ClearScreenAsync</code>, <code>WriteAsync</code>, <code>WriteFormAsync</code>, <code>SetResolutionAsync</code>, <code>SetDisplayLightAsync</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td><code>ReadAsync</code>, <code>ReadFormAsync</code>, <code>DefineKeysAsync</code>, <code>GetKeyDetailAsync</code></td>
+</tr>
+<tr>
+<td>Forms</td>
+<td><code>GetFormListAsync</code>, <code>QueryFormAsync</code>, <code>QueryFieldsAsync</code></td>
+</tr>
+<tr>
+<td>Signals</td>
+<td><code>SetLedAsync</code>, <code>SetLedExAsync</code>, <code>BeepAsync</code></td>
+</tr>
+<tr>
+<td>Misc</td>
+<td><code>ResetAsync</code>, <code>PowerSaveControlAsync</code></td>
+</tr>
+</tbody>
+</table>
+<p>Events: <code>KeyPressed</code>, <code>FieldError</code>, <code>FieldWarning</code>, <code>DevicePositionChanged</code>, <code>PowerSaveChanged</code>, <code>StatusChanged</code>.</p>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-printer.html"><span>Previous</span><b>Printer (PTR)</b></a><a class="pager next" href="device-vdm.html"><span>Next</span><b>Vendor Dependent Mode (VDM)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#barcode-reader-bcr">Barcode reader (BCR)</a></li><li class="l3"><a href="#cancel-when-the-customer-leaves">Cancel when the customer leaves</a></li><li><a href="#text-terminal-ttu">Text terminal (TTU)</a></li><li class="l3"><a href="#writing-and-reading">Writing and reading</a></li><li class="l3"><a href="#forms">Forms</a></li><li class="l3"><a href="#leds-and-beeper">LEDs and beeper</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

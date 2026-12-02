@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancellation | XfsNet</title>
+<meta name="description" content="Cancel XFS requests with CancellationToken, RequestCancel or CancelAll, and interpret XfsCanceledException.">
+<meta property="og:title" content="Cancellation | XfsNet">
+<meta property="og:description" content="Cancel XFS requests with CancellationToken, RequestCancel or CancelAll, and interpret XfsCanceledException.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/cancellation.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/cancellation.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html" class="active">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Core Concepts</div>
+<h1>Cancellation</h1>
+<p class="lead">XFS cancellation is a request, not a guarantee — the service provider decides whether the command can still be stopped. XfsNet makes every stage safe and tells you exactly what happened.</p>
+<h2 id="three-ways-to-cancel">Three ways to cancel<a class="headerlink" href="#three-ways-to-cancel" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Scope</th>
+<th>XFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CancellationToken</code> argument</td>
+<td>One command</td>
+<td><code>WFSCancelAsyncRequest(hService, requestId)</code></td>
+</tr>
+<tr>
+<td><code>cmd.RequestCancel()</code></td>
+<td>One command, no token needed</td>
+<td><code>WFSCancelAsyncRequest(hService, requestId)</code></td>
+</tr>
+<tr>
+<td><code>device.CancelAll()</code> / <code>CancelAsyncRequest(0)</code></td>
+<td>Every pending request of the device</td>
+<td><code>WFSCancelAsyncRequest(hService, 0)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// 1) Token</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CancellationTokenSource</span><span class="p">(</span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">cts</span><span class="p">.</span><span class="nc">Token</span><span class="p">);</span>
+
+<span class="c1">// 2) Per request</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">();</span>
+<span class="n">cancelButton</span><span class="p">.</span><span class="nc">Click</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">read</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">read</span><span class="p">;</span>
+
+<span class="c1">// 3) Everything on the device</span>
+<span class="n">idc</span><span class="p">.</span><span class="nf">CancelAll</span><span class="p">();</span>
+</code></pre></div>
+
+<h2 id="cancellation-is-a-request">Cancellation is a request<a class="headerlink" href="#cancellation-is-a-request" title="Link to this section">#</a></h2>
+<p>After <code>WFSCancelAsyncRequest</code>, the <strong>completion still decides</strong> the outcome:</p>
+<ul>
+<li>the SP stops the command → completion with <code>WFS_ERR_CANCELED</code> → <code>XfsCanceledException</code>,</li>
+<li>the SP had already finished (or cannot stop) → the <strong>normal result</strong> or the normal error.</li>
+</ul>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">dispense</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
+<span class="n">dispense</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">dispense</span><span class="p">;</span><span class="w">   </span><span class="c1">// may still succeed – the notes may already be out!</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// the SP confirmed the cancellation</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Customer-facing commands</p>
+<p>Commands like dispense or card retain may be impossible to cancel once the mechanism moves. Always handle the success path after a cancellation request.</p>
+</div>
+<h2 id="safe-at-every-stage">Safe at every stage<a class="headerlink" href="#safe-at-every-stage" title="Link to this section">#</a></h2>
+<p><code>RequestCancel()</code> and the token work regardless of timing:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token canceled before the call</td>
+<td>Nothing is sent.</td>
+<td><code>XfsCanceledException</code>, <code>SentToService = false</code>, <code>Phase = Start</code></td>
+</tr>
+<tr>
+<td>Canceled before the ack</td>
+<td>A flag is set; cancellation is sent as soon as the request ID arrives.</td>
+<td>Comes from the completion</td>
+</tr>
+<tr>
+<td>Canceled after the ack</td>
+<td><code>WFSCancelAsyncRequest</code> is called.</td>
+<td>Comes from the completion</td>
+</tr>
+<tr>
+<td>Already completed</td>
+<td>Nothing happens.</td>
+<td><code>RequestCancel()</code> returns <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Combining a token and <code>RequestCancel()</code> is harmless — at most two cancel requests reach the SP for the same request ID. A race between the acknowledgement and the cancellation is handled internally.</p>
+<h2 id="xfscanceledexception">XfsCanceledException<a class="headerlink" href="#xfscanceledexception" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">XfsCanceledException</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">TaskCanceledException</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nc">Function</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// e.g. "WFSAsyncExecute"</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint?</span><span class="w"> </span><span class="nc">CommandCode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">uint?</span><span class="w"> </span><span class="nc">RequestId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nc">SentToService</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// RequestId is not null</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">XfsRequestPhase</span><span class="w"> </span><span class="nc">Phase</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// Start (never sent) or Completion (sent, canceled by SP)</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">XfsCancelSource</span><span class="w"> </span><span class="nc">CanceledBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">DateTime</span><span class="o">?</span><span class="w"> </span><span class="nc">CompletedAt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>CanceledBy</code> tells you <strong>who</strong> canceled:</p>
+<table>
+<thead>
+<tr>
+<th><code>XfsCancelSource</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Token</code></td>
+<td>Your <code>CancellationToken</code></td>
+</tr>
+<tr>
+<td><code>RequestCancel</code></td>
+<td><code>cmd.RequestCancel()</code></td>
+</tr>
+<tr>
+<td><code>External</code></td>
+<td>Something else: <code>CancelAll()</code>, another application, or the SP itself</td>
+</tr>
+</tbody>
+</table>
+<p>Because it derives from <code>TaskCanceledException</code>:</p>
+<ul>
+<li>existing <code>catch (OperationCanceledException)</code> blocks keep working,</li>
+<li>the task status is <code>Canceled</code>, not <code>Faulted</code>,</li>
+<li>ASP.NET Core and <code>BackgroundService</code> treat it as a normal cancellation.</li>
+</ul>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="n">pinRequest</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">CanceledBy</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsCancelSource</span><span class="p">.</span><span class="nc">External</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"PIN entry canceled by another party (request {RequestId})"</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="nc">RequestId</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">OperationCanceledException</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// our own token or RequestCancel – the customer pressed Cancel on screen</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="timeouts-vs-cancellation">Timeouts vs. cancellation<a class="headerlink" href="#timeouts-vs-cancellation" title="Link to this section">#</a></h2>
+<p>There are two different mechanisms:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>XFS timeout</th>
+<th>Client-side cancellation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configured with</td>
+<td><code>ExecuteTimeout</code> / <code>InfoTimeout</code> / <code>timeout:</code> argument</td>
+<td><code>CancellationToken</code>, <code>RequestCancel()</code></td>
+</tr>
+<tr>
+<td>Who enforces it</td>
+<td>The XFS Manager / SP</td>
+<td>XfsNet sends <code>WFSCancelAsyncRequest</code></td>
+</tr>
+<tr>
+<td>Result</td>
+<td><code>XfsException</code> with <code>GenericError == Timeout</code></td>
+<td><code>XfsCanceledException</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// SP-side timeout: completes with WFS_ERR_TIMEOUT after 30 s</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">(</span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="n">_000</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="n">ex</span><span class="p">.</span><span class="nc">GenericError</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">XfsErrorCode</span><span class="p">.</span><span class="nc">Timeout</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* no barcode */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Client-side: cancel after 30 s</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CancellationTokenSource</span><span class="p">(</span><span class="mi">30</span><span class="n">_000</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">(</span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">cts</span><span class="p">.</span><span class="nc">Token</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* canceled */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<h2 id="patterns">Patterns<a class="headerlink" href="#patterns" title="Link to this section">#</a></h2>
+<h3 id="customer-presses-cancel-while-waiting-for-a-card">Customer presses "Cancel" while waiting for a card<a class="headerlink" href="#customer-presses-cancel-while-waiting-for-a-card" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CardWait</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nf">XfsCommand</span><span class="o">&lt;</span><span class="nf">IReadOnlyList</span><span class="o">&lt;</span><span class="nc">IdcCardData</span><span class="o">&gt;&gt;?</span><span class="w"> </span><span class="n">_read</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nf">IReadOnlyList</span><span class="o">&lt;</span><span class="nc">IdcCardData</span><span class="o">&gt;?&gt;</span><span class="w"> </span><span class="nf">WaitForCardAsync</span><span class="p">(</span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">idc</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Chip</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_read</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// customer canceled</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Called from the UI</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Cancel</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_read</span><span class="o">?.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="linked-tokens-transaction-timeout-application-shutdown">Linked tokens: transaction timeout + application shutdown<a class="headerlink" href="#linked-tokens-transaction-timeout-application-shutdown" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">PinEntryResult</span><span class="o">?&gt;</span><span class="w"> </span><span class="nf">AskPinAsync</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">appStopping</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">CancellationTokenSource</span><span class="p">.</span><span class="nf">CreateLinkedTokenSource</span><span class="p">(</span><span class="n">appStopping</span><span class="p">);</span>
+<span class="w">    </span><span class="n">tx</span><span class="p">.</span><span class="nf">CancelAfter</span><span class="p">(</span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">45</span><span class="p">));</span>
+
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MinLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="nc">Token</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">appStopping</span><span class="p">.</span><span class="nc">IsCancellationRequested</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">   </span><span class="c1">// transaction timeout</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="cancel-everything-when-entering-maintenance">Cancel everything when entering maintenance<a class="headerlink" href="#cancel-everything-when-entering-maintenance" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">vdm</span><span class="p">.</span><span class="nc">EnterModeRequested</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">device</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="nf">GetAll</span><span class="p">())</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">device</span><span class="p">.</span><span class="nc">IsOpen</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="nc">ServiceClass</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nc">XfsServiceClass</span><span class="p">.</span><span class="nc">VDM</span><span class="p">)</span>
+<span class="w">            </span><span class="n">device</span><span class="p">.</span><span class="nf">CancelAll</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// close sessions, then acknowledge – see the VDM guide</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<h2 id="closing-with-pending-requests">Closing with pending requests<a class="headerlink" href="#closing-with-pending-requests" title="Link to this section">#</a></h2>
+<p>Cancel and await your own commands <strong>before</strong> calling <code>CloseAsync()</code>, so that every request ends with a clear outcome in your journal. Do not rely on closing the session to finish requests that are still pending.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">cmd</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">OperationCanceledException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="k">await</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="nf">CloseAsync</span><span class="p">();</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="exceptions.html"><span>Previous</span><b>Exception Handling</b></a><a class="pager next" href="threading.html"><span>Next</span><b>Threading &amp; Logging</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#three-ways-to-cancel">Three ways to cancel</a></li><li><a href="#cancellation-is-a-request">Cancellation is a request</a></li><li><a href="#safe-at-every-stage">Safe at every stage</a></li><li><a href="#xfscanceledexception">XfsCanceledException</a></li><li><a href="#timeouts-vs-cancellation">Timeouts vs. cancellation</a></li><li><a href="#patterns">Patterns</a></li><li class="l3"><a href="#customer-presses-cancel-while-waiting-for-a-card">Customer presses "Cancel" while waiting for a card</a></li><li class="l3"><a href="#linked-tokens-transaction-timeout-application-shutdown">Linked tokens: transaction timeout + application shutdown</a></li><li class="l3"><a href="#cancel-everything-when-entering-maintenance">Cancel everything when entering maintenance</a></li><li><a href="#closing-with-pending-requests">Closing with pending requests</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

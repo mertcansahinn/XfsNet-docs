@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biometric &amp; Camera | XfsNet</title>
+<meta name="description" content="Using IBiometricDevice and ICameraDevice – biometric scan, import, match and clear; security camera pictures.">
+<meta property="og:title" content="Biometric &amp; Camera | XfsNet">
+<meta property="og:description" content="Using IBiometricDevice and ICameraDevice – biometric scan, import, match and clear; security camera pictures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/device-biometric-camera.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/device-biometric-camera.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html" class="active">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>Biometric &amp; Camera</h1>
+<p class="lead">BIO (CWA 16926-19) handles fingerprint, vein and face devices. CAM (CWA 16926-71) controls the security cameras of a self-service terminal.</p>
+<h2 id="biometric-bio">Biometric (BIO)<a class="headerlink" href="#biometric-bio" title="Link to this section">#</a></h2>
+<h3 id="verify-a-customer-against-a-template-from-the-card">Verify a customer against a template from the card<a class="headerlink" href="#verify-a-customer-against-a-template-from-the-card" title="Link to this section">#</a></h3>
+<p>The typical flow scans and matches in separate steps (CWA 16926-19 §7.2): import the reference template, scan in <em>match</em> mode without returning data, then match.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.Biometric</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.Biometric.Models</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">bio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">IBiometricDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"Biometric1"</span><span class="p">);</span>
+<span class="n">bio</span><span class="p">.</span><span class="nc">PresentSubject</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"PlaceFinger"</span><span class="p">);</span>
+<span class="n">bio</span><span class="p">.</span><span class="nc">RemoveSubject</span><span class="w">  </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"RemoveFinger"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">bio</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+
+<span class="c1">// 1) Import the template read from the chip</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">templates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">bio</span><span class="p">.</span><span class="nf">ImportAsync</span><span class="p">([</span><span class="k">new</span><span class="w"> </span><span class="nf">BioData</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nf">BioDataType</span><span class="p">(</span><span class="nc">BioDataFormat</span><span class="p">.</span><span class="nc">IsoFmd</span><span class="p">),</span><span class="w"> </span><span class="n">templateFromChip</span><span class="p">)]);</span>
+
+<span class="c1">// 2) Scan – the data stays in the device</span>
+<span class="k">await</span><span class="w"> </span><span class="n">bio</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">BioReadRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">BioScanMode</span><span class="p">.</span><span class="nc">Match</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="n">_000</span><span class="p">);</span>
+
+<span class="c1">// 3) Match</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">candidates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">bio</span><span class="p">.</span><span class="nf">MatchAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">BioMatchRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nc">CompareMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">BioCompareMode</span><span class="p">.</span><span class="nc">Verify</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Identifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">templates</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nc">Identifier</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span>
+<span class="p">});</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">verified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">candidates</span><span class="p">.</span><span class="nc">Count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">      </span><span class="c1">// empty list = no match (the command itself succeeded)</span>
+
+<span class="c1">// 4) Remove biometric data from the device</span>
+<span class="k">await</span><span class="w"> </span><span class="n">bio</span><span class="p">.</span><span class="nf">ClearAsync</span><span class="p">();</span><span class="w">                    </span><span class="c1">// BioClearData.None = everything</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Privacy</p>
+<p>Biometric data is personal data. Clear it from the device after every transaction and never log templates or scan results.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Information</td>
+<td><code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, <code>GetStorageInfoAsync</code>, <code>GetKeyInfoAsync</code></td>
+</tr>
+<tr>
+<td>Scan &amp; templates</td>
+<td><code>ReadAsync</code>, <code>ImportAsync</code></td>
+</tr>
+<tr>
+<td>Matching</td>
+<td><code>MatchAsync</code>, <code>SetMatchAsync</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>ClearAsync</code>, <code>SetDataPersistenceAsync</code>, <code>ResetAsync</code></td>
+</tr>
+<tr>
+<td>Misc</td>
+<td><code>SetGuidanceLightAsync</code>, <code>PowerSaveControlAsync</code></td>
+</tr>
+</tbody>
+</table>
+<p>Events: <code>PresentSubject</code>, <code>SubjectDetected</code>, <code>RemoveSubject</code>, <code>SubjectRemoved</code>, <code>Orientation</code>, <code>DataCleared</code>, <code>DevicePositionChanged</code>, <code>PowerSaveChanged</code>, <code>StatusChanged</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Versions</p>
+<p>BIO was introduced in XFS 3.40, so its range is 3.40 – 3.40 and there are no version-dependent fields. The <code>ORIENTATION</code> event is a user event in the header but an execute event in the specification text — both are routed to <code>Orientation</code>.</p>
+</div>
+<h2 id="camera-cam">Camera (CAM)<a class="headerlink" href="#camera-cam" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.Camera</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ICameraDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"Camera1"</span><span class="p">);</span>
+<span class="n">cam</span><span class="p">.</span><span class="nc">MediaThreshold</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">maintenance</span><span class="p">.</span><span class="nf">Notify</span><span class="p">(</span><span class="s">$"Camera storage: {e.State}"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+
+<span class="c1">// Picture from the person camera with an overlay text</span>
+<span class="k">await</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">TakePictureAsync</span><span class="p">(</span><span class="nc">CamCamera</span><span class="p">.</span><span class="nc">Person</span><span class="p">,</span><span class="w"> </span><span class="s">"TXN 000123"</span><span class="p">);</span>
+
+<span class="c1">// Save to a file (if supported)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">caps</span><span class="p">.</span><span class="nc">PictureFile</span><span class="p">)</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">TakePictureExAsync</span><span class="p">(</span><span class="nc">CamCamera</span><span class="p">.</span><span class="nc">ExitSlot</span><span class="p">,</span><span class="w"> </span><span class="s">@"C:\Pictures\txn000123.jpg"</span><span class="p">,</span><span class="w"> </span><span class="s">"TXN 000123"</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Members: <code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, <code>TakePictureAsync</code>, <code>TakePictureExAsync</code>, <code>ResetAsync</code>; events <code>MediaThreshold</code>, <code>InvalidData</code>, <code>StatusChanged</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">3.30+ fields</p>
+<p><code>wAntiFraudModule</code>, <code>bPictureFile</code>, <code>bAntiFraudModule</code> and <code>lpdwSynchronizableCommands</code> are treated as 3.30+ and read only in 3.30+ sessions.</p>
+</div>
+<h3 id="pictures-for-every-dispense">Pictures for every dispense<a class="headerlink" href="#pictures-for-every-dispense" title="Link to this section">#</a></h3>
+<p>Combine devices in your HAL — the camera command is a separate request:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">cdm</span><span class="p">.</span><span class="nc">ItemsPresented</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">SafePictureAsync</span><span class="p">(</span><span class="s">$"PRESENT {e.RequestId}"</span><span class="p">);</span>
+
+<span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">SafePictureAsync</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">TakePictureAsync</span><span class="p">(</span><span class="nc">CamCamera</span><span class="p">.</span><span class="nc">Person</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">"Camera picture failed"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-vdm.html"><span>Previous</span><b>Vendor Dependent Mode (VDM)</b></a><a class="pager next" href="test-tool.html"><span>Next</span><b>Test Tool (TestApi)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#biometric-bio">Biometric (BIO)</a></li><li class="l3"><a href="#verify-a-customer-against-a-template-from-the-card">Verify a customer against a template from the card</a></li><li><a href="#camera-cam">Camera (CAM)</a></li><li class="l3"><a href="#pictures-for-every-dispense">Pictures for every dispense</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devices Overview | XfsNet</title>
+<meta name="description" content="The XFS device classes supported by XfsNet, their interfaces, namespaces and default version ranges.">
+<meta property="og:title" content="Devices Overview | XfsNet">
+<meta property="og:description" content="The XFS device classes supported by XfsNet, their interfaces, namespaces and default version ranges.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/devices.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/devices.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html" class="active">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>Devices Overview</h1>
+<p class="lead">Each XFS service class is a separate library with a single public interface. All of them share IXfsDevice and follow the same conventions.</p>
+<h2 id="supported-classes">Supported classes<a class="headerlink" href="#supported-classes" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Interface</th>
+<th>Library / namespace</th>
+<th>Spec</th>
+<th>Versions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PIN</td>
+<td><code>IPinPadDevice</code></td>
+<td><code>XfsNet.PinPad</code></td>
+<td>CWA 16926-6</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>CDM</td>
+<td><code>ICashDispenserDevice</code></td>
+<td><code>XfsNet.CashDispenser</code></td>
+<td>CWA 16926-5</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>CIM</td>
+<td><code>ICashInDevice</code></td>
+<td><code>XfsNet.CashIn</code></td>
+<td>CWA 16926-15</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>IDC</td>
+<td><code>ICardReaderDevice</code></td>
+<td><code>XfsNet.CardReader</code></td>
+<td>CWA 16926-4</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>SIU</td>
+<td><code>ISensorsIndicatorsDevice</code></td>
+<td><code>XfsNet.SensorsIndicators</code></td>
+<td>CWA 16926-10</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td><code>IPrinterDevice</code></td>
+<td><code>XfsNet.Printer</code></td>
+<td>CWA 16926-3</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>BCR</td>
+<td><code>IBarcodeReaderDevice</code></td>
+<td><code>XfsNet.BarcodeReader</code></td>
+<td>CWA 16926-76</td>
+<td>3.10 – 3.40</td>
+</tr>
+<tr>
+<td>TTU</td>
+<td><code>ITextTerminalDevice</code></td>
+<td><code>XfsNet.TextTerminal</code></td>
+<td>CWA 16926-9</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>VDM</td>
+<td><code>IVendorDependentModeDevice</code></td>
+<td><code>XfsNet.VendorDependentMode</code></td>
+<td>CWA 16926-11</td>
+<td>3.00 – 3.40</td>
+</tr>
+<tr>
+<td>BIO</td>
+<td><code>IBiometricDevice</code></td>
+<td><code>XfsNet.Biometric</code></td>
+<td>CWA 16926-19</td>
+<td>3.40</td>
+</tr>
+<tr>
+<td>CAM</td>
+<td><code>ICameraDevice</code></td>
+<td><code>XfsNet.Camera</code></td>
+<td>CWA 16926-71</td>
+<td>3.00 – 3.40</td>
+</tr>
+</tbody>
+</table>
+<p>Not yet implemented: CHK, DEP, ALM, CEU, CRD, IPM.</p>
+<h2 id="conventions-shared-by-every-device">Conventions shared by every device<a class="headerlink" href="#conventions-shared-by-every-device" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Getting a device:</strong> <code>[FromKeyedServices("name")]</code>, <code>IXfsDeviceRegistry</code>, or <code>IXxxDevice.Create(name, options)</code>.</li>
+<li><strong>Info categories</strong> (<code>WFS_INF_*</code>) become <code>GetXxxAsync()</code> methods returning <code>XfsCommand&lt;TModel&gt;</code>, plus a blocking <code>GetXxx()</code>.</li>
+<li><strong>Commands</strong> (<code>WFS_CMD_*</code>) become <code>XxxAsync()</code> methods returning <code>XfsCommand</code> / <code>XfsCommand&lt;T&gt;</code>.</li>
+<li><strong>Events</strong> (<code>WFS_EXEE_*</code>, <code>WFS_SRVE_*</code>, <code>WFS_USRE_*</code>) become C# events with args deriving from <code>XfsEventArgs</code>.</li>
+<li><strong>Models</strong> live in <code>XfsNet.&lt;Class&gt;.Models</code> as records; version-dependent members are documented as <code>(3.30+)</code> etc.</li>
+<li><strong>Constants:</strong> <code>&lt;Class&gt;Constants</code> exposes every <code>#define</code> of the C header with its original name (<code>CdmConstants.WFS_ERR_CDM_NOTDISPENSABLE</code>, <code>PinConstants.WFS_PIN_GUIDANCE_PINPAD</code>, …).</li>
+<li><strong>Enums:</strong> <code>&lt;Class&gt;InfoCategory</code>, <code>&lt;Class&gt;Command</code>, <code>&lt;Class&gt;Event</code> and field enums; flag sets are <code>[Flags]</code>.</li>
+<li><strong>Common commands</strong> on every device: <code>GetServiceInfoAsync</code>, <code>GetTransactionStateAsync</code>, <code>SetTransactionStateAsync</code> (3.40 common API), <code>StatusChanged</code> (3.40 <code>WFS_SRVE_API_STATUS_CHANGED</code>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Common 3.40 API: tell all SPs which transaction is running</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">device</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">registry</span><span class="p">.</span><span class="nf">GetAll</span><span class="p">().</span><span class="nf">Where</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">IsOpen</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">NegotiatedVersion</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nc">XfsVersion</span><span class="p">.</span><span class="nc">V3_40</span><span class="p">))</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="nf">SetTransactionStateAsync</span><span class="p">(</span><span class="nc">XfsTransactionState</span><span class="p">.</span><span class="nc">Active</span><span class="p">,</span><span class="w"> </span><span class="n">transactionId</span><span class="p">:</span><span class="w"> </span><span class="s">"TX-000123"</span><span class="p">);</span>
+</code></pre></div>
+
+<h2 id="device-guides">Device guides<a class="headerlink" href="#device-guides" title="Link to this section">#</a></h2>
+<div class="cards">
+  <a class="card" href="device-pinpad.html"><h4>PIN Pad</h4><p>PIN entry, PIN blocks, data entry, key management.</p></a>
+  <a class="card" href="device-card-reader.html"><h4>Card Reader</h4><p>Tracks, chip I/O, eject/retain, EMV contactless.</p></a>
+  <a class="card" href="device-cash.html"><h4>Cash Dispenser & Cash-In</h4><p>Dispense, present, retract, cash-in transactions, cash units.</p></a>
+  <a class="card" href="device-sensors.html"><h4>Sensors & Indicators</h4><p>Doors, operator switch, UPS, guidance lights.</p></a>
+  <a class="card" href="device-printer.html"><h4>Printer</h4><p>Forms, raw data, media control, thresholds.</p></a>
+  <a class="card" href="device-barcode-text.html"><h4>Barcode & Text Terminal</h4><p>Barcode reading, text display and keyboard input.</p></a>
+  <a class="card" href="device-vdm.html"><h4>Vendor Dependent Mode</h4><p>Entering and leaving vendor maintenance mode correctly.</p></a>
+  <a class="card" href="device-biometric-camera.html"><h4>Biometric & Camera</h4><p>Scan, match, clear biometric data; take pictures.</p></a>
+</div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="threading.html"><span>Previous</span><b>Threading &amp; Logging</b></a><a class="pager next" href="device-pinpad.html"><span>Next</span><b>PIN Pad (PIN)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#supported-classes">Supported classes</a></li><li><a href="#conventions-shared-by-every-device">Conventions shared by every device</a></li><li><a href="#device-guides">Device guides</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

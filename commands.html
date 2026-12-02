@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XFS Commands | XfsNet</title>
+<meta name="description" content="The XfsCommand and XfsCommand&lt;T&gt; contract – one method, one XFS request; awaiting, Accepted, RequestId, CompletedAt and Task interop.">
+<meta property="og:title" content="XFS Commands | XfsNet">
+<meta property="og:description" content="The XfsCommand and XfsCommand&lt;T&gt; contract – one method, one XFS request; awaiting, Accepted, RequestId, CompletedAt and Task interop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/commands.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/commands.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html" class="active">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Core Concepts</div>
+<h1>XFS Commands</h1>
+<p class="lead">Every GetInfo and Execute request is represented by an XfsCommand. It starts exactly once, can be awaited like a task, and exposes both phases of an XFS request.</p>
+<h2 id="one-method-one-xfs-request">One method = one XFS request<a class="headerlink" href="#one-method-one-xfs-request" title="Link to this section">#</a></h2>
+<p>All device methods that map to a single XFS request — <code>GetStatusAsync</code>, <code>GetCapabilitiesAsync</code>, <code>DispenseAsync</code>, <code>GetPinAsync</code>, <code>ReadRawDataAsync</code>, … — return:</p>
+<ul>
+<li><code>XfsCommand&lt;T&gt;</code> when the request produces data (<code>XfsCommand&lt;CdmStatus&gt;</code>, <code>XfsCommand&lt;PinEntryResult&gt;</code>, …),</li>
+<li><code>XfsCommand</code> when it does not (<code>ResetAsync</code>, <code>EjectCardAsync</code>, <code>PresentAsync</code>, …).</li>
+</ul>
+<p>A command <strong>never</strong> sends a second request. If dispensing requires you to look at capabilities or cash units first, that is your code's (or your HAL's) job:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// ✅ explicit, auditable sequence – each line is one XFS request</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">caps</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">units</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetCashUnitInfoAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">mix</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DenominateAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDenominateRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">});</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">CdmDispenseRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<p>Session operations (<code>OpenAsync</code>, <code>CloseAsync</code>, <code>LockAsync</code>, <code>UnlockAsync</code>, <code>RegisterAsync</code>, <code>DeregisterAsync</code>) are composite operations and return a plain <code>Task</code>.</p>
+<h2 id="awaiting-a-command">Awaiting a command<a class="headerlink" href="#awaiting-a-command" title="Link to this section">#</a></h2>
+<p><code>await cmd</code> is the same as <code>await cmd.Completion</code> — it waits for the <strong>completion</strong> of the request and returns its result.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">CdmStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span><span class="w">      </span><span class="c1">// XfsCommand&lt;CdmStatus&gt;</span>
+<span class="k">await</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">ResetAsync</span><span class="p">();</span><span class="w">                             </span><span class="c1">// XfsCommand</span>
+
+<span class="nc">PinEntryResult</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MinLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<p>Both an acknowledgement failure and a completion failure surface here as an <code>XfsException</code>; <code>ex.Phase</code> tells them apart. See <a href="ack-completion.html">Ack &amp; Completion</a> and <a href="exceptions.html">Exception Handling</a>.</p>
+<h2 id="the-command-starts-immediately-once">The command starts immediately — once<a class="headerlink" href="#the-command-starts-immediately-once" title="Link to this section">#</a></h2>
+<p>The request is sent <strong>when the method is called</strong>, not when it is awaited. Reading <code>Accepted</code>, <code>Completion</code> or <code>RequestId</code> never sends anything again.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Chip</span><span class="p">);</span><span class="w">   </span><span class="c1">// request is already on its way</span>
+
+<span class="nf">ShowMessage</span><span class="p">(</span><span class="s">"Please insert your card"</span><span class="p">);</span><span class="w">      </span><span class="c1">// runs while the reader waits for a card</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w">                         </span><span class="c1">// completion</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">again</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w">                        </span><span class="c1">// same result – no second request</span>
+</code></pre></div>
+
+<p>This also means you can start independent requests on <strong>different</strong> devices and await them together:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">pinStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">idcStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">cdmStatus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">WhenAll</span><span class="p">(</span><span class="n">pinStatus</span><span class="p">.</span><span class="nc">Completion</span><span class="p">,</span><span class="w"> </span><span class="n">idcStatus</span><span class="p">.</span><span class="nc">Completion</span><span class="p">,</span><span class="w"> </span><span class="n">cdmStatus</span><span class="p">.</span><span class="nc">Completion</span><span class="p">);</span>
+
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"PIN {pinStatus.Completion.Result.Device}, IDC {idcStatus.Completion.Result.Device}"</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Serialize requests to the same device</p>
+<p>The XFS specification leaves ordering of concurrent requests to the <strong>same</strong> service to the application. XfsNet does not queue them for you. Send one command at a time per device, or put a small gate in your HAL (the test tool uses one — see <a href="test-tool.html#one-command-per-device">DeviceCommandGate</a>).</p>
+</div>
+<h2 id="members">Members<a class="headerlink" href="#members" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Completion</code></td>
+<td><code>Task</code> / <code>Task&lt;T&gt;</code></td>
+<td>Completes when the <code>WFS_xxx_COMPLETE</code> message is processed. Faults with <code>XfsException</code>, cancels with <code>XfsCanceledException</code>.</td>
+</tr>
+<tr>
+<td><code>Accepted</code></td>
+<td><code>Task&lt;uint&gt;</code></td>
+<td>Completes with the request ID when the <code>WFSAsyncXxx</code> call succeeds (the <strong>ack</strong>). Fails with the same error if the ack fails.</td>
+</tr>
+<tr>
+<td><code>RequestId</code></td>
+<td><code>uint?</code></td>
+<td>The XFS request ID; <code>null</code> until the ack.</td>
+</tr>
+<tr>
+<td><code>CompletedAt</code></td>
+<td><code>DateTime?</code></td>
+<td>Completion timestamp written by the SP (<code>WFSRESULT.tsTimestamp</code>, local time). <code>null</code> if missing or the completion never arrived.</td>
+</tr>
+<tr>
+<td><code>RequestCancel()</code></td>
+<td><code>bool</code></td>
+<td>Requests cancellation of this request at any stage. See <a href="cancellation.html">Cancellation</a>.</td>
+</tr>
+<tr>
+<td><code>ConfigureAwait(bool)</code></td>
+<td>awaitable</td>
+<td>Same semantics as <code>Task.ConfigureAwait</code>.</td>
+</tr>
+<tr>
+<td><code>GetAwaiter()</code></td>
+<td>awaiter</td>
+<td>Makes <code>await cmd</code> work.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="two-phases-accepted-and-completion">Two phases: Accepted and Completion<a class="headerlink" href="#two-phases-accepted-and-completion" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span><span class="w">           </span><span class="c1">// starts here, once</span>
+
+<span class="kt">uint</span><span class="w"> </span><span class="n">requestId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span><span class="w">            </span><span class="c1">// ack – failure here: Phase = Start</span>
+<span class="n">journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"DISPENSE requested, id={requestId}"</span><span class="p">);</span>
+
+<span class="nc">CdmDenomination</span><span class="o">?</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w">            </span><span class="c1">// completion – failure here: Phase = Completion</span>
+<span class="n">journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"DISPENSE completed at {cmd.CompletedAt:HH:mm:ss.fff}"</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Unobserved Accepted failures</p>
+<p>If you only await the completion, a failed acknowledgement is considered observed — you will not get <code>UnobservedTaskException</code> noise from <code>Accepted</code>.</p>
+</div>
+<h2 id="correlating-execute-events">Correlating execute events<a class="headerlink" href="#correlating-execute-events" title="Link to this section">#</a></h2>
+<p>Execute events (<code>WFS_EXECUTE_EVENT</code>) belong to a running command. Their <code>XfsEventArgs.RequestId</code> equals <code>cmd.RequestId</code>:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">);</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span>
+
+<span class="k">void</span><span class="w"> </span><span class="nf">OnNoteError</span><span class="p">(</span><span class="kt">object?</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="nc">CdmNoteErrorEventArgs</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">RequestId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">"Note error during dispense {RequestId}"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">cdm</span><span class="p">.</span><span class="nc">NoteError</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nc">OnNoteError</span><span class="p">;</span>
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">finally</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">cdm</span><span class="p">.</span><span class="nc">NoteError</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="nc">OnNoteError</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="completion-time">Completion time<a class="headerlink" href="#completion-time" title="Link to this section">#</a></h2>
+<p><code>CompletedAt</code> is the time the <strong>service provider</strong> wrote into the completion (<code>tsTimestamp</code>), useful for journals and for measuring device time independent of thread scheduling:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">sw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Stopwatch</span><span class="p">.</span><span class="nf">StartNew</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">print</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="p">.</span><span class="nf">PrintFormAsync</span><span class="p">(</span><span class="n">form</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="n">print</span><span class="p">;</span>
+<span class="n">log</span><span class="p">.</span><span class="nf">LogDebug</span><span class="p">(</span><span class="s">"Print took {Elapsed} ms (SP completed at {At})"</span><span class="p">,</span><span class="w"> </span><span class="n">sw</span><span class="p">.</span><span class="nc">ElapsedMilliseconds</span><span class="p">,</span><span class="w"> </span><span class="n">print</span><span class="p">.</span><span class="nc">CompletedAt</span><span class="p">);</span>
+</code></pre></div>
+
+<p>On failure the same value is on the exception: <code>XfsException.CompletedAt</code>. For events the equivalent is <code>XfsEventArgs.Timestamp</code>.</p>
+<h2 id="working-with-task-based-apis">Working with <code>Task</code>-based APIs<a class="headerlink" href="#working-with-task-based-apis" title="Link to this section">#</a></h2>
+<p><code>XfsCommand</code> has <strong>no implicit conversion to <code>Task</code></strong>. Wherever an API expects a task — <code>Task.WhenAll</code>, <code>Task.WhenAny</code>, <code>WaitAsync</code>, <code>ContinueWith</code>, Polly, retry decorators, <code>Func&lt;Task&lt;T&gt;&gt;</code> — pass <code>.Completion</code> explicitly:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// WhenAny: first barcode or 30 seconds</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">winner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">WhenAny</span><span class="p">(</span><span class="n">read</span><span class="p">.</span><span class="nc">Completion</span><span class="p">,</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">Delay</span><span class="p">(</span><span class="mi">30</span><span class="n">_000</span><span class="p">));</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">winner</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">read</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="w">    </span><span class="n">read</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">();</span>
+
+<span class="c1">// WaitAsync with a timeout on the client side</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">().</span><span class="nc">Completion</span><span class="p">.</span><span class="nf">WaitAsync</span><span class="p">(</span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+
+<span class="c1">// A method that takes Func&lt;Task&lt;T&gt;&gt;</span>
+<span class="nf">Task</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">Measure</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">Func</span><span class="o">&lt;</span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">action</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* … */</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">Measure</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">().</span><span class="nc">Completion</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition info">
+<p class="admonition-title">Why no implicit conversion?</p>
+<p>With an implicit conversion, an API that has both <code>Foo(Task)</code> and <code>Foo&lt;T&gt;(Task&lt;T&gt;)</code> overloads could silently pick the non-generic one and discard your result. Requiring <code>.Completion</code> turns that mistake into a compile error.</p>
+</div>
+<h2 id="blocking-variants">Blocking variants<a class="headerlink" href="#blocking-variants" title="Link to this section">#</a></h2>
+<p>For scripts, diagnostics and simple tools, most info and session operations have synchronous counterparts. They return the result directly and throw <code>XfsException</code> with <code>Phase = null</code>:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ICameraDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"Camera1"</span><span class="p">);</span>
+<span class="n">cam</span><span class="p">.</span><span class="nf">Open</span><span class="p">();</span>
+<span class="nc">CamStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">GetStatus</span><span class="p">();</span>
+<span class="nc">CamCapabilities</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="nf">GetCapabilities</span><span class="p">();</span>
+<span class="n">cam</span><span class="p">.</span><span class="nf">Close</span><span class="p">();</span>
+</code></pre></div>
+
+<p>Prefer the async API in services: blocking calls tie up a thread for the whole duration of the request.</p>
+<h2 id="validation-errors-are-synchronous">Validation errors are synchronous<a class="headerlink" href="#validation-errors-are-synchronous" title="Link to this section">#</a></h2>
+<p>Argument validation and "session is not open" errors are thrown <strong>when the method is called</strong>, before a command object exists:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="k">null</span><span class="o">!</span><span class="p">);</span><span class="w">   </span><span class="c1">// ArgumentNullException – thrown right here</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">ArgumentException</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* programming error */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Device not open → InvalidOperationException, also synchronous</span>
+</code></pre></div>
+
+<h2 id="patterns">Patterns<a class="headerlink" href="#patterns" title="Link to this section">#</a></h2>
+<h3 id="a-command-with-a-client-side-deadline">A command with a client-side deadline<a class="headerlink" href="#a-command-with-a-client-side-deadline" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">WithDeadline</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nf">XfsCommand</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="nc">TimeSpan</span><span class="w"> </span><span class="n">deadline</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">cts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CancellationTokenSource</span><span class="p">(</span><span class="n">deadline</span><span class="p">);</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cts</span><span class="p">.</span><span class="nc">Token</span><span class="p">.</span><span class="nf">Register</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nf">RequestCancel</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span><span class="w">   </span><span class="c1">// XfsCanceledException (CanceledBy = RequestCancel) if the deadline hits</span>
+<span class="p">}</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">codes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">WithDeadline</span><span class="p">(</span><span class="n">bcr</span><span class="p">.</span><span class="nf">ReadAsync</span><span class="p">(),</span><span class="w"> </span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+</code></pre></div>
+
+<h3 id="journal-every-request">Journal every request<a class="headerlink" href="#journal-every-request" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">Journaled</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="nf">XfsCommand</span><span class="o">&lt;</span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cmd</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">.</span><span class="nc">Accepted</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"{name} #{id} started"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"{name} #{id} ok at {cmd.CompletedAt:O}"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_journal</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="s">$"{name} #{ex.RequestId} failed in {ex.Phase}: {ex.ErrorName}"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">throw</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">dispensed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">Journaled</span><span class="p">(</span><span class="s">"DISPENSE"</span><span class="p">,</span><span class="w"> </span><span class="n">cdm</span><span class="p">.</span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">request</span><span class="p">));</span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="versions.html"><span>Previous</span><b>Version Definition</b></a><a class="pager next" href="ack-completion.html"><span>Next</span><b>Ack &amp; Completion</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#one-method-one-xfs-request">One method = one XFS request</a></li><li><a href="#awaiting-a-command">Awaiting a command</a></li><li><a href="#the-command-starts-immediately-once">The command starts immediately — once</a></li><li><a href="#members">Members</a></li><li><a href="#two-phases-accepted-and-completion">Two phases: Accepted and Completion</a></li><li><a href="#correlating-execute-events">Correlating execute events</a></li><li><a href="#completion-time">Completion time</a></li><li><a href="#working-with-task-based-apis">Working with Task-based APIs</a></li><li><a href="#blocking-variants">Blocking variants</a></li><li><a href="#validation-errors-are-synchronous">Validation errors are synchronous</a></li><li><a href="#patterns">Patterns</a></li><li class="l3"><a href="#a-command-with-a-client-side-deadline">A command with a client-side deadline</a></li><li class="l3"><a href="#journal-every-request">Journal every request</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

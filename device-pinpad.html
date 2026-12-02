@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIN Pad (PIN) | XfsNet</title>
+<meta name="description" content="Using IPinPadDevice – PIN entry, PIN blocks, numeric data entry, key details and keypad events.">
+<meta property="og:title" content="PIN Pad (PIN) | XfsNet">
+<meta property="og:description" content="Using IPinPadDevice – PIN entry, PIN blocks, numeric data entry, key details and keypad events.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/device-pinpad.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/device-pinpad.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html" class="active">Devices</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html" class="active">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Devices</div>
+<h1>PIN Pad (PIN)</h1>
+<p class="lead">IPinPadDevice wraps the PIN service class (CWA 16926-6): secure PIN entry, PIN block generation, plain data entry, cryptography and key management on the encrypting PIN pad (EPP).</p>
+<h2 id="getting-the-device">Getting the device<a class="headerlink" href="#getting-the-device" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.PinPad</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.PinPad.Models</span><span class="p">;</span>
+
+<span class="c1">// Hosting</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">PinService</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">"PinPad1"</span><span class="p">)]</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="n">pin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Standalone</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"PinPad1"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">AppId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"MyAtmApp"</span><span class="w"> </span><span class="p">});</span>
+<span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
+</code></pre></div>
+
+<h2 id="status-and-capabilities">Status and capabilities<a class="headerlink" href="#status-and-capabilities" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">PinStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetStatusAsync</span><span class="p">();</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Device {status.Device}, encryption {status.EncryptionState}"</span><span class="p">);</span>
+
+<span class="nc">PinCapabilities</span><span class="w"> </span><span class="n">caps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">();</span>
+
+<span class="c1">// Keys loaded in the EPP</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetKeyDetailAsync</span><span class="p">())</span>
+<span class="w">    </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"{key.Name,-16} {key.Use,-30} loaded={key.Loaded}"</span><span class="p">);</span>
+
+<span class="c1">// Function keys (FDKs) the pad supports</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">fk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetFunctionKeyDetailAsync</span><span class="p">();</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Function keys: {fk.FunctionKeys}"</span><span class="p">);</span>
+</code></pre></div>
+
+<h2 id="pin-entry-and-pin-block">PIN entry and PIN block<a class="headerlink" href="#pin-entry-and-pin-block" title="Link to this section">#</a></h2>
+<p>PIN entry is a two-step flow in XFS: <code>GetPinAsync</code> collects the digits inside the EPP (they never reach your application), then <code>GetPinBlockAsync</code> encrypts them into a PIN block.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">pin</span><span class="p">.</span><span class="nc">KeyPressed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// e.Key.Character is null for digits during secure PIN entry – show a mask</span>
+<span class="w">    </span><span class="n">screen</span><span class="p">.</span><span class="nf">PinMask</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nc">Completion</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nc">MinLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// finish automatically at MaxLength</span>
+<span class="w">    </span><span class="nc">Echo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'*'</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="nc">Completion</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Enter</span><span class="p">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Auto</span><span class="p">:</span>
+<span class="w">        </span><span class="kt">byte</span><span class="p">[]</span><span class="o">?</span><span class="w"> </span><span class="n">pinBlock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinBlockAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinBlockRequest</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nc">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"PINKEY"</span><span class="p">,</span>
+<span class="w">            </span><span class="nc">CustomerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pan</span><span class="p">.</span><span class="nf">Substring</span><span class="p">(</span><span class="n">pan</span><span class="p">.</span><span class="nc">Length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span><span class="w">   </span><span class="c1">// 12 rightmost PAN digits without check digit (ISO 0)</span>
+<span class="w">            </span><span class="nc">Format</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">PinFormat</span><span class="p">.</span><span class="nc">Iso0</span><span class="p">,</span>
+<span class="w">            </span><span class="nc">Padding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0F</span><span class="p">,</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">host</span><span class="p">.</span><span class="nf">AuthorizeAsync</span><span class="p">(</span><span class="n">pinBlock</span><span class="o">!</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Cancel</span><span class="p">:</span>
+<span class="w">        </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"TransactionCanceled"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"{entry.Digits} digits entered"</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition danger">
+<p class="admonition-title">Never log PIN-related data</p>
+<p>Do not log <code>KeyPressed</code> details, PIN blocks, keys or customer data. XfsNet itself never logs command inputs or outputs.</p>
+</div>
+<h3 id="canceling-pin-entry">Canceling PIN entry<a class="headerlink" href="#canceling-pin-entry" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CancellationTokenSource</span><span class="p">(</span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">timeout</span><span class="p">.</span><span class="nc">Token</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsCanceledException</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">screen</span><span class="p">.</span><span class="nf">Show</span><span class="p">(</span><span class="s">"Timeout"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="plain-data-entry-amounts-menu-choices">Plain data entry (amounts, menu choices)<a class="headerlink" href="#plain-data-entry-amounts-menu-choices" title="Link to this section">#</a></h2>
+<p><code>GetDataAsync</code> returns the pressed keys in clear — use it for amounts or menu selections, never for secrets.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="w"> </span><span class="nc">Digits</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key2</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key3</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key4</span><span class="w"> </span><span class="o">|</span>
+<span class="w">    </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key5</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key6</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key7</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key8</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Key9</span><span class="p">;</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetDataAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinGetDataRequest</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="nc">MaxLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ActiveKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">Digits</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Enter</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Cancel</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Clear</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">TerminateKeys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Enter</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nc">PinFunctionKey</span><span class="p">.</span><span class="nc">Cancel</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="nc">Completion</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Enter</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="kt">uint</span><span class="p">.</span><span class="nf">TryParse</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="nc">Text</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">amount</span><span class="p">))</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nf">DispenseAsync</span><span class="p">(</span><span class="n">amount</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>PinDataResult.Keys</code> contains every <code>PinKeyPress</code> (<code>Completion</code>, <code>Digit</code>, <code>Character</code>, <code>FunctionKey</code>, <code>Fdk</code>); <code>Text</code> concatenates the characters.</p>
+<h2 id="cryptography-and-key-management">Cryptography and key management<a class="headerlink" href="#cryptography-and-key-management" title="Link to this section">#</a></h2>
+<p>The interface exposes the full command set, each as a single XFS request:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys</td>
+<td><code>ImportKeyAsync</code>, <code>ImportKeyExAsync</code>, <code>ImportKeyBlockAsync</code>, <code>DeriveKeyAsync</code>, <code>GenerateKcvAsync</code>, <code>GetKeyDetailAsync</code>, <code>GetKeyDetailExAsync</code>, <code>GetKeyDetail340Async</code></td>
+</tr>
+<tr>
+<td>Crypto</td>
+<td><code>CryptAsync</code>, <code>Crypt340Async</code>, <code>GetPinBlockExAsync</code>, <code>SetPinBlockDataAsync</code></td>
+</tr>
+<tr>
+<td>Local verification</td>
+<td><code>LocalDesAsync</code>, <code>CreateOffsetAsync</code>, <code>LocalVisaAsync</code>, <code>LocalEurochequeAsync</code>, <code>LocalBanksysAsync</code></td>
+</tr>
+<tr>
+<td>Initialisation &amp; HSM</td>
+<td><code>InitializationAsync</code>, <code>HsmInitAsync</code>, <code>HsmSetTDataAsync</code>, <code>SetLogicalHsmAsync</code>, <code>QueryLogicalHsmDetailAsync</code></td>
+</tr>
+<tr>
+<td>Secure messaging</td>
+<td><code>SecureMsgSendAsync</code>, <code>SecureMsgReceiveAsync</code>, <code>EncIoAsync</code>, <code>SecureKeyEntryAsync</code></td>
+</tr>
+<tr>
+<td>Layout &amp; feedback</td>
+<td><code>GetLayoutAsync</code>, <code>DefineLayoutAsync</code>, <code>KeypressBeepAsync</code>, <code>SetGuidanceLightAsync</code>, <code>MaintainPinAsync</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Key check value of a loaded key</span>
+<span class="kt">byte</span><span class="p">[]</span><span class="o">?</span><span class="w"> </span><span class="n">kcv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GenerateKcvAsync</span><span class="p">(</span><span class="s">"PINKEY"</span><span class="p">,</span><span class="w"> </span><span class="nc">PinKeyCheckMode</span><span class="p">.</span><span class="nc">Zero</span><span class="p">);</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="nc">Convert</span><span class="p">.</span><span class="nf">ToHexString</span><span class="p">(</span><span class="n">kcv</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]));</span>
+
+<span class="c1">// Blink the PIN pad guidance light while waiting for input</span>
+<span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">SetGuidanceLightAsync</span><span class="p">(</span><span class="nc">PinGuidanceLight</span><span class="p">.</span><span class="nc">MediumFlash</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition note">
+<p class="admonition-title">Kept off the interface</p>
+<p>Commands that require building native structures yourself — <code>StartAuthenticateAsync</code>, <code>AuthenticateAsync</code>, the generic <code>EncIoAsync&lt;T&gt;</code> and <code>SynchronizeCommandAsync</code> — are not on <code>IPinPadDevice</code>. The typed <code>EncIoAsync(PinEncIoData)</code> is.</p>
+</div>
+<h2 id="events">Events<a class="headerlink" href="#events" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyPressed</code></td>
+<td>A key was pressed during <code>GetPin</code> / <code>GetData</code> / <code>SecureKeyEntry</code> (<code>PinKeyEventArgs</code>)</td>
+</tr>
+<tr>
+<td><code>EnterData</code></td>
+<td>The device is ready for data entry</td>
+</tr>
+<tr>
+<td><code>IllegalKeyAccess</code></td>
+<td>A key was used illegally</td>
+</tr>
+<tr>
+<td><code>Initialized</code></td>
+<td>The EPP was initialised</td>
+</tr>
+<tr>
+<td><code>LayoutReported</code>, <code>DukptKsn</code>, <code>OptRequired</code>, <code>HsmChanged</code>, <code>HsmTDataChanged</code>, <code>CertificateChanged</code></td>
+<td>Layout, DUKPT, HSM and certificate notifications</td>
+</tr>
+<tr>
+<td><code>DevicePositionChanged</code>, <code>PowerSaveChanged</code>, <code>StatusChanged</code></td>
+<td>Device position, power save, 3.40 status change</td>
+</tr>
+<tr>
+<td>+ all <a href="events.html#common-system-events-ixfsdevice">common system events</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="devices.html"><span>Previous</span><b>Overview</b></a><a class="pager next" href="device-card-reader.html"><span>Next</span><b>Card Reader (IDC)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#getting-the-device">Getting the device</a></li><li><a href="#status-and-capabilities">Status and capabilities</a></li><li><a href="#pin-entry-and-pin-block">PIN entry and PIN block</a></li><li class="l3"><a href="#canceling-pin-entry">Canceling PIN entry</a></li><li><a href="#plain-data-entry-amounts-menu-choices">Plain data entry (amounts, menu choices)</a></li><li><a href="#cryptography-and-key-management">Cryptography and key management</a></li><li><a href="#events">Events</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

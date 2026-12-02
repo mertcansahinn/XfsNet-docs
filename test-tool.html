@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Tool (TestApi) | XfsNet</title>
+<meta name="description" content="XfsNet.TestApi – a minimal REST API with Swagger UI and live SSE/WebSocket event streams for exercising XFS devices on a real ATM.">
+<meta property="og:title" content="Test Tool (TestApi) | XfsNet">
+<meta property="og:description" content="XfsNet.TestApi – a minimal REST API with Swagger UI and live SSE/WebSocket event streams for exercising XFS devices on a real ATM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/test-tool.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/test-tool.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="test-tool.html" class="active">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html" class="active">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Tools</div>
+<h1>Test Tool (TestApi)</h1>
+<p class="lead">XfsNet.TestApi is a small ASP.NET Core application that exposes every device command over HTTP and streams every event live. Run it on an ATM, open Swagger, and test the hardware without writing code.</p>
+<div class="admonition danger">
+<p class="admonition-title">A hardware test tool — not for production</p>
+<p>The test API has <strong>no authentication</strong> and can dispense cash, open doors and import keys. Run it only on test machines or under supervision, never on an ATM in service, and never expose it to a network you do not control.</p>
+</div>
+<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Link to this section">#</a></h2>
+<ul>
+<li>Discovers and opens all devices through <code>AddXfsNet()</code> (the same hosting you use in production).</li>
+<li>Exposes REST endpoints for every device class: <code>/api/{class}/{name}/…</code>.</li>
+<li>Streams all device events (and connection state changes) over <strong>Server-Sent Events</strong> and <strong>WebSocket</strong>.</li>
+<li>Ships a Swagger UI with enum-aware schemas and a small HTML page that shows live events.</li>
+<li>Maps XFS errors and cancellations to RFC 7807 problem details.</li>
+</ul>
+<h2 id="running-it">Running it<a class="headerlink" href="#running-it" title="Link to this section">#</a></h2>
+<ol>
+<li>Build <code>XfsNet.TestApi</code> for the bitness of the ATM's XFS Manager (usually <strong>x86</strong>) and copy the output to the ATM.</li>
+<li>Adjust <code>appsettings.json</code> if needed (see below).</li>
+<li>Start <code>XfsNet.TestApi.exe</code>. By default it listens on <code>http://localhost:5062</code> (and <code>https://localhost:7094</code> with the https profile).</li>
+</ol>
+<div class="highlight"><pre><span></span><code class="language-powershell"><span class="c"># Listen on all interfaces of a test ATM, enable Swagger outside Development</span>
+<span class="p">.\</span><span class="n">XfsNet</span><span class="p">.</span><span class="n">TestApi</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-urls</span> <span class="s2">"http://0.0.0.0:5062"</span> <span class="p">-</span><span class="n">-OpenApi</span><span class="p">:</span><span class="n">Enabled</span><span class="p">=</span><span class="n">true</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Live event page (SSE / WebSocket)</td>
+</tr>
+<tr>
+<td><code>/swagger</code></td>
+<td>Swagger UI</td>
+</tr>
+<tr>
+<td><code>/openapi/v1.json</code></td>
+<td>OpenAPI document</td>
+</tr>
+<tr>
+<td><code>/api/devices</code></td>
+<td>Devices and their connection state</td>
+</tr>
+<tr>
+<td><code>/events/sse</code>, <code>/events/ws</code></td>
+<td>Event streams</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"Logging"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"LogLevel"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Information"</span><span class="p">,</span><span class="w"> </span><span class="nt">"Microsoft.AspNetCore"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Warning"</span><span class="p">,</span><span class="w"> </span><span class="nt">"XfsNet"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Information"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"OpenApi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"Xfs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"AppId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"XfsNet.TestApi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"OpenTimeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60000</span><span class="p">,</span><span class="w"> </span><span class="nt">"TraceLevel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"OpenRetryDelay"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:00:30"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"StartupTimeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:02:00"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"Devices"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Everything under <code>Xfs</code> is the normal <a href="configuration.html">hosting configuration</a>. Swagger is always on in <code>Development</code>; elsewhere set <code>OpenApi:Enabled</code> to <code>true</code>. Use <code>"XfsNet": "Debug"</code> to log every request with its duration.</p>
+<h2 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Link to this section">#</a></h2>
+<h3 id="common-device-endpoints">Common device endpoints<a class="headerlink" href="#common-device-endpoints" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>XFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/devices</code></td>
+<td>All devices with connection state</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/devices/{name}</code></td>
+<td>One device</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/devices/{name}/open</code> / <code>close</code></td>
+<td><code>WFSAsyncOpen</code> / <code>WFSAsyncClose</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/devices/{name}/cancel</code></td>
+<td><code>WFSCancelAsyncRequest</code> (all pending requests)</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/devices/{name}/service-info</code></td>
+<td><code>WFS_INF_API_SERVICE_INFO</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/devices/{name}/lock</code> / <code>unlock</code></td>
+<td><code>WFSAsyncLock</code> / <code>WFSAsyncUnlock</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/devices/{name}/register</code> / <code>deregister</code></td>
+<td><code>WFSAsyncRegister</code> / <code>WFSAsyncDeregister</code></td>
+</tr>
+<tr>
+<td><code>GET</code> / <code>POST</code></td>
+<td><code>/api/devices/{name}/transaction-state</code></td>
+<td>Common 3.40 transaction state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="device-specific-endpoints">Device-specific endpoints<a class="headerlink" href="#device-specific-endpoints" title="Link to this section">#</a></h3>
+<p>Each class has its own group: <code>/api/pin</code>, <code>/api/cdm</code>, <code>/api/cim</code>, <code>/api/idc</code>, <code>/api/siu</code>, <code>/api/ptr</code>, <code>/api/bcr</code>, <code>/api/ttu</code>, <code>/api/vdm</code>, <code>/api/bio</code>, <code>/api/cam</code>. For example the cash dispenser:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/cdm/{name}/status</code>, <code>/capabilities</code>, <code>/cash-units</code>, <code>/currency-exponents</code>, <code>/mix-types</code>, <code>/present-status</code>, …</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/cdm/{name}/denominate</code>, <code>/dispense</code>, <code>/present</code>, <code>/retract</code>, <code>/reject</code>, <code>/count</code>, <code>/reset</code>, …</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/cdm/{name}/shutter/open</code>, <code>/shutter/close</code>, <code>/exchange/start</code>, <code>/exchange/end</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/cdm/{name}/cash-units</code>, <code>/mix-tables</code>, <code>/blacklist</code>, <code>/classification-list</code></td>
+</tr>
+</tbody>
+</table>
+<p>Swagger lists all of them with request schemas.</p>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Link to this section">#</a></h3>
+<div class="highlight"><pre><span></span><code class="language-bash"><span class="c1"># List devices</span>
+curl<span class="w"> </span>http://localhost:5062/api/devices
+
+<span class="c1"># PIN pad status</span>
+curl<span class="w"> </span>http://localhost:5062/api/pin/PinPad1/status
+
+<span class="c1"># Dispense 500 USD and present</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:5062/api/cdm/CurrencyDispenser1/dispense<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{ "denomination": { "currencyId": "USD", "amount": 500 }, "present": true }'</span>
+
+<span class="c1"># Guidance light on the card unit</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:5062/api/siu/SIU1/guidlight<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{ "light": "CardUnit", "command": "MediumFlash" }'</span>
+
+<span class="c1"># Read track 2 + chip (waits for a card; cancel with /api/devices/CardReader1/cancel)</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"http://localhost:5062/api/idc/CardReader1/read-raw-data?timeout=60000"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{ "sources": "Track2, Chip" }'</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-powershell"><span class="nb">Invoke-RestMethod</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">5062</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">idc</span><span class="p">/</span><span class="n">CardReader1</span><span class="p">/</span><span class="n">status</span>
+<span class="nb">Invoke-RestMethod</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">5062</span><span class="p">/</span><span class="n">api</span><span class="p">/</span><span class="n">idc</span><span class="p">/</span><span class="n">CardReader1</span><span class="p">/</span><span class="n">eject</span>
+</code></pre></div>
+
+<div class="admonition tip">
+<p class="admonition-title">Enums are strings</p>
+<p>Enums are sent and returned as names (<code>"MediumFlash"</code>, <code>"Iso0"</code>). <code>[Flags]</code> enums accept combinations such as <code>"Flush, Cut, Eject"</code>. Swagger shows the valid names and their numeric values.</p>
+</div>
+<h2 id="one-command-per-device">One command per device<a class="headerlink" href="#one-command-per-device" title="Link to this section">#</a></h2>
+<p>The test API allows <strong>one running command per device</strong> (<code>DeviceCommandGate</code>). A second request to a busy device returns <strong>409 Conflict</strong> immediately. <code>POST /api/devices/{name}/cancel</code> bypasses the gate so you can cancel a running command — for example a card read that waits for a card.</p>
+<h2 id="error-responses">Error responses<a class="headerlink" href="#error-responses" title="Link to this section">#</a></h2>
+<p>Errors are returned as <code>application/problem+json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Status</th>
+<th>Extra fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XfsException</code></td>
+<td><strong>502</strong> Bad Gateway</td>
+<td><code>errorName</code>, <code>errorCode</code>, <code>function</code>, <code>command</code>, <code>phase</code>, <code>requestId</code></td>
+</tr>
+<tr>
+<td><code>XfsCanceledException</code></td>
+<td><strong>409</strong> Conflict</td>
+<td><code>phase</code>, <code>requestId</code>, <code>sentToService</code>, <code>canceledBy</code></td>
+</tr>
+<tr>
+<td>Device not found</td>
+<td><strong>404</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Wrong device type for the endpoint</td>
+<td><strong>400</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Invalid argument / bad JSON / unknown enum name</td>
+<td><strong>400</strong></td>
+<td>reason in <code>detail</code></td>
+</tr>
+<tr>
+<td>Device busy / invalid state (not open)</td>
+<td><strong>409</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://tools.ietf.org/html/rfc9110#section-15.6.3"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"XFS hatası"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">502</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"detail"</span><span class="p">:</span><span class="w"> </span><span class="s2">"…"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"errorName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WFS_ERR_CDM_NOTDISPENSABLE"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"errorCode"</span><span class="p">:</span><span class="w"> </span><span class="mi">-306</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"function"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WFSAsyncExecute"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Completion"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requestId"</span><span class="p">:</span><span class="w"> </span><span class="mi">1287</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="live-events">Live events<a class="headerlink" href="#live-events" title="Link to this section">#</a></h2>
+<p>All public device events are bridged to a hub and serialised to JSON on the device's message thread. Each message has the shape:</p>
+<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-02T14:05:31.512+03:00"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"device"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CardReader1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"serviceClass"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IDC"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MediaInserted"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"eventId"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"requestId"</span><span class="p">:</span><span class="w"> </span><span class="mi">1290</span><span class="p">,</span><span class="w"> </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-02T14:05:31.5"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Besides device events, the stream carries <code>ConnectionStateChanged</code> (registry state changes) and a <code>heartbeat</code> every 15 seconds (stream keep-alive, not device-related).</p>
+<h3 id="subscribing">Subscribing<a class="headerlink" href="#subscribing" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/events/sse</code>, <code>/events/ws</code></td>
+<td>Query parameters <code>device</code>, <code>class</code>, <code>event</code> (comma separated or repeated)</td>
+</tr>
+<tr>
+<td><code>/api/{class}/{name}/events</code>, <code>/api/{class}/{name}/events/ws</code></td>
+<td>Only that device (+ <code>event</code> filter)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-bash"><span class="c1"># All events of the PIN pad and the card reader</span>
+curl<span class="w"> </span>-N<span class="w"> </span><span class="s2">"http://localhost:5062/events/sse?device=PinPad1,CardReader1"</span>
+
+<span class="c1"># Only key presses</span>
+curl<span class="w"> </span>-N<span class="w"> </span><span class="s2">"http://localhost:5062/events/sse?event=KeyPressed"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-javascript"><span class="c1">// Browser</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">es</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">EventSource</span><span class="p">(</span><span class="s2">"/events/sse?class=CDM,CIM"</span><span class="p">);</span>
+<span class="nx">es</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+
+<span class="c1">// WebSocket</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">ws</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="sb">`ws://</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">host</span><span class="si">}</span><span class="sb">/events/ws?device=SIU1`</span><span class="p">);</span>
+<span class="nx">ws</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">));</span>
+</code></pre></div>
+
+<p>Each subscriber has a bounded buffer of 512 messages; if a client is too slow, the oldest messages are dropped.</p>
+<p>The built-in page at <code>/</code> connects to these streams, lists devices and shows events as they arrive — handy during hardware tests.</p>
+<h2 id="a-typical-hardware-test-session">A typical hardware test session<a class="headerlink" href="#a-typical-hardware-test-session" title="Link to this section">#</a></h2>
+<ol>
+<li>Start the tool, open <code>/</code> in one browser tab and <code>/swagger</code> in another.</li>
+<li><code>GET /api/devices</code> — every device should be <code>Open</code>. If not, check <code>lastError</code>.</li>
+<li>Per device: <code>status</code>, <code>capabilities</code>, then the commands under test.</li>
+<li>Watch events in the live page while you insert cards, take notes, open doors.</li>
+<li>Use <code>POST /api/devices/{name}/cancel</code> to stop waiting commands.</li>
+<li>For VDM tests remember: the tool is a registered VDM application — acknowledge with <code>/api/vdm/{name}/enter-mode/ack</code> and <code>/exit-mode/ack</code>.</li>
+</ol>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-biometric-camera.html"><span>Previous</span><b>Biometric &amp; Camera</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#what-it-does">What it does</a></li><li><a href="#running-it">Running it</a></li><li><a href="#configuration">Configuration</a></li><li><a href="#endpoints">Endpoints</a></li><li class="l3"><a href="#common-device-endpoints">Common device endpoints</a></li><li class="l3"><a href="#device-specific-endpoints">Device-specific endpoints</a></li><li class="l3"><a href="#examples">Examples</a></li><li><a href="#one-command-per-device">One command per device</a></li><li><a href="#error-responses">Error responses</a></li><li><a href="#live-events">Live events</a></li><li class="l3"><a href="#subscribing">Subscribing</a></li><li><a href="#a-typical-hardware-test-session">A typical hardware test session</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
