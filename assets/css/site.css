@@ -391,3 +391,17 @@ a.card:hover { border-color: var(--brand); text-decoration: none; color: var(--t
 
 /* keep API names in the first table column on one line */
 .doc td:first-child code { white-space: nowrap; }
+
+/* mobile: let grid/flex children shrink so code blocks scroll instead of overflowing */
+.split > *, .features > *, .devices-grid > *, .layout > * { min-width: 0; }
+.install { max-width: 100%; overflow-x: auto; white-space: nowrap; }
+@media (max-width: 900px) {
+  .hero { padding: 56px 18px 44px; }
+  .section { padding: 36px 18px; }
+  .split { gap: 24px; }
+  .split h2 { font-size: 25px; }
+  .section-title { font-size: 26px; }
+  .install { display: block; font-size: 12.5px; text-align: left; }
+  .home .highlight pre { font-size: 12.5px; }
+  .btns .btn { flex: 1 1 auto; justify-content: center; }
+}
