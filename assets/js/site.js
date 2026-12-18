@@ -78,22 +78,35 @@
 
   // ---------------------------------------------------------------- TOC scroll-spy
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc-list a'));
-  if (tocLinks.length && 'IntersectionObserver' in window) {
+  if (tocLinks.length) {
     var targets = tocLinks.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); }).filter(Boolean);
-    var visible = new Set();
+    // A section chosen by click (or by the URL hash) stays highlighted until the reader scrolls by hand.
+    // Without this, short sections at the end of a page could never become active: they cannot reach the top.
+    var chosen = location.hash ? decodeURIComponent(location.hash.slice(1)) : null;
+    var mark = function (id) {
+      tocLinks.forEach(function (a) { a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === id); });
+    };
     var setActive = function () {
-      var current = null;
-      for (var i = 0; i < targets.length; i++) {
+      if (chosen && document.getElementById(chosen)) { mark(chosen); return; }
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var current = targets[0];
+      if (atBottom) current = targets[targets.length - 1];
+      else for (var i = 0; i < targets.length; i++) {
         if (targets[i].getBoundingClientRect().top < 140) current = targets[i];
       }
-      if (!current) current = targets[0];
-      tocLinks.forEach(function (a) { a.classList.toggle('active', a.hash.slice(1) === current.id); });
+      if (current) mark(current.id);
     };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
-      setActive();
-    }, { rootMargin: '0px 0px -60% 0px' });
-    targets.forEach(function (t) { io.observe(t); });
+    var release = function () { chosen = null; };
+    tocLinks.forEach(function (a) {
+      a.addEventListener('click', function () { chosen = decodeURIComponent(a.hash.slice(1)); mark(chosen); });
+    });
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        if (ev === 'mousedown' && e.target.closest && e.target.closest('#toc-list')) return;
+        release();
+      }, { passive: true });
+    });
+    window.addEventListener('hashchange', function () { chosen = decodeURIComponent(location.hash.slice(1)); setActive(); });
     window.addEventListener('scroll', setActive, { passive: true });
     setActive();
   }
