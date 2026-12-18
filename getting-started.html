@@ -23,6 +23,7 @@
     <nav class="topnav">
       <a href="introduction.html" class="active">Docs</a>
       <a href="devices.html">Devices</a>
+      <a href="emv.html">EMV</a>
       <a href="test-tool.html">Test Tool</a>
     </nav>
     <div class="topbar-actions">
@@ -33,7 +34,7 @@
   </div>
 </header>
 <div class="layout">
-<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html" class="active">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html" class="active">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">EMV</div><ul><li><a href="emv.html">Overview</a></li><li><a href="emv-adapter.html">XfsNet Adapter</a></li><li><a href="emv-transaction.html">Transaction Walkthrough</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
 <div class="eyebrow">Getting Started</div>
 <h1>Quick Start</h1>
 <p class="lead">From an empty project to a running device in a few minutes — with dependency injection, or with a plain console app.</p>
@@ -53,106 +54,106 @@
 <p class="admonition-title">Packages</p>
 <p>NuGet packages are not published yet. Until then, add the XfsNet repository to your solution (or as a git submodule) and use project references.</p>
 </div>
-<div class="highlight"><pre><span></span><code class="language-xml"><span class="nt">&lt;Project</span><span class="w"> </span><span class="na">Sdk=</span><span class="s">"Microsoft.NET.Sdk.Web"</span><span class="nt">&gt;</span>
+<div class="highlight"><pre><span></span><code class="language-xml"><span class="nt">&lt;Project</span> <span class="na">Sdk=</span><span class="s">&quot;Microsoft.NET.Sdk.Web&quot;</span><span class="nt">&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span>
-<span class="w">    </span><span class="nt">&lt;TargetFramework&gt;</span>net10.0-windows<span class="nt">&lt;/TargetFramework&gt;</span>
-<span class="w">    </span><span class="nt">&lt;Nullable&gt;</span>enable<span class="nt">&lt;/Nullable&gt;</span>
-<span class="w">    </span><span class="nt">&lt;ImplicitUsings&gt;</span>enable<span class="nt">&lt;/ImplicitUsings&gt;</span>
-<span class="w">    </span><span class="cm">&lt;!-- msxfs.dll on ATMs is usually 32-bit --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;PlatformTarget&gt;</span>x86<span class="nt">&lt;/PlatformTarget&gt;</span>
-<span class="w">  </span><span class="nt">&lt;/PropertyGroup&gt;</span>
+  <span class="nt">&lt;PropertyGroup&gt;</span>
+    <span class="nt">&lt;TargetFramework&gt;</span>net10.0-windows<span class="nt">&lt;/TargetFramework&gt;</span>
+    <span class="nt">&lt;Nullable&gt;</span>enable<span class="nt">&lt;/Nullable&gt;</span>
+    <span class="nt">&lt;ImplicitUsings&gt;</span>enable<span class="nt">&lt;/ImplicitUsings&gt;</span>
+    <span class="cm">&lt;!-- msxfs.dll on ATMs is usually 32-bit --&gt;</span>
+    <span class="nt">&lt;PlatformTarget&gt;</span>x86<span class="nt">&lt;/PlatformTarget&gt;</span>
+  <span class="nt">&lt;/PropertyGroup&gt;</span>
 
-<span class="w">  </span><span class="nt">&lt;ItemGroup&gt;</span>
-<span class="w">    </span><span class="nt">&lt;ProjectReference</span><span class="w"> </span><span class="na">Include=</span><span class="s">"..\XfsNet\XfsNet.Hosting\XfsNet.Hosting.csproj"</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">  </span><span class="nt">&lt;/ItemGroup&gt;</span>
+  <span class="nt">&lt;ItemGroup&gt;</span>
+    <span class="nt">&lt;ProjectReference</span> <span class="na">Include=</span><span class="s">&quot;..\XfsNet\XfsNet.Hosting\XfsNet.Hosting.csproj&quot;</span> <span class="nt">/&gt;</span>
+  <span class="nt">&lt;/ItemGroup&gt;</span>
 
 <span class="nt">&lt;/Project&gt;</span>
 </code></pre></div>
 
 <p>The device libraries target <code>net10.0-windows</code> with Windows Forms enabled (each device owns a message-only <code>NativeWindow</code>), so your host must target <code>net10.0-windows</code> as well. If your SDK does not bring the Windows Desktop runtime in transitively, add it explicitly:</p>
 <div class="highlight"><pre><span></span><code class="language-xml"><span class="nt">&lt;ItemGroup&gt;</span>
-<span class="w">  </span><span class="nt">&lt;FrameworkReference</span><span class="w"> </span><span class="na">Include=</span><span class="s">"Microsoft.WindowsDesktop.App.WindowsForms"</span><span class="w"> </span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;FrameworkReference</span> <span class="na">Include=</span><span class="s">&quot;Microsoft.WindowsDesktop.App.WindowsForms&quot;</span> <span class="nt">/&gt;</span>
 <span class="nt">&lt;/ItemGroup&gt;</span>
 </code></pre></div>
 
 <h2 id="2-register-xfsnet-in-the-host">2. Register XfsNet in the host<a class="headerlink" href="#2-register-xfsnet-in-the-host" title="Link to this section">#</a></h2>
 <div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Program.cs  (AddXfsNet lives in the Microsoft.Extensions.DependencyInjection namespace)</span>
-<span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">WebApplication</span><span class="p">.</span><span class="nf">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// or Host.CreateApplicationBuilder(args)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">builder</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">WebApplication</span><span class="p">.</span><span class="nf">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// or Host.CreateApplicationBuilder(args)</span>
 
-<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">"Xfs"</span><span class="p">));</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">&quot;Xfs&quot;</span><span class="p">));</span><span class="w"></span>
 
-<span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="nf">Build</span><span class="p">();</span>
-<span class="n">app</span><span class="p">.</span><span class="nf">Run</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="nf">Build</span><span class="p">();</span><span class="w"></span>
+<span class="n">app</span><span class="p">.</span><span class="nf">Run</span><span class="p">();</span><span class="w"></span>
 </code></pre></div>
 
 <p><code>AddXfsNet</code> reads <code>LOGICAL_SERVICES</code>, creates one singleton per logical service, registers it under its interface (keyed by logical name) and opens every device when the host starts.</p>
 <h2 id="3-configure">3. Configure<a class="headerlink" href="#3-configure" title="Link to this section">#</a></h2>
-<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span>
-<span class="w">  </span><span class="nt">"Xfs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"Defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"AppId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyAtmApp"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"OpenTimeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">60000</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"TraceLevel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"None"</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">"OpenRetryDelay"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:00:30"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"StartupTimeout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"00:02:00"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"Devices"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"PinPad2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"Enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">"Logging"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"LogLevel"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"XfsNet"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Information"</span><span class="w"> </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
+<div class="highlight"><pre><span></span><code class="language-json"><span class="p">{</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;Xfs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;Defaults&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;AppId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MyAtmApp&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;OpenTimeout&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60000</span><span class="p">,</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;TraceLevel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;None&quot;</span><span class="w"></span>
+<span class="w">    </span><span class="p">},</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;OpenRetryDelay&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;00:00:30&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;StartupTimeout&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;00:02:00&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;Devices&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;PinPad2&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;Enabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="w">  </span><span class="p">},</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;Logging&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;LogLevel&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;XfsNet&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Information&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"></span>
+<span class="w">  </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
 </code></pre></div>
 
 <p>Every option is described in <a href="configuration.html">Hosting &amp; Dependency Injection</a> and <a href="device-options.html">Device Options</a>.</p>
 <h2 id="4-use-a-device">4. Use a device<a class="headerlink" href="#4-use-a-device" title="Link to this section">#</a></h2>
 <p>Inject the device interface. With a single device of a class, the plain interface works; with several, use the logical name as the key.</p>
-<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader.Models</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader.Models</span><span class="p">;</span><span class="w"></span>
 
-<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CardService</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">"CardReader1"</span><span class="p">)]</span><span class="w"> </span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="nf">ILogger</span><span class="o">&lt;</span><span class="nc">CardService</span><span class="o">&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nf">Task</span><span class="o">&lt;</span><span class="kt">string?</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
-<span class="w">    </span><span class="p">{</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">CardService</span><span class="p">([</span><span class="nf">FromKeyedServices</span><span class="p">(</span><span class="s">&quot;CardReader1&quot;</span><span class="p">)]</span><span class="w"> </span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="nc">ILogger</span><span class="p">&lt;</span><span class="nc">CardService</span><span class="p">&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="p">&lt;</span><span class="kt">string?</span><span class="p">&gt;</span><span class="w"> </span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="p">{</span><span class="w"></span>
 <span class="w">        </span><span class="c1">// Waits until a card is inserted (or the token is canceled)</span>
-<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
 
-<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">track2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="nf">FirstOrDefault</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">DataSource</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">Status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nc">IdcDataStatus</span><span class="p">.</span><span class="nc">Ok</span><span class="p">);</span>
-<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">"Card read, track 2 {Result}"</span><span class="p">,</span><span class="w"> </span><span class="n">track2</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"missing"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"ok"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">track2</span><span class="o">?.</span><span class="nc">Text</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">track2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="nf">FirstOrDefault</span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">DataSource</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Track2</span><span class="w"> </span><span class="p">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="nc">Status</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">IdcDataStatus</span><span class="p">.</span><span class="nc">Ok</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="nf">LogInformation</span><span class="p">(</span><span class="s">&quot;Card read, track 2 {Result}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">track2</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">?</span><span class="w"> </span><span class="s">&quot;missing&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ok&quot;</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">track2</span><span class="p">?.</span><span class="nc">Text</span><span class="p">;</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
 
-<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">EjectAsync</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span>
-<span class="p">}</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="w"> </span><span class="nf">EjectAsync</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
 </code></pre></div>
 
 <p>Expose it from a minimal API endpoint, a background service, or your application's workflow engine:</p>
-<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">app</span><span class="p">.</span><span class="nf">MapPost</span><span class="p">(</span><span class="s">"/card/read"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nc">CardService</span><span class="w"> </span><span class="n">cards</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span>
-<span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Results</span><span class="p">.</span><span class="nf">Ok</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">track2Present</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cards</span><span class="p">.</span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">}));</span>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="n">app</span><span class="p">.</span><span class="nf">MapPost</span><span class="p">(</span><span class="s">&quot;/card/read&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nc">CardService</span><span class="w"> </span><span class="n">cards</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="p">=&gt;</span><span class="w"> </span><span class="nc">Results</span><span class="p">.</span><span class="nf">Ok</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">track2Present</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">cards</span><span class="p">.</span><span class="nf">ReadTrack2Async</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">}));</span><span class="w"></span>
 </code></pre></div>
 
 <h2 id="without-dependency-injection">Without dependency injection<a class="headerlink" href="#without-dependency-injection" title="Link to this section">#</a></h2>
 <p>Console tools, diagnostics and tests can create devices directly through the static factory on every device interface. The device opens its own message thread; just remember to <code>Dispose</code> it.</p>
-<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.Core</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.SensorsIndicators</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.Core</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.SensorsIndicators</span><span class="p">;</span><span class="w"></span>
 
-<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">siu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">ISensorsIndicatorsDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">"SIU1"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="nc">AppId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SiuMonitor"</span><span class="p">,</span>
-<span class="w">    </span><span class="nc">EventClasses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">XfsEventClass</span><span class="p">.</span><span class="nc">All</span><span class="p">,</span>
-<span class="p">});</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">siu</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">ISensorsIndicatorsDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">&quot;SIU1&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsDeviceOptions</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nc">AppId</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;SiuMonitor&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nc">EventClasses</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">XfsEventClass</span><span class="p">.</span><span class="nc">All</span><span class="p">,</span><span class="w"></span>
+<span class="p">});</span><span class="w"></span>
 
-<span class="n">siu</span><span class="p">.</span><span class="nc">PortStatusChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Door {e.Door}: {e.DoorState}"</span><span class="p">);</span>
+<span class="n">siu</span><span class="p">.</span><span class="nc">PortStatusChanged</span><span class="w"> </span><span class="p">+=</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$&quot;Door {e.Door}: {e.DoorState}&quot;</span><span class="p">);</span><span class="w"></span>
 
-<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span>
-<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">EnableEventsAsync</span><span class="p">(</span><span class="nc">SiuEnableEventsRequest</span><span class="p">.</span><span class="nf">ForAll</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">()));</span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span><span class="w"></span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">EnableEventsAsync</span><span class="p">(</span><span class="nc">SiuEnableEventsRequest</span><span class="p">.</span><span class="nf">ForAll</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">GetCapabilitiesAsync</span><span class="p">()));</span><span class="w"></span>
 
-<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Watching sensors – press Enter to quit"</span><span class="p">);</span>
-<span class="nc">Console</span><span class="p">.</span><span class="nf">ReadLine</span><span class="p">();</span>
-<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">CloseAsync</span><span class="p">();</span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">&quot;Watching sensors – press Enter to quit&quot;</span><span class="p">);</span><span class="w"></span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">ReadLine</span><span class="p">();</span><span class="w"></span>
+<span class="k">await</span><span class="w"> </span><span class="n">siu</span><span class="p">.</span><span class="nf">CloseAsync</span><span class="p">();</span><span class="w"></span>
 </code></pre></div>
 
 <div class="admonition warning">

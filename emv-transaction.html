@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transaction Walkthrough | XfsNet</title>
+<meta name="description" content="A complete EMV contact transaction on an ATM with XfsNet devices and the ChipKernel kernel – configuration, card activation, every kernel step, PIN, online authorisation and card handling.">
+<meta property="og:title" content="Transaction Walkthrough | XfsNet">
+<meta property="og:description" content="A complete EMV contact transaction on an ATM with XfsNet devices and the ChipKernel kernel – configuration, card activation, every kernel step, PIN, online authorisation and card handling.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/emv-transaction.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/emv-transaction.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="emv.html" class="active">EMV</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">EMV</div><ul><li><a href="emv.html">Overview</a></li><li><a href="emv-adapter.html">XfsNet Adapter</a></li><li><a href="emv-transaction.html" class="active">Transaction Walkthrough</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">EMV</div>
+<h1>Transaction Walkthrough</h1>
+<p class="lead">This page builds an ATM cash withdrawal end to end. XfsNet drives the card reader and the PIN pad, the adapter moves APDUs, ChipKernel makes the EMV decisions and your code stays in charge of the flow.</p>
+<h2 id="the-flow-at-a-glance">The flow at a glance<a class="headerlink" href="#the-flow-at-a-glance" title="Link to this section">#</a></h2>
+<div class="diagram">
+<svg viewBox="0 0 760 210" role="img" aria-label="Transaction flow">
+  <defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="d-box" x="10" y="20" width="135" height="56" rx="10"/><text class="t-head" x="77" y="44" text-anchor="middle">Card in</text><text class="t-mute" x="77" y="62" text-anchor="middle">XfsNet IDC</text>
+  <path class="d-arrow ack" d="M147 48H165" marker-end="url(#aw)"/>
+  <rect class="d-box" x="167" y="20" width="135" height="56" rx="10"/><text class="t-head" x="234" y="44" text-anchor="middle">Activate</text><text class="t-mute" x="234" y="62" text-anchor="middle">adapter</text>
+  <path class="d-arrow ack" d="M304 48H322" marker-end="url(#aw)"/>
+  <rect class="d-box2" x="324" y="20" width="135" height="56" rx="10"/><text class="t-head" x="391" y="44" text-anchor="middle">Select app</text><text class="t-mute" x="391" y="62" text-anchor="middle">+ read data</text>
+  <path class="d-arrow ack" d="M461 48H479" marker-end="url(#aw)"/>
+  <rect class="d-box2" x="481" y="20" width="135" height="56" rx="10"/><text class="t-head" x="548" y="44" text-anchor="middle">ODA · PR</text><text class="t-mute" x="548" y="62" text-anchor="middle">CVM (PIN pad)</text>
+  <path class="d-arrow ack" d="M618 48H636" marker-end="url(#aw)"/>
+  <rect class="d-box2" x="638" y="20" width="112" height="56" rx="10"/><text class="t-head" x="694" y="44" text-anchor="middle">TRM · TAA</text><text class="t-mute" x="694" y="62" text-anchor="middle">decision</text>
+  <path class="d-arrow ack" d="M694 78V108H630" marker-end="url(#aw)"/>
+  <rect class="d-box2" x="481" y="112" width="147" height="56" rx="10"/><text class="t-head" x="554" y="136" text-anchor="middle">1st GENERATE AC</text><text class="t-mute" x="554" y="154" text-anchor="middle">TC / AAC / ARQC</text>
+  <path class="d-arrow ack" d="M479 140H461" marker-end="url(#aw)"/>
+  <rect class="d-box" x="314" y="112" width="145" height="56" rx="10"/><text class="t-head" x="386" y="136" text-anchor="middle">Host</text><text class="t-mute" x="386" y="154" text-anchor="middle">ARQC → online</text>
+  <path class="d-arrow ack" d="M312 140H294" marker-end="url(#aw)"/>
+  <rect class="d-box2" x="157" y="112" width="135" height="56" rx="10"/><text class="t-head" x="224" y="136" text-anchor="middle">Complete</text><text class="t-mute" x="224" y="154" text-anchor="middle">2nd GENERATE AC</text>
+  <path class="d-arrow ack" d="M155 140H137" marker-end="url(#aw)"/>
+  <rect class="d-box" x="10" y="112" width="125" height="56" rx="10"/><text class="t-head" x="72" y="136" text-anchor="middle">Card out</text><text class="t-mute" x="72" y="154" text-anchor="middle">eject / retain</text>
+  <text class="t-mute" x="10" y="198">blue: your application with XfsNet · green: ChipKernel session steps</text>
+</svg>
+</div>
+
+<h2 id="configure-the-kernel-once">Configure the kernel once<a class="headerlink" href="#configure-the-kernel-once" title="Link to this section">#</a></h2>
+<p><code>ContactKernel</code> is immutable and thread-safe: create it once per terminal configuration (a DI singleton works well) and create a session per card.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Configuration</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Contact</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Security</span><span class="p">;</span><span class="w"></span>
+
+<span class="c1">// Terminal Type 14: financial institution, unattended, online only (an ATM).</span>
+<span class="c1">// Values follow the ATM example of EMV Book 4 Annex E2 – replace them with your acquirer&#39;s configuration.</span>
+<span class="k">static</span><span class="w"> </span><span class="nc">TerminalConfiguration</span><span class="w"> </span><span class="nf">AtmConfiguration</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">TerminalConfiguration</span><span class="p">(</span><span class="w"></span>
+<span class="w">    </span><span class="n">terminalType</span><span class="p">:</span><span class="w"> </span><span class="m">14</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">terminalCapabilities</span><span class="p">:</span><span class="w"> </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;6040E8&quot;</span><span class="p">),</span><span class="w">            </span><span class="c1">// IC + magstripe, online PIN, SDA/DDA/CDA, capture</span>
+<span class="w">    </span><span class="n">additionalTerminalCapabilities</span><span class="p">:</span><span class="w"> </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;8E00B05005&quot;</span><span class="p">),</span><span class="w"></span>
+<span class="w">    </span><span class="n">terminalCountryCode</span><span class="p">:</span><span class="w"> </span><span class="m">840</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">ifdSerialNumber</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ATM00001&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">supportedApplications</span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="p">[]</span><span class="w"></span>
+<span class="w">    </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="nf">SupportedApplication</span><span class="p">(</span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;A0000000031010&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">ApplicationSelectionIndicator</span><span class="p">.</span><span class="nc">PartialMatchAllowed</span><span class="p">,</span><span class="w"></span>
+<span class="w">            </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;008C&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;9F3704&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">TerminalActionCodes</span><span class="p">.</span><span class="nc">RecommendedOnlineAndDefault</span><span class="p">),</span><span class="w"></span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="nf">SupportedApplication</span><span class="p">(</span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;A0000000041010&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">ApplicationSelectionIndicator</span><span class="p">.</span><span class="nc">PartialMatchAllowed</span><span class="p">,</span><span class="w"></span>
+<span class="w">            </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;0002&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">Convert</span><span class="p">.</span><span class="nf">FromHexString</span><span class="p">(</span><span class="s">&quot;9F3704&quot;</span><span class="p">),</span><span class="w"> </span><span class="nc">TerminalActionCodes</span><span class="p">.</span><span class="nc">RecommendedOnlineAndDefault</span><span class="p">),</span><span class="w"></span>
+<span class="w">    </span><span class="p">},</span><span class="w"></span>
+<span class="w">    </span><span class="n">supportsPse</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">supportsCardholderSelection</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w"></span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">kernel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ContactKernel</span><span class="p">(</span><span class="nf">AtmConfiguration</span><span class="p">(),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">ContactKernelOptions</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// CA public keys from your acquirer – needed for offline data authentication</span>
+<span class="w">    </span><span class="nc">CertificationAuthorityPublicKeys</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CertificationAuthorityPublicKeyStore</span><span class="p">(</span><span class="nf">LoadCaPublicKeys</span><span class="p">()),</span><span class="w"></span>
+<span class="p">});</span><span class="w"></span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// Program.cs</span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddXfsNet</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="nc">Configuration</span><span class="p">.</span><span class="nf">GetSection</span><span class="p">(</span><span class="s">&quot;Xfs&quot;</span><span class="p">));</span><span class="w"></span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nf">AddSingleton</span><span class="p">(</span><span class="n">_</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ContactKernel</span><span class="p">(</span><span class="nf">AtmConfiguration</span><span class="p">(),</span><span class="w"> </span><span class="n">kernelOptions</span><span class="p">));</span><span class="w"></span>
+<span class="n">builder</span><span class="p">.</span><span class="nc">Services</span><span class="p">.</span><span class="nc">AddScoped</span><span class="p">&lt;</span><span class="nc">ChipTransaction</span><span class="p">&gt;();</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="wait-for-the-card-and-activate-the-chip">Wait for the card and activate the chip<a class="headerlink" href="#wait-for-the-card-and-activate-the-chip" title="Link to this section">#</a></h2>
+<p>Waiting for the card is plain XfsNet. Activation belongs to the adapter.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">ChipTransaction</span><span class="p">(</span><span class="w"></span>
+<span class="w">    </span><span class="na">[FromKeyedServices(&quot;CardReader1&quot;)]</span><span class="w"> </span><span class="nc">ICardReaderDevice</span><span class="w"> </span><span class="n">idc</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="na">[FromKeyedServices(&quot;PinPad1&quot;)]</span><span class="w"> </span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="n">pin</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nc">ContactKernel</span><span class="w"> </span><span class="n">kernel</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="nc">IHostClient</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w">                       </span><span class="c1">// your authorisation host</span>
+<span class="w">    </span><span class="nc">ILogger</span><span class="p">&lt;</span><span class="nc">ChipTransaction</span><span class="p">&gt;</span><span class="w"> </span><span class="n">log</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="p">&lt;</span><span class="nc">TransactionResult</span><span class="p">?&gt;</span><span class="w"> </span><span class="nf">RunAsync</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">amountMinorUnits</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Chip</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">   </span><span class="c1">// waits for the card</span>
+
+<span class="w">        </span><span class="nc">XfsCardTransceiver</span><span class="w"> </span><span class="n">card</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="k">try</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">CardCommunicationException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Chip could not be activated&quot;</span><span class="p">);</span><span class="w"></span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span><span class="w"></span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">                                                          </span><span class="c1">// or fall back per scheme rules</span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+
+<span class="w">        </span><span class="k">try</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">session</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">kernel</span><span class="p">.</span><span class="nf">CreateSession</span><span class="p">(</span><span class="n">card</span><span class="p">);</span><span class="w"></span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nf">ProcessAsync</span><span class="p">(</span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="n">amountMinorUnits</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">        </span><span class="k">finally</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="k">await</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="nf">DeactivateAsync</span><span class="p">();</span><span class="w">      </span><span class="c1">// chip power off – the card decision follows</span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="application-selection">Application selection<a class="headerlink" href="#application-selection" title="Link to this section">#</a></h2>
+<p>Selection either picks the application on its own or asks the cardholder. Show the candidates and call <code>SelectApplicationAsync</code> again with the chosen one.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">selection</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">SelectApplicationAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">selection</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nc">ApplicationSelectionOutcome</span><span class="p">.</span><span class="nc">CardholderSelectionRequired</span><span class="w"></span>
+<span class="w">                         </span><span class="n">or</span><span class="w"> </span><span class="nc">ApplicationSelectionOutcome</span><span class="p">.</span><span class="nc">CardholderConfirmationRequired</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nc">ApplicationCandidate</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">screen</span><span class="p">.</span><span class="nf">ChooseApplicationAsync</span><span class="p">(</span><span class="n">selection</span><span class="p">.</span><span class="nc">Candidates</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="w">    </span><span class="n">selection</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">SelectApplicationAsync</span><span class="p">(</span><span class="n">chosen</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">selection</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">ApplicationSelectionOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">selection</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="read-the-application-data">Read the application data<a class="headerlink" href="#read-the-application-data" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="c1">// USD 100.00 cash withdrawal: currency 840, exponent 2, transaction type 01 (cash)</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">TransactionRequest</span><span class="p">(</span><span class="w"></span>
+<span class="w">    </span><span class="n">amountAuthorised</span><span class="p">:</span><span class="w"> </span><span class="m">10</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">transactionCurrencyCode</span><span class="p">:</span><span class="w"> </span><span class="m">840</span><span class="p">,</span><span class="w"> </span><span class="n">transactionCurrencyExponent</span><span class="p">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"></span>
+<span class="w">    </span><span class="n">transactionType</span><span class="p">:</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">transactionDateTime</span><span class="p">:</span><span class="w"> </span><span class="nc">DateTime</span><span class="p">.</span><span class="nc">Now</span><span class="p">);</span><span class="w"></span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">processing</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">InitiateApplicationProcessingAsync</span><span class="p">(</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">processing</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">ApplicationProcessingOutcome</span><span class="p">.</span><span class="nc">SelectAnotherApplication</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// GPO answered &#39;6985&#39;: the application was removed from the candidate list – select again (step 3)</span>
+<span class="p">}</span><span class="w"></span>
+<span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">processing</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">ApplicationProcessingOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">processing</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="offline-data-authentication-and-processing-restrictions">Offline data authentication and processing restrictions<a class="headerlink" href="#offline-data-authentication-and-processing-restrictions" title="Link to this section">#</a></h2>
+<p>A failed offline data authentication does <strong>not</strong> terminate the transaction — it is recorded in the TVR and influences the later decisions.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">oda</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">PerformOfflineDataAuthenticationAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">oda</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">OfflineDataAuthenticationOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">oda</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">restrictions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">ApplyProcessingRestrictionsAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">restrictions</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">StepOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">restrictions</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="cardholder-verification">Cardholder verification<a class="headerlink" href="#cardholder-verification" title="Link to this section">#</a></h2>
+<p>The kernel decides <strong>which</strong> CVM applies; the PIN itself never enters the kernel. You provide an <code>ICardholderVerificationHandler</code> that drives the PIN pad.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Cardholder</span><span class="p">;</span><span class="w"></span>
+
+<span class="c1">// pan: the card&#39;s PAN, e.g. from session.GetTransactionData() after the application data was read</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nf">PinPadVerification</span><span class="p">(</span><span class="nc">IPinPadDevice</span><span class="w"> </span><span class="n">pin</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">pan</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">ICardholderVerificationHandler</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]?</span><span class="w"> </span><span class="nc">PinBlock</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// goes into the authorisation request</span>
+
+<span class="w">    </span><span class="c1">// Online PIN: the PIN pad collects and encrypts the PIN; the kernel only learns the outcome</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nc">Task</span><span class="p">&lt;</span><span class="nc">PinEntryOutcome</span><span class="p">&gt;</span><span class="w"> </span><span class="nf">EnterOnlinePinAsync</span><span class="p">(</span><span class="nc">OnlinePinRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="k">try</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinEntryRequest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">MinLength</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="nc">MaxLength</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="m">12</span><span class="p">,</span><span class="w"> </span><span class="nc">AutoEnd</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="p">},</span><span class="w"></span>
+<span class="w">                                              </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="nc">Completion</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="nc">PinCompletion</span><span class="p">.</span><span class="nc">Cancel</span><span class="p">)</span><span class="w"></span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="nc">PinEntryOutcome</span><span class="p">.</span><span class="nc">Bypassed</span><span class="p">;</span><span class="w"></span>
+
+<span class="w">            </span><span class="nc">PinBlock</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">pin</span><span class="p">.</span><span class="nf">GetPinBlockAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nc">PinBlockRequest</span><span class="w"></span>
+<span class="w">            </span><span class="p">{</span><span class="w"></span>
+<span class="w">                </span><span class="nc">Key</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&quot;PINKEY&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">                </span><span class="nc">CustomerData</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">pan</span><span class="p">.</span><span class="nf">Substring</span><span class="p">(</span><span class="n">pan</span><span class="p">.</span><span class="nc">Length</span><span class="w"> </span><span class="p">-</span><span class="w"> </span><span class="m">13</span><span class="p">,</span><span class="w"> </span><span class="m">12</span><span class="p">),</span><span class="w"></span>
+<span class="w">                </span><span class="nc">Format</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">PinFormat</span><span class="p">.</span><span class="nc">Iso0</span><span class="p">,</span><span class="w"></span>
+<span class="w">            </span><span class="p">},</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nc">PinEntryOutcome</span><span class="p">.</span><span class="nc">Entered</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">        </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">XfsException</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="p">{</span><span class="w"></span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nc">PinEntryOutcome</span><span class="p">.</span><span class="nc">PinPadNotWorking</span><span class="p">;</span><span class="w"></span>
+<span class="w">        </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">}</span><span class="w"></span>
+
+<span class="w">    </span><span class="c1">// Offline plaintext PIN: the secure PIN device builds VERIFY and presents it to the chip</span>
+<span class="w">    </span><span class="c1">// (e.g. IPinPadDevice.PresentIdcAsync); the kernel only interprets the card&#39;s status word.</span>
+<span class="w">    </span><span class="c1">// An online-only ATM (Terminal Capabilities 6040E8) does not support offline PIN:</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nc">Task</span><span class="p">&lt;</span><span class="nc">OfflinePinResult</span><span class="p">&gt;</span><span class="w"> </span><span class="nf">VerifyOfflinePinAsync</span><span class="p">(</span><span class="nc">OfflinePinRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="nc">CancellationToken</span><span class="w"> </span><span class="n">ct</span><span class="p">)</span><span class="w"></span>
+<span class="w">        </span><span class="p">=&gt;</span><span class="w"> </span><span class="nc">Task</span><span class="p">.</span><span class="nf">FromResult</span><span class="p">(</span><span class="nc">OfflinePinResult</span><span class="p">.</span><span class="nc">PinPadNotWorking</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">cvm</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">PinPadVerification</span><span class="p">(</span><span class="n">pin</span><span class="p">,</span><span class="w"> </span><span class="n">pan</span><span class="p">);</span><span class="w"></span>
+<span class="kt">var</span><span class="w"> </span><span class="n">verification</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">PerformCardholderVerificationAsync</span><span class="p">(</span><span class="n">cvm</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">verification</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">StepOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">verification</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">PIN pad and card reader at the same time</p>
+<p>During cardholder verification the PIN pad runs while the chip session is open. Only the kernel may talk to the card reader in that window — do not send other IDC commands until the session is finished.</p>
+</div>
+<h2 id="risk-management-and-action-analysis">Risk management and action analysis<a class="headerlink" href="#risk-management-and-action-analysis" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">risk</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">PerformTerminalRiskManagementAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">risk</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">StepOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">risk</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">analysis</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">PerformTerminalActionAnalysisAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">analysis</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">StepOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="n">analysis</span><span class="p">.</span><span class="nc">Termination</span><span class="p">);</span><span class="w"></span>
+<span class="c1">// analysis.RequestedCryptogram: Aac / Tc / Arqc – an online-only ATM normally asks for ARQC</span>
+</code></pre></div>
+
+<h2 id="first-generate-ac-and-online-authorisation">First GENERATE AC and online authorisation<a class="headerlink" href="#first-generate-ac-and-online-authorisation" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">TransactionResult</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">GenerateFirstCryptogramAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">!=</span><span class="w"> </span><span class="nc">TransactionOutcome</span><span class="p">.</span><span class="nc">OnlineAuthorisationRequired</span><span class="p">)</span><span class="w"></span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">first</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// Approved offline, Declined, or Terminated</span>
+
+<span class="c1">// Build the authorisation request: ICC data for field 55, plus the PIN block from the PIN pad</span>
+<span class="nc">TransactionDataSnapshot</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">GetTransactionData</span><span class="p">();</span><span class="w"></span>
+
+<span class="nc">HostResponse</span><span class="p">?</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">host</span><span class="p">.</span><span class="nf">AuthoriseAsync</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">cvm</span><span class="p">.</span><span class="nc">PinBlock</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+
+<span class="nc">TransactionResult</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span><span class="w"></span>
+<span class="w">    </span><span class="p">?</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">CompleteUnableToGoOnlineAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span><span class="w">          </span><span class="c1">// no answer from the host</span>
+<span class="w">    </span><span class="p">:</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">CompleteOnlineAsync</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="nf">OnlineAuthorisationResponse</span><span class="p">(</span><span class="w"></span>
+<span class="w">          </span><span class="n">reply</span><span class="p">.</span><span class="nc">ResponseCode</span><span class="p">,</span><span class="w">                                   </span><span class="c1">// &#39;8A&#39;, e.g. &quot;00&quot;</span>
+<span class="w">          </span><span class="n">reply</span><span class="p">.</span><span class="nc">Approved</span><span class="w"> </span><span class="p">?</span><span class="w"> </span><span class="nc">OnlineAuthorisationDecision</span><span class="p">.</span><span class="nc">Approve</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">OnlineAuthorisationDecision</span><span class="p">.</span><span class="nc">Decline</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="n">reply</span><span class="p">.</span><span class="nc">IssuerAuthenticationData</span><span class="p">,</span><span class="w">                       </span><span class="c1">// &#39;91&#39;, optional</span>
+<span class="w">          </span><span class="n">reply</span><span class="p">.</span><span class="nc">IssuerScripts</span><span class="p">),</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w">                            </span><span class="c1">// &#39;71&#39; / &#39;72&#39; templates, optional</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">final</span><span class="p">.</span><span class="nc">CardDeclinedAfterOnlineApproval</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// The host approved but the card declined in the second GENERATE AC: send a reversal</span>
+<span class="p">}</span><span class="w"></span>
+<span class="k">return</span><span class="w"> </span><span class="n">final</span><span class="p">;</span><span class="w"></span>
+</code></pre></div>
+
+<p>The kernel reports what the scheme rules need — <code>Outcome</code>, the cryptogram type, <code>AdviceRequired</code>, issuer authentication and script results — but advices, reversals and the host protocol stay in your application.</p>
+<h2 id="hand-the-card-back">Hand the card back<a class="headerlink" href="#hand-the-card-back" title="Link to this section">#</a></h2>
+<p>The kernel does not move the card. After <code>DeactivateAsync</code>, decide with XfsNet:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">transaction</span><span class="p">.</span><span class="nf">RunAsync</span><span class="p">(</span><span class="m">10</span><span class="n">_000</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">?.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">TransactionOutcome</span><span class="p">.</span><span class="nc">Approved</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// ... dispense: see the Cash Dispenser guide ...</span>
+<span class="p">}</span><span class="w"></span>
+<span class="k">else</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span><span class="w">          </span><span class="c1">// or RetainCardAsync() when your rules say so</span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="terminations">Terminations<a class="headerlink" href="#terminations" title="Link to this section">#</a></h2>
+<p>Every step can end the transaction with <code>Outcome == Terminated</code>. <code>Termination.Reason</code> tells you why (for example <code>CardRemoved</code>, <code>CardCommunicationFailure</code>, <code>CardDataFormatError</code>, <code>ServiceNotAllowed</code>), <code>Termination.StatusWord</code> carries the card's status word when there is one. A small helper keeps the flow readable:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">TransactionResult</span><span class="p">?</span><span class="w"> </span><span class="nf">Fail</span><span class="p">(</span><span class="nc">TransactionTermination</span><span class="p">?</span><span class="w"> </span><span class="n">termination</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">&quot;Chip transaction terminated: {Termination}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">termination</span><span class="p">);</span><span class="w">   </span><span class="c1">// no card data in the text</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="emv-adapter.html"><span>Previous</span><b>XfsNet Adapter</b></a><a class="pager next" href="test-tool.html"><span>Next</span><b>Test Tool (TestApi)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#the-flow-at-a-glance">The flow at a glance</a></li><li><a href="#configure-the-kernel-once">Configure the kernel once</a></li><li><a href="#wait-for-the-card-and-activate-the-chip">Wait for the card and activate the chip</a></li><li><a href="#application-selection">Application selection</a></li><li><a href="#read-the-application-data">Read the application data</a></li><li><a href="#offline-data-authentication-and-processing-restrictions">Offline data authentication and processing restrictions</a></li><li><a href="#cardholder-verification">Cardholder verification</a></li><li><a href="#risk-management-and-action-analysis">Risk management and action analysis</a></li><li><a href="#first-generate-ac-and-online-authorisation">First GENERATE AC and online authorisation</a></li><li><a href="#hand-the-card-back">Hand the card back</a></li><li><a href="#terminations">Terminations</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

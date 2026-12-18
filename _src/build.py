@@ -44,6 +44,8 @@ PAGES = ROOT / "_src" / "pages"
 SITE_NAME = "XfsNet"
 SITE_URL = "https://xfsnet.dev"
 REPO_URL = ""  # empty = GitHub icon shown without a link (source not public yet)
+KERNEL_NAME = "ChipKernel"   # EMV kernel product name; used as {{kernel}} in the page sources
+KERNEL_SITE_URL = ""         # the kernel's own documentation site, once it exists
 DOCS_EDIT_URL = None  # e.g. "https://github.com/<user>/<docs-repo>/edit/main/_src/pages/"
 
 # (section title, [(slug, sidebar label), ...]); slug == markdown file name == html file name
@@ -77,6 +79,11 @@ NAV: list[tuple[str, list[tuple[str, str]]]] = [
         ("device-vdm", "Vendor Dependent Mode (VDM)"),
         ("device-biometric-camera", "Biometric & Camera"),
     ]),
+    ("EMV", [
+        ("emv", "Overview"),
+        ("emv-adapter", "XfsNet Adapter"),
+        ("emv-transaction", "Transaction Walkthrough"),
+    ]),
     ("Tools", [
         ("test-tool", "Test Tool (TestApi)"),
     ]),
@@ -106,6 +113,11 @@ LOGO = '<img src="{p}assets/img/logo.svg" alt="" width="28" height="28">'
 
 def read_page(slug: str) -> tuple[dict, str]:
     text = (PAGES / f"{slug}.md").read_text(encoding="utf-8")
+    text = text.replace("{{kernel}}", KERNEL_NAME)
+    if KERNEL_SITE_URL:
+        text = text.replace("{{kernel_site}}", f"[{KERNEL_NAME} documentation]({KERNEL_SITE_URL})")
+    else:
+        text = text.replace("{{kernel_site}}", f"the {KERNEL_NAME} documentation site (coming soon)")
     meta: dict[str, str] = {}
     if text.startswith("---"):
         _, fm, text = text.split("---", 2)
@@ -179,6 +191,7 @@ def topbar(prefix: str, active: str, with_menu: bool) -> str:
     <nav class="topnav">
       {link("introduction.html", "Docs", "docs")}
       {link("devices.html", "Devices", "devices")}
+      {link("emv.html", "EMV", "emv")}
       {link("test-tool.html", "Test Tool", "tools")}
     </nav>
     <div class="topbar-actions">
@@ -255,7 +268,7 @@ def build_doc(idx: int, search: list) -> None:
     edit = (f'<a class="edit-link" href="{DOCS_EDIT_URL}{slug}.md" target="_blank" rel="noopener">Edit this page</a>'
             if DOCS_EDIT_URL else "")
 
-    active = "devices" if sec == "Devices" else "tools" if sec == "Tools" else "docs"
+    active = {"Devices": "devices", "Tools": "tools", "EMV": "emv"}.get(sec, "docs")
     page = (head(f"{title} | {SITE_NAME}", desc, "", f"{SITE_URL}/{slug}.html")
             + '<body class="doc-page">\n'
             + topbar("", active, True)

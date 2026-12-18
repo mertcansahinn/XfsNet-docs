@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMV Overview | XfsNet</title>
+<meta name="description" content="ChipKernel is an EMV Level 2 contact kernel for .NET. It works with any card reader and ships with a ready-made XfsNet adapter.">
+<meta property="og:title" content="EMV Overview | XfsNet">
+<meta property="og:description" content="ChipKernel is an EMV Level 2 contact kernel for .NET. It works with any card reader and ships with a ready-made XfsNet adapter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/emv.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/emv.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="emv.html" class="active">EMV</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">EMV</div><ul><li><a href="emv.html" class="active">Overview</a></li><li><a href="emv-adapter.html">XfsNet Adapter</a></li><li><a href="emv-transaction.html">Transaction Walkthrough</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">EMV</div>
+<h1>EMV Overview</h1>
+<p class="lead">ChipKernel is an EMV Level 2 contact kernel for .NET from the same product family as XfsNet. It processes chip card transactions; XfsNet moves the APDUs to the card reader.</p>
+<h2 id="what-chipkernel-is">What ChipKernel is<a class="headerlink" href="#what-chipkernel-is" title="Link to this section">#</a></h2>
+<p>ChipKernel implements the terminal side of an EMV contact transaction, following EMV 4.4 Books 1–4: application selection, reading application data, offline data authentication (SDA, DDA, CDA), processing restrictions, cardholder verification, terminal risk management, terminal action analysis, cryptogram generation, online completion and issuer scripts.</p>
+<ul>
+<li><strong>Hardware independent.</strong> The kernel never talks to a card reader. It sends command APDUs through one small interface, <code>ICardTransceiver</code>, defined in <code>ChipKernel.Abstractions</code>. Any card reader technology can be connected by implementing it.</li>
+<li><strong>XfsNet integration included.</strong> <code>ChipKernel.Adapters.XfsNet</code> implements <code>ICardTransceiver</code> on top of an XfsNet card reader (<code>ICardReaderDevice</code>). With XfsNet you get EMV on any CEN/XFS card reader without writing transport code.</li>
+<li><strong>Broad runtime support.</strong> The kernel libraries target <code>netstandard2.0</code> with no NuGet dependencies, so the same binaries run on .NET Framework 4.8 and on modern .NET.</li>
+<li><strong>Step-driven.</strong> Your application calls one method per EMV step and decides what happens between them: screens, PIN entry, the host message, timeouts.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Project status</p>
+<p>ChipKernel is in active development and is delivered as a library, without an EMVCo Level 2 type approval of its own. The party that integrates ChipKernel into its terminal is responsible for obtaining EMVCo Level 2 type approval for that product and its configurations. Card reader Level 1 approval and payment scheme certifications are separate.</p>
+</div>
+<p>ChipKernel will get its own documentation site; this section covers the kernel only as far as it meets XfsNet. More detail will be on the ChipKernel documentation site (coming soon).</p>
+<h2 id="how-the-pieces-fit">How the pieces fit<a class="headerlink" href="#how-the-pieces-fit" title="Link to this section">#</a></h2>
+<div class="diagram">
+<svg viewBox="0 0 760 300" role="img" aria-label="ChipKernel and XfsNet layers">
+  <defs><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fill" d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect class="layer" x="20" y="10" width="720" height="50" rx="10"/>
+  <text class="t-head" x="40" y="32">Your application (e.g. ATM middleware)</text>
+  <text class="t-mute" x="40" y="50">transaction flow, screens, PIN entry, host messages, card eject / retain</text>
+
+  <rect class="layer hl" x="20" y="80" width="350" height="70" rx="10"/>
+  <text class="t-head" x="40" y="104">ChipKernel</text>
+  <text class="t-mute" x="40" y="123">EMV processing: selection, ODA, CVM,</text>
+  <text class="t-mute" x="40" y="140">risk management, cryptograms</text>
+
+  <rect class="layer hl" x="390" y="80" width="350" height="70" rx="10"/>
+  <text class="t-head" x="410" y="104">XfsNet</text>
+  <text class="t-mute" x="410" y="123">ICardReaderDevice, IPinPadDevice, …</text>
+  <text class="t-mute" x="410" y="140">CEN/XFS device access</text>
+
+  <rect class="layer" x="20" y="175" width="350" height="44" rx="10"/>
+  <text class="t-mono" x="40" y="202">ChipKernel.Abstractions · ICardTransceiver</text>
+
+  <rect class="d-box2" x="200" y="240" width="360" height="50" rx="10"/>
+  <text class="t-head" x="380" y="262" text-anchor="middle">ChipKernel.Adapters.XfsNet</text>
+  <text class="t-mute" x="380" y="280" text-anchor="middle">chip power, protocol, APDU transport</text>
+
+  <path class="d-arrow ack" d="M195 150V171" marker-end="url(#ae)"/>
+  <path class="d-arrow done" d="M300 238V223" marker-end="url(#ae)"/>
+  <path class="d-arrow done" d="M470 238V154" marker-end="url(#ae)"/>
+</svg>
+</div>
+
+<p>The dependencies point one way. ChipKernel does not reference XfsNet, and XfsNet does not reference ChipKernel. The adapter is the only component that knows about both. Without XfsNet, implement <code>ICardTransceiver</code> for your own reader stack (PC/SC, a vendor SDK, a simulator).</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Target</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChipKernel.Abstractions</code></td>
+<td><code>netstandard2.0</code></td>
+<td><code>ICardTransceiver</code>, APDU models, configuration and transaction models, service contracts</td>
+</tr>
+<tr>
+<td><code>ChipKernel.Contact</code></td>
+<td><code>netstandard2.0</code></td>
+<td><code>ContactKernel</code> and the contact transaction session</td>
+</tr>
+<tr>
+<td><code>ChipKernel.Adapters.XfsNet</code></td>
+<td><code>net10.0-windows</code></td>
+<td><code>XfsCardTransceiver</code> over <code>ICardReaderDevice</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-does-what">Who does what<a class="headerlink" href="#who-does-what" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the card reader, wait for the card</td>
+<td>Your application (XfsNet)</td>
+</tr>
+<tr>
+<td>Power the chip, read the ATR, choose T=0 / T=1, exchange APDUs</td>
+<td>Adapter</td>
+</tr>
+<tr>
+<td>EMV processing and decisions (TVR, TSI, cryptogram type)</td>
+<td>ChipKernel</td>
+</tr>
+<tr>
+<td>Show screens, let the cardholder choose an application</td>
+<td>Your application</td>
+</tr>
+<tr>
+<td>PIN entry and PIN block (online PIN), offline PIN presentation</td>
+<td>Your application with the PIN pad — the kernel never sees the PIN</td>
+</tr>
+<tr>
+<td>Build and send the authorisation message (e.g. ISO 8583 field 55)</td>
+<td>Your application</td>
+</tr>
+<tr>
+<td>Eject or retain the card, guidance lights</td>
+<td>Your application (XfsNet)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-transaction-steps">The transaction steps<a class="headerlink" href="#the-transaction-steps" title="Link to this section">#</a></h2>
+<p>A contact transaction is one session per card. Each step is one call and returns a result with an <code>Outcome</code>; EMV "terminate transaction" conditions come back as <code>Terminated</code> with a reason, not as exceptions.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Session method</th>
+<th>EMV reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application selection</td>
+<td><code>SelectApplicationAsync</code></td>
+<td>Book 1 §12</td>
+</tr>
+<tr>
+<td>Initiate processing, read records</td>
+<td><code>InitiateApplicationProcessingAsync</code></td>
+<td>Book 3 §10.1–10.2</td>
+</tr>
+<tr>
+<td>Offline data authentication</td>
+<td><code>PerformOfflineDataAuthenticationAsync</code></td>
+<td>Book 3 §10.3, Book 2</td>
+</tr>
+<tr>
+<td>Processing restrictions</td>
+<td><code>ApplyProcessingRestrictionsAsync</code></td>
+<td>Book 3 §10.4</td>
+</tr>
+<tr>
+<td>Cardholder verification</td>
+<td><code>PerformCardholderVerificationAsync</code></td>
+<td>Book 3 §10.5</td>
+</tr>
+<tr>
+<td>Terminal risk management</td>
+<td><code>PerformTerminalRiskManagementAsync</code></td>
+<td>Book 3 §10.6</td>
+</tr>
+<tr>
+<td>Terminal action analysis</td>
+<td><code>PerformTerminalActionAnalysisAsync</code></td>
+<td>Book 3 §10.7</td>
+</tr>
+<tr>
+<td>First GENERATE AC, card action analysis</td>
+<td><code>GenerateFirstCryptogramAsync</code></td>
+<td>Book 3 §9, §10.8</td>
+</tr>
+<tr>
+<td>Online completion / unable to go online</td>
+<td><code>CompleteOnlineAsync</code> / <code>CompleteUnableToGoOnlineAsync</code></td>
+<td>Book 3 §10.9–10.11</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="emv-transaction.html">Transaction Walkthrough</a> puts these steps together with XfsNet devices.</p>
+<div class="cards">
+  <a class="card" href="emv-adapter.html"><h4>XfsNet Adapter →</h4><p>Activation, APDU transport, options, errors and concurrency.</p></a>
+  <a class="card" href="emv-transaction.html"><h4>Transaction Walkthrough →</h4><p>A complete ATM chip transaction with XfsNet and ChipKernel.</p></a>
+</div>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="device-biometric-camera.html"><span>Previous</span><b>Biometric &amp; Camera</b></a><a class="pager next" href="emv-adapter.html"><span>Next</span><b>XfsNet Adapter</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#what-chipkernel-is">What ChipKernel is</a></li><li><a href="#how-the-pieces-fit">How the pieces fit</a></li><li><a href="#who-does-what">Who does what</a></li><li><a href="#the-transaction-steps">The transaction steps</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

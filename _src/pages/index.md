@@ -132,6 +132,42 @@ XfsNet uses the standard building blocks you already know: `Microsoft.Extensions
 </div>
 </section>
 
+<section class="section" markdown="1">
+<div class="split" markdown="1">
+<div markdown="1">
+
+<h2>EMV chip transactions, ready for XfsNet</h2>
+
+**{{kernel}}** is an EMV Level 2 contact kernel for .NET from the same product family. It works with any card reader through a single `ICardTransceiver` interface — and `{{kernel}}.Adapters.XfsNet` connects it to every XfsNet card reader out of the box.
+
+- Application selection, ODA (SDA/DDA/CDA), CVM, risk management, cryptograms
+- `netstandard2.0`, no dependencies — .NET Framework 4.8 and modern .NET
+- Step-driven API: your application keeps control of screens, PIN and host
+
+<p><a class="btn" href="emv.html">EMV overview →</a></p>
+
+</div>
+<div markdown="1">
+
+```csharp
+await idc.ReadRawDataAsync(IdcDataSource.Chip);          // XfsNet: wait for the card
+
+var card = await XfsCardTransceiver.ActivateAsync(idc);  // adapter: ATR, T=0 / T=1
+using var session = kernel.CreateSession(card);          // {{kernel}}
+
+await session.SelectApplicationAsync();
+await session.InitiateApplicationProcessingAsync(request);
+// … ODA, CVM, risk management, action analysis …
+var result = await session.GenerateFirstCryptogramAsync();
+
+await card.DeactivateAsync();
+await idc.EjectCardAsync();
+```
+
+</div>
+</div>
+</section>
+
 <section class="cta">
   <h2>Ready to talk to your ATM in C#?</h2>
   <p>Start with the quick start, then dive into commands, events and error handling.</p>

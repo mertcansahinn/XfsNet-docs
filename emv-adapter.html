@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XfsNet Adapter | XfsNet</title>
+<meta name="description" content="ChipKernel.Adapters.XfsNet connects an XfsNet card reader to the ChipKernel EMV kernel – activation, APDU transport, options, errors and concurrency.">
+<meta property="og:title" content="XfsNet Adapter | XfsNet">
+<meta property="og:description" content="ChipKernel.Adapters.XfsNet connects an XfsNet card reader to the ChipKernel EMV kernel – activation, APDU transport, options, errors and concurrency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/emv-adapter.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/emv-adapter.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="emv.html" class="active">EMV</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">EMV</div><ul><li><a href="emv.html">Overview</a></li><li><a href="emv-adapter.html" class="active">XfsNet Adapter</a></li><li><a href="emv-transaction.html">Transaction Walkthrough</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">EMV</div>
+<h1>XfsNet Adapter</h1>
+<p class="lead">ChipKernel.Adapters.XfsNet implements the kernel&#x27;s ICardTransceiver on top of an XfsNet ICardReaderDevice, using the IDC chip power and chip I/O commands.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target framework</td>
+<td><code>net10.0-windows</code></td>
+</tr>
+<tr>
+<td>References</td>
+<td><code>ChipKernel.Abstractions</code>, <code>XfsNet.Core</code>, <code>XfsNet.CardReader</code></td>
+</tr>
+<tr>
+<td>Process bitness</td>
+<td>The same as <code>msxfs.dll</code>. With the usual 32-bit XFS Manager the host application must run as <strong>x86</strong>. The adapter and XfsNet assemblies are AnyCPU.</td>
+</tr>
+<tr>
+<td>Card reader</td>
+<td>A motorised or dip IDC service with chip support (its capabilities report T=0 and/or T=1)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-text">Application (e.g. ATM middleware)
+ ├── ChipKernel                    EMV processing (selection, ODA, CVM, risk management, cryptograms)
+ │     └── ICardTransceiver
+ │            ▲
+ ├── ChipKernel.Adapters.XfsNet    chip power, protocol detection, APDU transport
+ │            │
+ └── XfsNet.CardReader             ICardReaderDevice (IDC, CWA 16926-4)
+</code></pre></div>
+
+<h2 id="who-does-what">Who does what<a class="headerlink" href="#who-does-what" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open and close the IDC device, register for events</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Wait for the card (<code>ReadRawDataAsync</code>, <code>InsertCard</code>, <code>MediaInserted</code>)</td>
+<td>Application</td>
+</tr>
+<tr>
+<td>Power the chip, read the ATR, choose T=0 or T=1</td>
+<td>Adapter (<code>ActivateAsync</code>)</td>
+</tr>
+<tr>
+<td>Exchange APDUs, including the T=0 transport layer</td>
+<td>Adapter (<code>TransmitAsync</code>)</td>
+</tr>
+<tr>
+<td>EMV transaction processing</td>
+<td>ChipKernel</td>
+</tr>
+<tr>
+<td>Power the chip off</td>
+<td>Adapter (<code>DeactivateAsync</code>)</td>
+</tr>
+<tr>
+<td>Eject or retain the card, guidance lights</td>
+<td>Application</td>
+</tr>
+</tbody>
+</table>
+<p>The adapter does not own the device. It never opens, closes or disposes it.</p>
+<h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Link to this section">#</a></h2>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Adapters.XfsNet</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">ChipKernel.Contact</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader</span><span class="p">;</span><span class="w"></span>
+<span class="k">using</span><span class="w"> </span><span class="nn">XfsNet.CardReader.Models</span><span class="p">;</span><span class="w"></span>
+
+<span class="k">using</span><span class="w"> </span><span class="nn">var</span><span class="w"> </span><span class="n">idc</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">ICardReaderDevice</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="s">&quot;CardReader1&quot;</span><span class="p">);</span><span class="w"></span>
+<span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">OpenAsync</span><span class="p">();</span><span class="w"></span>
+
+<span class="c1">// 1) The application waits for the card</span>
+<span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">ReadRawDataAsync</span><span class="p">(</span><span class="nc">IdcDataSource</span><span class="p">.</span><span class="nc">Chip</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="m">60</span><span class="n">_000</span><span class="p">);</span><span class="w"></span>
+
+<span class="c1">// 2) Cold reset (warm reset as a fallback), ATR, protocol</span>
+<span class="nc">XfsCardTransceiver</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">);</span><span class="w"></span>
+
+<span class="c1">// 3) EMV processing</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">kernel</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ContactKernel</span><span class="p">(</span><span class="n">terminalConfiguration</span><span class="p">);</span><span class="w">          </span><span class="c1">// one instance per terminal</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">IContactTransactionSession</span><span class="w"> </span><span class="n">session</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">kernel</span><span class="p">.</span><span class="nf">CreateSession</span><span class="p">(</span><span class="n">card</span><span class="p">);</span><span class="w"></span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">selection</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">SelectApplicationAsync</span><span class="p">();</span><span class="w"></span>
+<span class="c1">// ... the remaining kernel steps – see the Transaction Walkthrough ...</span>
+
+<span class="c1">// 4) Power off the chip, then the application decides about the card</span>
+<span class="k">await</span><span class="w"> </span><span class="n">card</span><span class="p">.</span><span class="nf">DeactivateAsync</span><span class="p">();</span><span class="w"></span>
+<span class="k">await</span><span class="w"> </span><span class="n">idc</span><span class="p">.</span><span class="nf">EjectCardAsync</span><span class="p">();</span><span class="w"></span>
+</code></pre></div>
+
+<p>If the application powers the chip itself and already knows the protocol, create the transceiver directly:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">XfsCardTransceiver</span><span class="p">(</span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="nc">ChipProtocol</span><span class="p">.</span><span class="nc">T0</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="activation">Activation<a class="headerlink" href="#activation" title="Link to this section">#</a></h2>
+<p><code>XfsCardTransceiver.ActivateAsync(idc, options?)</code>:</p>
+<ol>
+<li>Sends <code>WFS_CMD_IDC_CHIP_POWER</code> with a cold reset.</li>
+<li>If the service provider returns <code>WFS_ERR_IDC_ATRNOTOBTAINED</code>, tries a warm reset. Turn this off with <code>WarmResetWhenColdResetFails = false</code>.</li>
+<li>Reads the protocol from TD1 in the ATR. If TD1 is absent, the protocol is T=0, the ISO/IEC 7816-3 default.</li>
+<li>Returns the transceiver. <code>Protocol</code> tells you the protocol in use, <code>GetAnswerToReset()</code> returns a copy of the ATR.</li>
+</ol>
+<p>If no ATR comes back, or the ATR indicates neither T=0 nor T=1, activation fails with <code>CardCommunicationException</code>.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="nc">XfsCardTransceiver</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">);</span><span class="w"></span>
+<span class="nc">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$&quot;Protocol {card.Protocol}, ATR {Convert.ToHexString(card.GetAnswerToReset() ?? [])}&quot;</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="apdu-transport">APDU transport<a class="headerlink" href="#apdu-transport" title="Link to this section">#</a></h2>
+<p>The kernel works with command and response APDUs. The transport-level status words <code>'61xx'</code> and <code>'6Cxx'</code> must never reach it (EMV Book 3 §6.3.5). The adapter resolves them:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Adapter behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T=0, case 1</td>
+<td>Sends P3 = <code>'00'</code></td>
+</tr>
+<tr>
+<td>T=0, case 2</td>
+<td>Sends P3 = Le. If the card answers <code>'6Cxx'</code>, repeats the command with P3 = <code>xx</code></td>
+</tr>
+<tr>
+<td>T=0, case 3</td>
+<td>Sends P3 = Lc</td>
+</tr>
+<tr>
+<td>T=0, case 4</td>
+<td>Sends the command without Le. If the card answers <code>'61xx'</code>, sends GET RESPONSE with Le = <code>xx</code></td>
+</tr>
+<tr>
+<td><code>'61xx'</code> repeated</td>
+<td>Repeats GET RESPONSE and concatenates the data</td>
+</tr>
+<tr>
+<td>T=0, case 4, warning <code>'62xx'</code> / <code>'63xx'</code> with no data</td>
+<td>Sends GET RESPONSE with Le = <code>'00'</code>, then returns the data with the warning status</td>
+</tr>
+<tr>
+<td><code>'6Cxx'</code> to a command that carries data</td>
+<td>Fails with <code>CardCommunicationException</code></td>
+</tr>
+<tr>
+<td>T=1</td>
+<td>Sends the APDU unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Two limits protect against misbehaving cards: at most 32 exchanges per APDU and at most 256 bytes of response data.</p>
+<h3 id="service-providers-that-do-the-t0-mapping-themselves">Service providers that do the T=0 mapping themselves<a class="headerlink" href="#service-providers-that-do-the-t0-mapping-themselves" title="Link to this section">#</a></h3>
+<p>Card reader service providers differ. Some expect a T=0 command TPDU in <code>WFS_CMD_IDC_CHIP_IO</code>; others accept an APDU and map it themselves. The default, <code>T0CommandEncoding.Tpdu</code>, makes the adapter do the mapping. If your service provider already does it, pass the APDU unchanged:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsCardTransceiverOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">T0CommandEncoding</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">T0CommandEncoding</span><span class="p">.</span><span class="nc">Apdu</span><span class="w"> </span><span class="p">};</span><span class="w"></span>
+<span class="nc">XfsCardTransceiver</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<p><code>'61xx'</code> and <code>'6Cxx'</code> are still resolved in both modes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Check this once per reader model</p>
+<p>A wrong setting usually shows up as failing case 2 and case 4 commands. Verify <code>T0CommandEncoding</code> with real cards for every card reader model you support.</p>
+</div>
+<h2 id="options">Options<a class="headerlink" href="#options" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ApduTimeout</code></td>
+<td>30 s</td>
+<td>Limit for one <code>TransmitAsync</code> call, including GET RESPONSE exchanges. When it elapses, the XFS request is cancelled. <code>null</code> = no adapter timeout.</td>
+</tr>
+<tr>
+<td><code>PowerTimeout</code></td>
+<td>30 s</td>
+<td>Limit for each chip power command</td>
+</tr>
+<tr>
+<td><code>T0CommandEncoding</code></td>
+<td><code>Tpdu</code></td>
+<td>See above</td>
+</tr>
+<tr>
+<td><code>Protocol</code></td>
+<td><code>null</code></td>
+<td>Forces T=0 or T=1 instead of reading the ATR</td>
+</tr>
+<tr>
+<td><code>WarmResetWhenColdResetFails</code></td>
+<td><code>true</code></td>
+<td>Whether activation tries a warm reset after <code>ATRNOTOBTAINED</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nc">XfsCardTransceiverOptions</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nc">ApduTimeout</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="m">15</span><span class="p">),</span><span class="w"></span>
+<span class="w">    </span><span class="nc">PowerTimeout</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">TimeSpan</span><span class="p">.</span><span class="nf">FromSeconds</span><span class="p">(</span><span class="m">10</span><span class="p">),</span><span class="w"></span>
+<span class="w">    </span><span class="nc">T0CommandEncoding</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nc">T0CommandEncoding</span><span class="p">.</span><span class="nc">Apdu</span><span class="p">,</span><span class="w"></span>
+<span class="p">};</span><span class="w"></span>
+<span class="nc">XfsCardTransceiver</span><span class="w"> </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="n">options</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">);</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>XFS result</th>
+<th>Exception seen by the kernel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WFS_ERR_IDC_NOMEDIA</code>, <code>WFS_ERR_IDC_MEDIARETAINED</code></td>
+<td><code>CardRemovedException</code></td>
+</tr>
+<tr>
+<td><code>WFS_ERR_TIMEOUT</code></td>
+<td><code>CardCommunicationException</code></td>
+</tr>
+<tr>
+<td>Any other <code>XfsException</code></td>
+<td><code>CardCommunicationException</code>, with the <code>XfsException</code> as the inner exception</td>
+</tr>
+<tr>
+<td>Cancelled through the kernel's <code>CancellationToken</code></td>
+<td><code>OperationCanceledException</code></td>
+</tr>
+<tr>
+<td>Cancelled by someone else (e.g. <code>CancelAll</code> on the device)</td>
+<td><code>CardCommunicationException</code></td>
+</tr>
+<tr>
+<td>Adapter timeout</td>
+<td><code>CardCommunicationException</code></td>
+</tr>
+</tbody>
+</table>
+<p>The kernel turns these exceptions into a terminated transaction. Exception messages contain the XFS function and error name, never card data.</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="kt">var</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="nf">GenerateFirstCryptogramAsync</span><span class="p">(</span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="nc">Outcome</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="nc">TransactionOutcome</span><span class="p">.</span><span class="nc">Terminated</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// e.g. TerminationReason.CardRemoved or TerminationReason.CardCommunicationFailure</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="s">&quot;Chip transaction terminated: {Reason}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="nc">Termination</span><span class="p">?.</span><span class="nc">Reason</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<p>Activation runs before a session exists, so handle its exceptions yourself:</p>
+<div class="highlight"><pre><span></span><code class="language-csharp"><span class="k">try</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">card</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nc">XfsCardTransceiver</span><span class="p">.</span><span class="nf">ActivateAsync</span><span class="p">(</span><span class="n">idc</span><span class="p">,</span><span class="w"> </span><span class="n">cancellationToken</span><span class="p">:</span><span class="w"> </span><span class="n">ct</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+<span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nc">CardCommunicationException</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"></span>
+<span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="c1">// No usable chip: fall back according to your scheme rules, or eject the card</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span><span class="n">ex</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Chip activation failed&quot;</span><span class="p">);</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<h2 id="concurrency">Concurrency<a class="headerlink" href="#concurrency" title="Link to this section">#</a></h2>
+<p>XfsNet does not queue requests on a device. While a kernel session is running, the application must not send other commands to the same card reader. The kernel never calls <code>TransmitAsync</code> concurrently; if it is called concurrently on the same transceiver, the second call fails with <code>InvalidOperationException</code>.</p>
+<p>Different card readers can run their own sessions in parallel. Each needs its own transceiver and its own session; one <code>ContactKernel</code> instance can serve all of them.</p>
+<h2 id="security">Security<a class="headerlink" href="#security" title="Link to this section">#</a></h2>
+<ul>
+<li>The adapter writes no logs. It never puts APDU data, the PAN or other card data into exception messages.</li>
+<li>PIN entry is not part of the adapter. The kernel never receives the PIN; online and offline PIN go through the PIN pad, which is the application's responsibility (see <a href="emv-transaction.html#cardholder-verification">Cardholder verification</a>).</li>
+</ul>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Link to this section">#</a></h2>
+<p>The adapter's transport logic is covered by unit tests that run without XFS or a card reader. Test against real hardware with your own integration test or sample application, one reader model at a time, paying particular attention to <code>T0CommandEncoding</code>.</p>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="emv.html"><span>Previous</span><b>Overview</b></a><a class="pager next" href="emv-transaction.html"><span>Next</span><b>Transaction Walkthrough</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#requirements">Requirements</a></li><li><a href="#who-does-what">Who does what</a></li><li><a href="#quick-start">Quick start</a></li><li><a href="#activation">Activation</a></li><li><a href="#apdu-transport">APDU transport</a></li><li class="l3"><a href="#service-providers-that-do-the-t0-mapping-themselves">Service providers that do the T=0 mapping themselves</a></li><li><a href="#options">Options</a></li><li><a href="#errors">Errors</a></li><li><a href="#concurrency">Concurrency</a></li><li><a href="#security">Security</a></li><li><a href="#testing">Testing</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
