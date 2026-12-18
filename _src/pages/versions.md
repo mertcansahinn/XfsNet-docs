@@ -195,6 +195,8 @@ catch (XfsException ex) when (ex.GenericError is XfsErrorCode.ServiceVersionTooL
 }
 ```
 
-## Looking ahead: 3.50 / 3.51
+## Looking ahead: 3.50 and XFS4IoT
 
-XFS 3.50 adds end-to-end security (command nonces, secure operations) and per-class migration changes; 3.51 is mainly CIM end-to-end security. Because XfsNet offers at most 3.40 today, a 3.50 service provider negotiates 3.40 and behaves accordingly. Support for 3.50 will add `V3_50` / `V3_51`, new trailing fields read under version guards and regenerated input structures.
+XFS 3.50 adds end-to-end security (command nonces, secure operations) and per-class migration changes; 3.51 is mainly CIM end-to-end security. XFS4IoT replaces the Windows XFS Manager with a message-based protocol. Because XfsNet offers at most 3.40, a service provider that also supports 3.50 negotiates 3.40 and behaves accordingly.
+
+Neither 3.50 nor XFS4IoT is planned at the moment: ATM vendors' service providers in the field implement up to 3.40. The reasoning and any change to this plan are tracked in [Roadmap & Notes](notes.md).

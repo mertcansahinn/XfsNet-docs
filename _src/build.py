@@ -87,6 +87,9 @@ NAV: list[tuple[str, list[tuple[str, str]]]] = [
     ("Tools", [
         ("test-tool", "Test Tool (TestApi)"),
     ]),
+    ("Project", [
+        ("notes", "Roadmap & Notes"),
+    ]),
 ]
 
 FLAT = [(sec, slug, label) for sec, items in NAV for slug, label in items]
@@ -240,7 +243,7 @@ def toc_html(tokens: list[dict]) -> str:
 def footer(prefix: str) -> str:
     return f"""<footer class="site-footer">
   <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
-  <div>{f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> · ' if REPO_URL else ''}<a href="{prefix}introduction.html">Documentation</a></div>
+  <div>{f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> · ' if REPO_URL else ''}<a href="{prefix}introduction.html">Documentation</a> · <a href="{prefix}notes.html">Roadmap &amp; Notes</a></div>
 </footer>"""
 
 

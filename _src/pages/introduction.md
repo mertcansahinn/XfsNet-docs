@@ -85,7 +85,8 @@ Anything that requires touching the XFS API itself (memory, structure layouts, m
 
 | | |
 |---|---|
-| Runtime | .NET 10, `net10.0-windows` (Windows Forms is used for the message-only window) |
+| Runtime | .NET 10, `net10.0-windows` (with Windows Forms) |
+| .NET Framework | A .NET Standard version is coming soon — see [Roadmap & Notes](notes.md#a-netstandard-version-for-net-framework-projects-is-coming) |
 | XFS API | CEN/XFS 3.x via `msxfs.dll` / `xfs_conf.dll` |
 | Service versions | 3.00 – 3.40 by default (BCR 3.10 – 3.40, BIO 3.40) |
 | Process architecture | x86 or x64 — must match the installed `msxfs.dll` (usually **x86** on ATMs) |

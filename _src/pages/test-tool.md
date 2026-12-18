@@ -5,7 +5,7 @@ lead: XfsNet.TestApi is a small ASP.NET Core application that exposes every devi
 ---
 
 !!! danger "A hardware test tool — not for production"
-    The test API has **no authentication** and can dispense cash, open doors and import keys. Run it only on test machines or under supervision, never on an ATM in service, and never expose it to a network you do not control.
+    The test API has **no authentication** and can dispense cash, open doors and import keys. Run it only on test machines or under supervision, never on an ATM in service, and never expose it to a network you do not control. For production there is a dedicated version of the API — see [Roadmap & Notes](notes.md#use-xfsnet-from-any-language-through-a-web-api).
 
 ## What it does
 

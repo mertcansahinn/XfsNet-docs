@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap &amp; Notes | XfsNet</title>
+<meta name="description" content="Project notes and roadmap decisions for XfsNet – supported XFS versions, plans and the reasoning behind them.">
+<meta property="og:title" content="Roadmap &amp; Notes | XfsNet">
+<meta property="og:description" content="Project notes and roadmap decisions for XfsNet – supported XFS versions, plans and the reasoning behind them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfsnet.dev/notes.html">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://xfsnet.dev/notes.html">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem('xfsnet-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>Xfs<b>Net</b></span></a>
+    <nav class="topnav">
+      <a href="introduction.html" class="active">Docs</a>
+      <a href="devices.html">Devices</a>
+      <a href="emv.html">EMV</a>
+      <a href="test-tool.html">Test Tool</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-btn" id="search-btn" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+      <a class="icon-btn" aria-label="GitHub repository (coming soon)" title="Source code coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"><span class="sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg></span></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav><div class="nav-group"><div class="nav-title">Getting Started</div><ul><li><a href="introduction.html">Introduction</a></li><li><a href="getting-started.html">Quick Start</a></li><li><a href="architecture.html">Architecture</a></li></ul></div><div class="nav-group"><div class="nav-title">Configuration</div><ul><li><a href="configuration.html">Hosting &amp; Dependency Injection</a></li><li><a href="device-options.html">Device Options</a></li><li><a href="versions.html">Version Definition</a></li></ul></div><div class="nav-group"><div class="nav-title">Core Concepts</div><ul><li><a href="commands.html">XFS Commands</a></li><li><a href="ack-completion.html">Ack &amp; Completion</a></li><li><a href="events.html">Events</a></li><li><a href="exceptions.html">Exception Handling</a></li><li><a href="cancellation.html">Cancellation</a></li><li><a href="threading.html">Threading &amp; Logging</a></li></ul></div><div class="nav-group"><div class="nav-title">Devices</div><ul><li><a href="devices.html">Overview</a></li><li><a href="device-pinpad.html">PIN Pad (PIN)</a></li><li><a href="device-card-reader.html">Card Reader (IDC)</a></li><li><a href="device-cash.html">Cash Dispenser &amp; Cash-In</a></li><li><a href="device-sensors.html">Sensors &amp; Indicators (SIU)</a></li><li><a href="device-printer.html">Printer (PTR)</a></li><li><a href="device-barcode-text.html">Barcode &amp; Text Terminal</a></li><li><a href="device-vdm.html">Vendor Dependent Mode (VDM)</a></li><li><a href="device-biometric-camera.html">Biometric &amp; Camera</a></li></ul></div><div class="nav-group"><div class="nav-title">EMV</div><ul><li><a href="emv.html">Overview</a></li><li><a href="emv-adapter.html">XfsNet Adapter</a></li><li><a href="emv-transaction.html">Transaction Walkthrough</a></li></ul></div><div class="nav-group"><div class="nav-title">Tools</div><ul><li><a href="test-tool.html">Test Tool (TestApi)</a></li></ul></div><div class="nav-group"><div class="nav-title">Project</div><ul><li><a href="notes.html" class="active">Roadmap &amp; Notes</a></li></ul></div></nav></aside><main class="content" id="content"><article class="doc">
+<div class="eyebrow">Project</div>
+<h1>Roadmap &amp; Notes</h1>
+<p class="lead">Decisions about where XfsNet is heading, and why. New notes are added at the top.</p>
+<h2 id="a-netstandard-version-for-net-framework-projects-is-coming">A netstandard version for .NET Framework projects is coming<a class="headerlink" href="#a-netstandard-version-for-net-framework-projects-is-coming" title="Link to this section">#</a></h2>
+<p><span class="badge">2026-12-19</span> <span class="badge green">Platforms</span></p>
+<p>XfsNet currently targets <code>net10.0-windows</code>. Many ATM applications still run on <strong>.NET Framework</strong>; for them, a version of XfsNet that targets <strong>.NET Standard</strong> will be released soon. It will let .NET Framework projects use the same device interfaces, commands and events without moving to modern .NET first.</p>
+<h2 id="use-xfsnet-from-any-language-through-a-web-api">Use XfsNet from any language through a web API<a class="headerlink" href="#use-xfsnet-from-any-language-through-a-web-api" title="Link to this section">#</a></h2>
+<p><span class="badge">2026-12-19</span> <span class="badge green">Integration</span></p>
+<p>XfsNet is not only a library for .NET applications. Put a web API in front of it and the devices can be used from any programming language — Java, Python, Node.js, Go or a browser-based front end.</p>
+<ul>
+<li>The <a href="test-tool.html">Test Tool</a> already shows this: every device command over REST, and every event live over SSE and WebSocket. It is mature enough for hardware testing, but it does <strong>not</strong> provide production security — there is no authentication, and it can dispense cash or import keys.</li>
+<li>For production use there is a dedicated version of the API.</li>
+<li>If you prefer to build your own, XfsNet makes it straightforward to create a custom API on .NET: hosting, dependency injection, typed commands and events are already there, so your API only adds the endpoints, security and business rules you need.</li>
+</ul>
+<h2 id="xfs-350-and-xfs4iot-are-not-planned-for-now">XFS 3.50 and XFS4IoT are not planned for now<a class="headerlink" href="#xfs-350-and-xfs4iot-are-not-planned-for-now" title="Link to this section">#</a></h2>
+<p><span class="badge">2026-12-19</span> <span class="badge green">XFS versions</span></p>
+<p>XfsNet targets <strong>CEN/XFS 3.40</strong> and supports service versions 3.00 – 3.40. Support for <strong>XFS 3.50</strong> and <strong>XFS4IoT</strong> is not planned at the moment.</p>
+<ul>
+<li><strong>3.40 is what the industry runs on.</strong> The service providers that ATM vendors ship and that are deployed in the field implement XFS 3.x up to 3.40.</li>
+<li><strong>3.50 and XFS4IoT are not implemented by the vendors yet.</strong> We have not seen service providers for either in the ATM vendors' production software, so there is nothing to build against or test on real hardware.</li>
+<li><strong>Nothing breaks if an SP is newer.</strong> XfsNet offers at most 3.40 during version negotiation, so a service provider that also supports 3.50 still opens the session as 3.40. See <a href="versions.html">Version Definition</a>.</li>
+</ul>
+<p>We follow the ATM manufacturers' releases. When vendors start shipping XFS 3.50 or XFS4IoT service providers, we will know about it and revisit this decision — the update will be posted here.</p>
+<div class="doc-footer"></div><nav class="pagers"><a class="pager prev" href="test-tool.html"><span>Previous</span><b>Test Tool (TestApi)</b></a></nav>
+</article><footer class="site-footer">
+  <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
+  <div><a href="introduction.html">Documentation</a> · <a href="notes.html">Roadmap &amp; Notes</a></div>
+</footer></main>
+<aside class="toc" id="toc"><div class="toc-inner"><div class="toc-title">On this page</div><ul id="toc-list"><li><a href="#a-netstandard-version-for-net-framework-projects-is-coming">A netstandard version for .NET Framework projects is coming</a></li><li><a href="#use-xfsnet-from-any-language-through-a-web-api">Use XfsNet from any language through a web API</a></li><li><a href="#xfs-350-and-xfs4iot-are-not-planned-for-now">XFS 3.50 and XFS4IoT are not planned for now</a></li></ul></div></aside>
+</div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel" role="dialog" aria-label="Search documentation">
+    <div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 20l-4-4"/></svg><input id="search-input" type="search" placeholder="Search the documentation…" autocomplete="off" spellcheck="false"><kbd data-close>Esc</kbd></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
