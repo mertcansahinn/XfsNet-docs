@@ -83,22 +83,22 @@
     // A section chosen by click (or by the URL hash) stays highlighted until the reader scrolls by hand.
     // Without this, short sections at the end of a page could never become active: they cannot reach the top.
     var chosen = location.hash ? decodeURIComponent(location.hash.slice(1)) : null;
-    var mark = function (id) {
+    var markToc = function (id) {
       tocLinks.forEach(function (a) { a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === id); });
     };
     var setActive = function () {
-      if (chosen && document.getElementById(chosen)) { mark(chosen); return; }
+      if (chosen && document.getElementById(chosen)) { markToc(chosen); return; }
       var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       var current = targets[0];
       if (atBottom) current = targets[targets.length - 1];
       else for (var i = 0; i < targets.length; i++) {
         if (targets[i].getBoundingClientRect().top < 140) current = targets[i];
       }
-      if (current) mark(current.id);
+      if (current) markToc(current.id);
     };
     var release = function () { chosen = null; };
     tocLinks.forEach(function (a) {
-      a.addEventListener('click', function () { chosen = decodeURIComponent(a.hash.slice(1)); mark(chosen); });
+      a.addEventListener('click', function () { chosen = decodeURIComponent(a.hash.slice(1)); markToc(chosen); });
     });
     ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (ev) {
       window.addEventListener(ev, function (e) {
@@ -141,28 +141,49 @@
     return (start > 0 ? '…' : '') + text.slice(start, start + 170) + '…';
   }
 
+  function count(text, term) {
+    var n = 0, i = text.indexOf(term);
+    while (i >= 0 && n < 20) { n++; i = text.indexOf(term, i + term.length); }
+    return n;
+  }
+
+  // Every result points at the section where the words occur and shows the text around them.
   function search(q) {
     var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     if (!terms.length) return [];
     var results = [];
     INDEX.forEach(function (p) {
-      var title = p.t.toLowerCase();
-      var text = p.x.toLowerCase();
-      var pageScore = 0;
-      var all = terms.every(function (t) { return title.indexOf(t) >= 0 || text.indexOf(t) >= 0 || p.h.some(function (h) { return h.t.toLowerCase().indexOf(t) >= 0; }); });
-      if (!all) return;
-      terms.forEach(function (t) {
-        if (title.indexOf(t) >= 0) pageScore += 12;
-        var c = text.split(t).length - 1;
-        pageScore += Math.min(c, 10);
+      var pageTitle = p.t.toLowerCase();
+      var parts = [{ t: null, id: null, x: p.x }].concat(p.h);
+      var all = (pageTitle + ' ' + parts.map(function (s) { return (s.t || '') + ' ' + s.x; }).join(' ')).toLowerCase();
+      if (!terms.every(function (t) { return all.indexOf(t) >= 0; })) return;
+
+      var titleBonus = 0;
+      terms.forEach(function (t) { if (pageTitle.indexOf(t) >= 0) titleBonus += 12; });
+      var found = 0;
+
+      parts.forEach(function (sec) {
+        var head = (sec.t || '').toLowerCase();
+        var text = sec.x.toLowerCase();
+        if (!terms.every(function (t) { return head.indexOf(t) >= 0 || text.indexOf(t) >= 0 || pageTitle.indexOf(t) >= 0; })) return;
+        var score = titleBonus;
+        var hits = 0;
+        terms.forEach(function (t) {
+          if (head.indexOf(t) >= 0) score += 10;
+          var c = count(text, t);
+          hits += c;
+          score += Math.min(c, 8);
+        });
+        if (!hits && (!sec.t || !sec.x)) return;   // no words in the text and nothing to quote: skip
+        found++;
+        results.push({
+          score: score, url: p.u + (sec.id ? '#' + sec.id : ''), title: p.t, sec: p.s,
+          heading: sec.t, snip: hits ? snippet(sec.x, terms) : (sec.x ? sec.x.slice(0, 140) + '…' : '')
+        });
       });
-      results.push({ score: pageScore + 5, url: p.u, title: p.t, sec: p.s, heading: null, snip: snippet(p.x, terms) });
-      p.h.forEach(function (h) {
-        var ht = h.t.toLowerCase();
-        var hs = 0;
-        terms.forEach(function (t) { if (ht.indexOf(t) >= 0) hs += 10; });
-        if (hs) results.push({ score: hs + pageScore / 3, url: p.u + '#' + h.id, title: p.t, sec: p.s, heading: h.t, snip: '' });
-      });
+
+      // The words occur on the page, but spread over several sections
+      if (!found) results.push({ score: titleBonus + 3, url: p.u, title: p.t, sec: p.s, heading: null, snip: snippet(parts.map(function (s) { return s.x; }).join(' '), terms) });
     });
     results.sort(function (a, b) { return b.score - a.score; });
     return results.slice(0, 12);

@@ -153,10 +153,26 @@ def enhance_csharp(body: str) -> str:
 
 
 def strip_tags(s: str) -> str:
-    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S)
+    s = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", " ", s, flags=re.S)   # diagrams are not indexed
     s = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', "", s)
-    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"<(br|/p|/li|/td|/th|/tr|/h[1-6]|/pre|/div|/dt|/dd|/summary)\b[^>]*>", " ", s)
+    s = re.sub(r"<[^>]+>", "", s)   # inline tags (code highlighting spans) join without spaces
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+SECTION_TEXT_LIMIT = 4000   # characters of text kept per section in the search index
+
+
+def search_entry(slug: str, title: str, section: str, body: str) -> dict:
+    """Index entry for one page: the text before the first heading, then one record per h2/h3 section."""
+    parts = re.split(r'(<h[23] id="[^"]+">.*?</h[23]>)', body, flags=re.S)
+    intro = strip_tags(parts[0])[:SECTION_TEXT_LIMIT]
+    sections = []
+    for i in range(1, len(parts), 2):
+        m = re.match(r'<h[23] id="([^"]+)">(.*?)</h[23]>', parts[i], flags=re.S)
+        text = strip_tags(parts[i + 1]) if i + 1 < len(parts) else ""
+        sections.append({"t": strip_tags(m.group(2)), "id": m.group(1), "x": text[:SECTION_TEXT_LIMIT]})
+    return {"u": f"{slug}.html", "t": title, "s": section, "x": intro, "h": sections}
 
 
 def head(title: str, description: str, prefix: str, canonical: str) -> str:
@@ -290,12 +306,7 @@ def build_doc(idx: int, search: list) -> None:
             + search_modal() + scripts("") + "</body>\n</html>\n")
     (ROOT / f"{slug}.html").write_text(page, encoding="utf-8")
 
-    headings = []
-    for t in md.toc_tokens:
-        headings.append({"t": strip_tags(t["name"]), "id": t["id"]})
-        for c in t.get("children", []):
-            headings.append({"t": strip_tags(c["name"]), "id": c["id"]})
-    search.append({"u": f"{slug}.html", "t": title, "s": sec, "h": headings, "x": strip_tags(body)[:6000]})
+    search.append(search_entry(slug, title, sec, body))
 
 
 def build_index() -> None:
