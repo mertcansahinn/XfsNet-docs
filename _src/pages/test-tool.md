@@ -134,7 +134,7 @@ Errors are returned as `application/problem+json`:
 ```json
 {
   "type": "https://tools.ietf.org/html/rfc9110#section-15.6.3",
-  "title": "XFS hatası",
+  "title": "XFS error",
   "status": 502,
   "detail": "…",
   "errorName": "WFS_ERR_CDM_NOTDISPENSABLE",

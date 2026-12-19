@@ -39,7 +39,7 @@ await ptr.PrintFormAsync(new PtrPrintFormRequest
 Without forms, send printer-specific data and control the media separately:
 
 ```csharp
-await ptr.RawDataAsync(Encoding.GetEncoding(1254).GetBytes("Hoş geldiniz\n"));
+await ptr.RawDataAsync(Encoding.Latin1.GetBytes("Welcome\n"));   // use the encoding your printer expects
 await ptr.ControlMediaAsync(PtrMediaControl.Flush | PtrMediaControl.Cut | PtrMediaControl.Eject);
 
 // Some printers answer raw commands
