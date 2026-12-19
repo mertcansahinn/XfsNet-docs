@@ -105,4 +105,4 @@ The XFS service classes CHK, DEP, ALM, CEU, CRD and IPM are known to the library
 
 ## Contact
 
-Questions, feedback or interest in the production API: {{contact}}.
+Questions and feedback: {{contact}}.
