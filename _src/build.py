@@ -44,6 +44,7 @@ PAGES = ROOT / "_src" / "pages"
 SITE_NAME = "XfsNet"
 SITE_URL = "https://xfsnet.dev"
 REPO_URL = ""  # empty = GitHub icon shown without a link (source not public yet)
+CONTACT_EMAIL = "info@xfsnet.dev"   # used as {{contact}} in the page sources and in the footer
 KERNEL_NAME = "ChipKernel"   # EMV kernel product name; used as {{kernel}} in the page sources
 KERNEL_SITE_URL = ""         # the kernel's own documentation site, once it exists
 DOCS_EDIT_URL = None  # e.g. "https://github.com/<user>/<docs-repo>/edit/main/_src/pages/"
@@ -117,6 +118,7 @@ LOGO = '<img src="{p}assets/img/logo.svg" alt="" width="28" height="28">'
 def read_page(slug: str) -> tuple[dict, str]:
     text = (PAGES / f"{slug}.md").read_text(encoding="utf-8")
     text = text.replace("{{kernel}}", KERNEL_NAME)
+    text = text.replace("{{contact}}", f"[{CONTACT_EMAIL}](mailto:{CONTACT_EMAIL})")
     if KERNEL_SITE_URL:
         text = text.replace("{{kernel_site}}", f"[{KERNEL_NAME} documentation]({KERNEL_SITE_URL})")
     else:
@@ -243,7 +245,7 @@ def toc_html(tokens: list[dict]) -> str:
 def footer(prefix: str) -> str:
     return f"""<footer class="site-footer">
   <div>XfsNet — a .NET native CEN/XFS library. Not affiliated with CEN or any ATM vendor.</div>
-  <div>{f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> · ' if REPO_URL else ''}<a href="{prefix}introduction.html">Documentation</a> · <a href="{prefix}notes.html">Roadmap &amp; Notes</a></div>
+  <div>{f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a> · ' if REPO_URL else ''}<a href="{prefix}introduction.html">Documentation</a> · <a href="{prefix}notes.html">Roadmap &amp; Notes</a> · <a href="mailto:{CONTACT_EMAIL}">Contact</a></div>
 </footer>"""
 
 

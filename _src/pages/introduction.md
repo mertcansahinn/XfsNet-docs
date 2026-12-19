@@ -102,3 +102,7 @@ The XFS service classes CHK, DEP, ALM, CEU, CRD and IPM are known to the library
   <a class="card" href="commands.html"><h4>XFS commands →</h4><p>The <code>XfsCommand&lt;T&gt;</code> contract in detail.</p></a>
   <a class="card" href="test-tool.html"><h4>Test tool →</h4><p>Exercise devices on a real ATM through REST, Swagger and live event streams.</p></a>
 </div>
+
+## Contact
+
+Questions, feedback or interest in the production API: {{contact}}.

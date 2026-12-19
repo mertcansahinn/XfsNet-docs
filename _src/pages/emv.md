@@ -16,7 +16,7 @@ lead: {{kernel}} is an EMV Level 2 contact kernel for .NET from the same product
 !!! info "Project status"
     {{kernel}} is in active development and is delivered as a library, without an EMVCo Level 2 type approval of its own. The party that integrates {{kernel}} into its terminal is responsible for obtaining EMVCo Level 2 type approval for that product and its configurations. Card reader Level 1 approval and payment scheme certifications are separate.
 
-{{kernel}} will get its own documentation site; this section covers the kernel only as far as it meets XfsNet. More detail will be on {{kernel_site}}.
+{{kernel}} will get its own documentation site; this section covers the kernel only as far as it meets XfsNet. More detail will be on {{kernel_site}}. Questions about {{kernel}} can be sent to {{contact}}.
 
 ## How the pieces fit
 

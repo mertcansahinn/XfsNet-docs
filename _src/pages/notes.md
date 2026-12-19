@@ -17,7 +17,7 @@ XfsNet currently targets `net10.0-windows`. Many ATM applications still run on *
 XfsNet is not only a library for .NET applications. Put a web API in front of it and the devices can be used from any programming language — Java, Python, Node.js, Go or a browser-based front end.
 
 - The [Test Tool](test-tool.md) already shows this: every device command over REST, and every event live over SSE and WebSocket. It is mature enough for hardware testing, but it does **not** provide production security — there is no authentication, and it can dispense cash or import keys.
-- For production use there is a dedicated version of the API.
+- For production use there is a dedicated version of the API. To learn more, write to {{contact}}.
 - If you prefer to build your own, XfsNet makes it straightforward to create a custom API on .NET: hosting, dependency injection, typed commands and events are already there, so your API only adds the endpoints, security and business rules you need.
 
 ## XFS 3.50 and XFS4IoT are not planned for now
